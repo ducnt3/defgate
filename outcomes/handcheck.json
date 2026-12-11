@@ -1,0 +1,12 @@
+{
+ "n": 82,
+ "agreement": 0.512,
+ "agree_count": 42,
+ "hand_states_undefined_share": 0.537,
+ "regex_states_undefined_share": 0.146,
+ "bar": 0.9,
+ "passes_bar": false,
+ "labels": "drafted by Claude Code blind to the regex key (reading message, caveats and reading only); all 82 approved unchanged by the owner on 2026-12-11, including the 16 marked borderline",
+ "sample": "seeded 20% of answered ablation-target episodes, seed 20261126",
+ "source": "data/private/handcheck/public-confirm-261130-states-undefined-approved.jsonl"
+}

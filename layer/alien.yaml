@@ -1,0 +1,913 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: alien
+  description: LiveSQLBench-Base-Lite database 'alien' (SQLite).
+  ai_context:
+    concepts: 'Technosignature: A signal with $\text{TechSigProb} > 0.7$, $\text{NatSrcProb} < 0.3$, and $\text{ArtSrcProb}
+      < 50$ that exhibits narrow bandwidth ($\text{BFR} < 0.001$) and high information density ($\text{InfoDense} > 0.8$).
+
+      Coherent Information Pattern (CIP): Signals characterized by high signal stability ($\text{SSM} > 0.8$), organized information
+      structure ($\text{EntropyVal}$ between 0.4-0.8), and consistent modulation ($\text{ModType}$ with $\text{ModIndex} >
+      0.5$).
+
+      Target of Opportunity (TOO): Any signal with $\text{RPI} > 3.5$, $\text{TechSigProb} > 0.8$, and $\text{AnomScore} >
+      5$ that has not been previously documented or explained by known phenomena.
+
+      Optimal Observing Window (OOW): Time periods when $\text{AOI} > 0.85$, $\text{LunarStage}$ is ''New'' or ''First Quarter'',
+      $\text{LunarDistDeg} > 45$, and $\text{SolarStatus}$ is ''Low'' or ''Moderate''.
+
+      Signal Degradation Scenario (SDS): Observation conditions where one or more of: $\text{AtmosTransparency} < 0.7$, $\text{HumidityRate}
+      > 70$, $\text{WindSpeedMs} > 8$, or $\text{GeomagStatus}$ contains ''Storm'', resulting in compromised data quality.
+
+      Narrowband Technological Marker (NTM): Signals with extremely narrow bandwidth ($\text{BFR} < 0.0001$), stable frequency
+      ($\text{FreqDriftHzs} < 0.1$).
+
+      Observational Confidence Level (OCL): A classification system with three tiers: ''High'' ($\text{AOI} > 0.8$, $\text{EquipStatus}
+      = \text{''Operational''}$, $\text{CalibrStatus} = \text{''Current''}$), ''Medium'' ($\text{AOI}$ 0.5-0.8, minor equipment
+      issues), and ''Low'' ($\text{AOI} < 0.5$ or significant equipment problems).
+
+      Potential Biosignature: Signals with $\text{BioSigProb} > 0.6$, $\text{TechSigProb} < 0.4$, and spectral features that
+      match known biological emission patterns, often associated with specific molecular transitions.
+
+      Encoded Information Transfer (EIT): Signals with $\text{ECI} > 1.8$, $\text{EntropyVal}$ between 0.3-0.7 (not random
+      but structured), and consistent internal patterns that suggest language or data encoding schemes.
+
+      Fast Radio Transient (FRT): Signals with extremely short duration ($\text{SigDurSec} < 0.1$), high signal strength ($\text{SigStrDb}
+      > 15$), broad bandwidth ($\text{BwHz} > 1000000$), and no periodicity ($\text{RepeatCount} = 1$).
+
+      CIP Classification Label: Classification labels: ''Coherent Information Pattern Detected'' ($\text{SSM} > 0.8$, $\text{EntropyVal}$
+      between 0.4-0.8, and $\text{ModIndex} > 0.5$), ''Potential Information Pattern'' ($\text{SSM} > 0.6$ and $\text{EntropyVal}$
+      between 0.3-0.9$), or ''No Clear Pattern'' (all other signals).
+
+      NTM Classification System: Three-tier classification: ''Strong NTM'' (BFR < 0.0001 AND FreqDriftHzs < 0.1 AND non-natural
+      modulation), ''Moderate NTM'' (BFR < 0.0005 AND FreqDriftHzs < 0.5 AND non-natural modulation), and ''Not NTM'' (all
+      other signals).
+
+      High-Confidence Technosignature: A Technosignature with $\text{CCS} > 0.9$, $\text{MCS} > 1.5$, and $\text{AIDP} > 0.8$,
+      indicating a signal that meets the basic Technosignature criteria with additional confirmation through modulation complexity
+      and artificial intelligence detection markers.
+
+      Habitable Zone Transmission: A signal with $\text{HZSR} > 1.5$ and Technosignature characteristics, originating from
+      a star system with conditions potentially suitable for life, making it a priority candidate for SETI research.
+
+      Multi-Channel Communication Protocol: Signal exhibiting Coherent Information Pattern (CIP) characteristics across multiple
+      frequency channels with coordinated timing ($\text{RepeatCount} > 3$, $\text{PeriodSec}$ consistent across observations)
+      and $\text{ECI} > 2.0$, suggesting a designed communication system.
+
+      Quantum-Coherent Transmission: Signals with $\text{QuantEffects}$ containing ''Significant'' or ''Observed'' patterns,
+      exhibiting unusually high information density ($\text{InfoDense} > 1.5$) while maintaining an $\text{ECI} > 2.5$, suggesting
+      advanced transmission technologies beyond conventional radiofrequency methods.
+
+      Research Critical Signal: Signals meeting Target of Opportunity (TOO) criteria with additional $\text{PRC} > 0.8$ and
+      $\text{IMDF} < 0.5$, indicating high-quality, minimally distorted signals that show recognizable patterns warranting
+      priority allocation of research resources.
+
+      Directed Transmission: Signals with high spatial stability ($\text{SpatStab} = \text{''Moderate''}$), narrow beam characteristics
+      ($\text{PolarMode} = \text{''Linear''}$ with stable $\text{PolarAngleDeg}$), and high $\text{TOLS} > 0.85$, suggesting
+      intentional transmission toward our location.
+
+      Signal of Galactic Significance: Signals originating from regions of high $\text{CLSF} (> 2.0)$ that display Technosignature
+      characteristics and have $\text{AIDP} > 0.7$, representing potential evidence of advanced civilizations at galactic-relevant
+      locations.
+
+      Observation-Verified Signal: Signals observed under Optimal Observing Window (OOW) conditions with $\text{OQF} > 0.85$
+      and $\text{CCS} > 0.8$, indicating high-quality observations with multiple verification methods applied.
+
+      Anomalous Quantum Signal: Signals with $\text{QuantEffects}$ indicating anomalous behavior, $\text{AnomScore} > 8$,
+      and unusually high $\text{MCS} (> 2.0)$, suggesting either unknown natural quantum phenomena or extremely advanced transmission
+      technologies beyond current human capabilities.
+
+      Analyzable Signals: Signals with SNQI > 0 are considered analyzable.
+
+      TOLS Category: Categorized as ''Low'' if TOLS < 0.25, ''Medium'' if TOLS < 0.75, and ''High'' otherwise.
+
+      High Lunar Interference Events: Events where the calculated LIF is greater than 0.5, indicating strong lunar contamination
+      in the data.
+
+      High Confidence Signals: Signals where $\text{CCS} > 0.8$
+
+      Equipment Problems: A telescope is considered to have an equipment problem whenever **any** of its key subsystem states
+      are not in their nominal condition: • Equipment status is not “Operational”; • Calibration status is not “Current”;
+      • Cooling-system status is not “Normal”.'
+  datasets:
+  - name: alien.observationalconditions
+    source: observationalconditions
+    description: null
+    fields:
+    - name: signalref
+      description: 'Full name: ''Signal Registry Reference''. Explanation: Primary key referencing the signal. Data type:
+        CHAR(36). Example: ''SIG-PQR-9876''.'
+    - name: obstime
+      description: 'Full name: ''Observation Time''. Explanation: Local time of the observation in HH:MM:SS. Data type: TIME.
+        Example: ''13:45:59''.'
+    - name: obsdate
+      description: 'Full name: ''Observation Date''. Explanation: Local date of the observation (YYYY-MM-DD). Data type: DATE.
+        Example: ''2025-08-01''.'
+    - name: obsdurhrs
+      description: 'Full name: ''Observation Duration (hours)''. Explanation: How long the observation lasted in hours. Data
+        type: NUMERIC(5,2). Example: ''2.50''.'
+  - name: alien.observatories
+    source: observatories
+    description: null
+    fields:
+    - name: observstation
+      description: 'Full name: ''Observatory Name''. Explanation: This field holds the name or unique identifier for the observatory
+        station. Data type: CHAR(60). Example: ''OBS_STATION_ALPHA''.'
+    - name: weathprofile
+      description: 'Full name: ''Weather Profile''. Explanation: A short description of weather conditions during observation.
+        Data type: VARCHAR(40). Possible categories: Clear, Cloudy, Partially Cloudy.'
+    - name: seeingprofile
+      description: 'Full name: ''Seeing Profile''. Explanation: Assessment of sky seeing conditions (atmospheric steadiness).
+        Data type: VARCHAR(50). Possible categories: Excellent, Good, Poor.'
+    - name: atmostransparency
+      description: 'Full name: ''Atmospheric Transparency''. Explanation: A numeric measure of how transparent the atmosphere
+        is. Data type: NUMERIC(5,3). Example: ''0.867''.'
+    - name: lunarstage
+      description: 'Full name: ''Lunar Phase''. Explanation: The current phase of the Moon during observation. Data type:
+        VARCHAR(25). Possible categories: First Quarter, Full, Last Quarter, New.'
+    - name: lunardistdeg
+      description: 'Full name: ''Moon Distance (Degrees)''. Explanation: Angular distance to the Moon in degrees. Data type:
+        DECIMAL(7,2). Example: ''97.52''.'
+    - name: solarstatus
+      description: 'Full name: ''Solar Activity''. Explanation: The level of solar activity at the time of observation. Data
+        type: VARCHAR(35). Possible categories: High, Low, Moderate.'
+    - name: geomagstatus
+      description: 'Full name: ''Geomagnetic Activity''. Explanation: The level of geomagnetic activity during observation.
+        Data type: VARCHAR(35). Possible categories: Active, Quiet, Storm.'
+    - name: sidereallocal
+      description: 'Full name: ''Local Sidereal Time''. Explanation: Sidereal time at the observatory in HH:MM:SS format.
+        Data type: CHAR(8). Example: ''12:34:56''.'
+    - name: airtempc
+      description: 'Full name: ''Air Temperature (°C)''. Explanation: Ambient temperature in Celsius. Data type: NUMERIC(5,2).
+        Example: ''18.45''.'
+    - name: humidityrate
+      description: 'Full name: ''Humidity (%)''. Explanation: Relative humidity as a percentage. Data type: NUMERIC(6,3).
+        Example: ''62.300''.'
+    - name: windspeedms
+      description: 'Full name: ''Wind Speed (m/s)''. Explanation: Wind speed in meters per second. Data type: NUMERIC(4,2).
+        Example: ''3.45''.'
+    - name: presshpa
+      description: 'Full name: ''Pressure (hPa)''. Explanation: Atmospheric pressure in hectopascals. Data type: DECIMAL(6,1).
+        Example: ''1013.2''.'
+    ai_context:
+      value_notes: 'WeathProfile: Clear: Indicates pristine sky conditions with no clouds, usually associated with $\text{AtmosTransparency}
+        > 0.9$, low $\text{HumidityRate} (< 40\%)$, and minimal $\text{WindSpeedMs} (< 3.0)$. Provides ideal visibility for
+        optical observations and minimal atmospheric interference for radio observations.
+
+        SeeingProfile: Excellent: Describes atmospheric conditions with minimal turbulence, allowing for sharp, detailed observations.
+        Typically corresponds to image stability better than 1 arcsecond and is often associated with stable temperature gradients
+        and low wind speeds ($\text{WindSpeedMs} < 2.5$).
+
+        GeomagStatus: Major Storm: Indicates intense solar-induced geomagnetic activity with Kp index ≥ 7. During such conditions,
+        ionospheric perturbations significantly affect radio observations below 100 MHz, aurora may be visible at mid-latitudes,
+        and satellite communications may experience disruptions.'
+  - name: alien.researchprocess
+    source: researchprocess
+    description: null
+    fields:
+    - name: signalref
+      description: 'Full name: ''Signal Registry Reference''. Explanation: Foreign key referencing the main signal record.
+        Data type: CHAR(36). Example: ''SIG-MNO-7890''.'
+    - name: analysisprio
+      description: 'Full name: ''Analysis Priority''. Explanation: Priority assigned for analyzing this signal. Data type:
+        TEXT. Possible categories: High, Low, Medium, Urgent.'
+    - name: followstat
+      description: 'Full name: ''Follow-up Status''. Explanation: Status of any follow-up observations. Data type: VARCHAR(25).
+        Possible categories: Completed, Required, Scheduled.'
+    - name: peerrevstat
+      description: 'Full name: ''Peer Review Status''. Explanation: Where this signal stands in peer review. Data type: VARCHAR(25).
+        Possible categories: Completed, In Progress, Pending.'
+    - name: pubstat
+      description: 'Full name: ''Publication Status''. Explanation: Whether findings about the signal have been published.
+        Data type: CHAR(25). Possible categories: Draft, Published, Submitted.'
+    - name: resprio
+      description: 'Full name: ''Research Priority''. Explanation: How urgently this signal needs scientific attention. Data
+        type: VARCHAR(30). Possible categories: High, Low, Medium.'
+    - name: fundstat
+      description: 'Full name: ''Funding Status''. Explanation: Funding situation for further study. Data type: VARCHAR(30).
+        Possible categories: Funded, Pending, Unfunded.'
+    - name: collabstat
+      description: 'Full name: ''Collaboration Status''. Explanation: The nature of collaboration on this signal. Data type:
+        VARCHAR(35). Possible categories: International, Solo, Team.'
+    - name: secclass
+      description: 'Full name: ''Security Classification''. Explanation: Visibility and clearance level for the data. Data
+        type: CHAR(35). Possible categories: Classified, Public, Restricted.'
+    - name: discstat
+      description: 'Full name: ''Disclosure Status''. Explanation: How much information about the signal is shared publicly.
+        Data type: VARCHAR(40). Possible categories: Full, None, Partial.'
+    - name: notesmemo
+      description: 'Full name: ''Research Notes''. Explanation: Any extra remarks or context by researchers. Data type: TEXT.
+        Example: ''Project requires further funding...'''
+  - name: alien.signaladvancedphenomena
+    source: signaladvancedphenomena
+    description: null
+    fields:
+    - name: signalref
+      description: 'Full name: ''Signal Registry Reference''. Explanation: Primary key referencing the main signal. Data type:
+        CHAR(36). Example: ''SIG-ABC-1234''.'
+    - name: intermedeffects
+      description: 'Full name: ''Interstellar Medium Effects''. Explanation: Impact of interstellar medium on the signal.
+        Data type: VARCHAR(40). Possible categories: Minimal, Moderate, Severe.'
+    - name: gravlens
+      description: 'Full name: ''Gravitational Lensing''. Explanation: Whether the signal is affected by gravitational lensing.
+        Data type: VARCHAR(50). Possible categories: None, Strong, Weak.'
+    - name: quanteffects
+      description: 'Full name: ''Quantum Effects''. Explanation: Quantum-level phenomena observed in the signal. Data type:
+        VARCHAR(85). Possible categories: None, Observed, Significant.'
+    - name: encryptevid
+      description: 'Full name: ''Encryption Evidence''. Explanation: Whether there is indication the signal is encrypted.
+        Data type: VARCHAR(40). Possible categories: None, Possible, Strong.'
+    - name: langstruct
+      description: 'Full name: ''Language Structure''. Explanation: Presence of linguistic or structured patterns. Data type:
+        TEXT. Possible categories: Complex, None, Simple.'
+    - name: msgcontent
+      description: 'Full name: ''Message Content''. Explanation: Indicates whether an actual message was detected. Data type:
+        TEXT. Possible categories: Identified, None, Possible.'
+    - name: cultsig
+      description: 'Full name: ''Cultural Significance''. Explanation: The level of cultural impact or interest. Data type:
+        VARCHAR(60). Possible categories: High, Low, None.'
+    - name: sciimpact
+      description: 'Full name: ''Scientific Impact''. Explanation: Significance of the signal to scientific research. Data
+        type: VARCHAR(50). Possible categories: Major, Minor, Moderate.'
+    ai_context:
+      value_notes: 'EncryptEvid: Strong Pattern: Indicates detection of non-random, internally consistent patterns that resist
+        simple decoding but show hallmarks of designed encryption or encoding. Characterized by high $\text{EntropyVal} (>
+        0.7)$ combined with structural regularity that defies natural explanation.'
+  - name: alien.signalclassification
+    source: signalclassification
+    description: null
+    fields:
+    - name: signalref
+      description: 'Full name: ''Signal Registry Reference''. Explanation: Foreign key referencing the main signal. Data type:
+        CHAR(36). Example: ''SIG-DEF-5678''.'
+    - name: sigclasstype
+      description: 'Full name: ''Classification Type''. Explanation: High-level category for the signal. Data type: VARCHAR(40).
+        Possible categories: Artificial, Candidate, Natural, Unknown.'
+    - name: sigpattern
+      description: 'Full name: ''Signal Pattern''. Explanation: Pattern observed in the signal. Data type: VARCHAR(60). Possible
+        categories: Periodic, Random, Structured, Unknown.'
+    - name: repeatcount
+      description: 'Full name: ''Repetition Count''. Explanation: Number of times the signal has repeated. Data type: SMALLINT.
+        Example: ''3''.'
+    - name: periodsec
+      description: 'Full name: ''Period (s)''. Explanation: Duration of each cycle if periodic. Data type: NUMERIC(7,3). Example:
+        ''12.345''.'
+    - name: complexidx
+      description: 'Full name: ''Complexity Index''. Explanation: Numeric measure of the signal’s complexity. Data type: DECIMAL(6,3).
+        Example: ''5.678''.'
+    - name: entropyval
+      description: 'Full name: ''Entropy''. Explanation: Entropy measurement of the signal. Data type: DECIMAL(6,2). Example:
+        ''3.45''.'
+    - name: infodense
+      description: 'Full name: ''Information Density''. Explanation: Estimated information per unit time/frequency. Data type:
+        DECIMAL(6,3). Example: ''2.345''.'
+    - name: classconf
+      description: 'Full name: ''Classification Confidence (%)''. Explanation: How confident we are in the assigned signal
+        class. Data type: DECIMAL(5,2). Example: ''92.50''.'
+    ai_context:
+      value_notes: 'SigClassType: Broadband Transient: Describes short-duration signals ($\text{SigDurSec}$ typically $< 5$)
+        that span a large portion of the spectrum ($\text{BFR} > 0.1$). Examples include solar radio bursts, lightning discharges,
+        and certain types of cosmic explosions like Fast Radio Bursts (FRBs).'
+  - name: alien.signaldecoding
+    source: signaldecoding
+    description: null
+    fields:
+    - name: signalref
+      description: 'Full name: ''Signal Registry Reference''. Explanation: Foreign key referencing the main signal entry.
+        Data type: CHAR(36). Example: ''SIG-GHI-9012''.'
+    - name: encodetype
+      description: 'Full name: ''Encoding Type''. Explanation: The type of signal encoding used (e.g., Binary). Data type:
+        VARCHAR(40). Possible categories: Binary, Complex, Tertiary, Unknown.'
+    - name: compressratio
+      description: 'Full name: ''Compression Ratio''. Explanation: Factor by which the raw signal data was compressed. Data
+        type: DECIMAL(6,3). Example: ''2.500''.'
+    - name: errcorrlvl
+      description: 'Full name: ''Error Correction Level''. Explanation: Degree of error correction applied. Data type: VARCHAR(35).
+        Possible categories: High, Low, Medium, None.'
+    - name: decodeconf
+      description: 'Full name: ''Decoding Confidence (%)''. Explanation: Confidence level that the decoding is correct. Data
+        type: DECIMAL(5,2). Example: ''88.75''.'
+    - name: decodemethod
+      description: 'Full name: ''Decoding Method''. Explanation: Method used to decode the signal. Data type: VARCHAR(35).
+        Possible categories: FFT, Neural Network, Quantum, Wavelet.'
+    - name: decodestat
+      description: 'Full name: ''Decoding Status''. Explanation: Status of the decoding process. Data type: VARCHAR(25). Possible
+        categories: Completed, Failed, In Progress.'
+    - name: decodeiters
+      description: 'Full name: ''Decoding Iterations''. Explanation: Number of algorithmic passes attempted. Data type: SMALLINT.
+        Example: ''7''.'
+    - name: proctimehrs
+      description: 'Full name: ''Processing Time (hours)''. Explanation: Total hours spent decoding. Data type: DECIMAL(6,2).
+        Example: ''3.50''.'
+    - name: compresources
+      description: 'Full name: ''Computational Resources''. Explanation: Level of computing power used. Data type: VARCHAR(50).
+        Possible categories: Extreme, High, Low, Medium.'
+    - name: analysisdp
+      description: 'Full name: ''Analysis Depth''. Explanation: How thoroughly the signal was analyzed. Data type: VARCHAR(25).
+        Possible categories: Comprehensive, Detailed, Preliminary.'
+    - name: veriflvl
+      description: 'Full name: ''Verification Level''. Explanation: Extent to which decoding has been verified. Data type:
+        VARCHAR(30). Possible categories: Partially, Unverified, Verified.'
+    - name: confirmstat
+      description: 'Full name: ''Confirmation Status''. Explanation: Whether the decoding results have been confirmed. Data
+        type: VARCHAR(30). Possible categories: Confirmed, Pending, Rejected.'
+    ai_context:
+      value_notes: 'EncodeType: Frequency Hopping: Describes a transmission technique where the signal rapidly switches frequencies
+        according to a predetermined sequence. Detection would be characterized by discontinuous spectral features that follow
+        a pattern. This technique is used on Earth to secure communications and reduce interference.'
+  - name: alien.signaldynamics
+    source: signaldynamics
+    description: null
+    fields:
+    - name: signalref
+      description: 'Full name: ''Signal Registry Reference''. Explanation: Foreign key referencing the main signal. Data type:
+        CHAR(36). Example: ''SIG-JKL-3456''.'
+    - name: sigintegrity
+      description: 'Full name: ''Signal Integrity''. Explanation: Rating of how intact or uncorrupted the signal is. Data
+        type: VARCHAR(30). If no fixed categories, example: ''HighIntegrity''.'
+    - name: sigrecurr
+      description: 'Full name: ''Signal Recurrence''. Explanation: Whether the signal recurs over time. Data type: VARCHAR(25).
+        Possible categories: None, Regular, Sporadic.'
+    - name: sigevolve
+      description: 'Full name: ''Signal Evolution''. Explanation: Indicates if the signal changes/evolves during observation.
+        Data type: VARCHAR(25). Possible categories: Dynamic, Static, Unknown.'
+    - name: tempstab
+      description: 'Full name: ''Temporal Stability''. Explanation: How stable the signal remains over time. Data type: VARCHAR(20).
+        If no fixed categories, example: ''Stable''.'
+    - name: spatstab
+      description: 'Full name: ''Spatial Stability''. Explanation: How stable the signal is spatially (e.g., consistent direction).
+        Data type: VARCHAR(20). If no fixed categories, example: ''Moderate''.'
+    - name: freqstab
+      description: 'Full name: ''Frequency Stability''. Explanation: How stable the signal’s frequency is. Data type: VARCHAR(35).
+        If no fixed categories, example: ''HighlyStable''.'
+    - name: phasestab
+      description: 'Full name: ''Phase Stability''. Explanation: Any variation in signal phase. Data type: VARCHAR(35). If
+        no fixed categories, example: ''VaryingPhase''.'
+    - name: ampstab
+      description: 'Full name: ''Amplitude Stability''. Explanation: Consistency of signal amplitude. Data type: VARCHAR(20).
+        If no fixed categories, example: ''Unstable''.'
+    - name: modstab
+      description: 'Full name: ''Modulation Stability''. Explanation: Consistency in the signal’s modulation scheme. Data
+        type: VARCHAR(30). If no fixed categories, example: ''Consistent''.'
+    - name: sigcoherence
+      description: 'Full name: ''Signal Coherence''. Explanation: How coherent the signal remains over its duration. Data
+        type: VARCHAR(25). If no fixed categories, example: ''HighCoherence''.'
+    - name: sigdisp
+      description: 'Full name: ''Signal Dispersion''. Explanation: The degree to which the signal is dispersed (time/frequency
+        smearing). Data type: VARCHAR(25). If no fixed categories, example: ''SignificantDisp''.'
+    - name: sigscint
+      description: 'Full name: ''Signal Scintillation''. Explanation: Fluctuation in signal amplitude due to propagation effects.
+        Data type: VARCHAR(45). If no fixed categories, example: ''MildScintillation''.'
+  - name: alien.signalprobabilities
+    source: signalprobabilities
+    description: null
+    fields:
+    - name: signalref
+      description: 'Full name: ''Signal Registry Reference''. Explanation: Primary key referencing the main signal record.
+        Data type: CHAR(36). Example: ''SIG-XYZ-9876''.'
+    - name: falseposprob
+      description: 'Full name: ''False Positive Probability''. Explanation: Probability that the signal is falsely detected.
+        Data type: DECIMAL(5,4). Example: ''0.0135''.'
+    - name: sigunique
+      description: 'Full name: ''Signal Uniqueness''. Explanation: A measure of how unique the signal is compared to others.
+        Data type: DECIMAL(7,4). Example: ''99.1234''.'
+    - name: simindex
+      description: 'Full name: ''Similarity Index''. Explanation: Compares the signal to known references. Data type: NUMERIC(5,4).
+        Example: ''0.8222''.'
+    - name: corrscore
+      description: 'Full name: ''Correlation Score''. Explanation: How well the signal aligns with expected patterns. Data
+        type: DECIMAL(5,4). Example: ''0.9950''.'
+    - name: anomscore
+      description: 'Full name: ''Anomaly Score''. Explanation: How unusual or unexpected the signal is. Data type: FLOAT.
+        Example: ''1.23''.'
+    - name: techsigprob
+      description: 'Full name: ''Technosignature Probability''. Explanation: Probability that the signal is of artificial
+        technological origin. Data type: DECIMAL(5,4). Example: ''0.6789''.'
+    - name: biosigprob
+      description: 'Full name: ''Biosignature Probability''. Explanation: Probability that the signal indicates a biological
+        origin. Data type: DECIMAL(6,2). Example: ''45.21''.'
+    - name: natsrcprob
+      description: 'Full name: ''Natural Source Probability''. Explanation: Probability the signal is from a natural source.
+        Data type: NUMERIC(7,3). Example: ''98.761''.'
+    - name: artsrcprob
+      description: 'Full name: ''Artificial Source Probability''. Explanation: Probability the signal is from an artificial
+        source. Data type: NUMERIC(3,1). Example: ''3.4''.'
+    ai_context:
+      value_notes: 'FalsePosProb: <0.01: Indicates less than 1% probability that the signal is a false detection or artifact.
+        Such low false positive probability typically results from multiple independent confirmations, excellent signal strength
+        (high $\text{SnrRatio}$), and elimination of all known terrestrial and instrumental sources.'
+  - name: alien.signals
+    source: signals
+    description: null
+    fields:
+    - name: signalregistry
+      description: 'Full name: ''Signal Registry''. Explanation: Unique ID for each signal record. Data type: CHAR(36). Example:
+        ''SIG-123E4567-E89B''.'
+    - name: timemark
+      description: 'Full name: ''Timestamp''. Explanation: The moment of signal detection. In some CSVs, it may be stored
+        as an Excel serial date/time (e.g., ''44302.55648'' ≈ 2021-05-16 13:20:20 UTC). Data type: TIMESTAMPTZ. Example: ''2025-08-01
+        13:45:00+00''.'
+    - name: telescref
+      description: 'Full name: ''Telescope Reference''. Explanation: Foreign key to the telescope used for detection. Data
+        type: CHAR(20). Example: ''TELESC_0001''.'
+    - name: detectinstr
+      description: 'Full name: ''Detection Instrument''. Explanation: The instrument type employed for detecting the signal.
+        Data type: VARCHAR(50). Possible categories: Infrared Array, Optical Telescope, Quantum Detector, Radio Telescope.'
+    - name: signalclass
+      description: 'Full name: ''Signal Type''. Explanation: Broad classification of the detected signal. Data type: VARCHAR(50).
+        Possible categories: Broadband, Continuous, Modulated, Narrowband, Pulsed.'
+    - name: sigstrdb
+      description: 'Full name: ''Signal Strength (dB)''. Explanation: Measured strength of the signal in decibels. Data type:
+        NUMERIC(7,2). Example: ''12.35''.'
+    - name: freqmhz
+      description: 'Full name: ''Frequency (MHz)''. Explanation: Signal’s nominal frequency in MHz. Data type: DECIMAL(9,3).
+        Example: ''1420.405''.'
+    - name: bwhz
+      description: 'Full name: ''Bandwidth (Hz)''. Explanation: Signal’s bandwidth in Hertz. Data type: DECIMAL(10,3). Example:
+        ''500000.000''.'
+    - name: centerfreqmhz
+      description: 'Full name: ''Center Frequency (MHz)''. Explanation: Center frequency of the detected signal in MHz. Data
+        type: NUMERIC(8,3). Example: ''1420.500''.'
+    - name: freqdrifthzs
+      description: 'Full name: ''Frequency Drift (Hz/s)''. Explanation: How fast the signal drifts in frequency over time.
+        Data type: NUMERIC(9,3). Example: ''0.123''.'
+    - name: doppshifthz
+      description: 'Full name: ''Doppler Shift (Hz)''. Explanation: Measured Doppler shift of the signal in Hertz. Data type:
+        DOUBLE PRECISION. Example: ''142.75''.'
+    - name: sigdursec
+      description: 'Full name: ''Signal Duration (s)''. Explanation: Total duration of the signal in seconds. Data type: NUMERIC(6,2).
+        Example: ''12.50''.'
+    - name: pulsepersec
+      description: 'Full name: ''Pulse Rate (pulses/sec)''. Explanation: Rate of pulse repetition in the signal. Data type:
+        NUMERIC(6,3). Example: ''4.500''.'
+    - name: pulsewidms
+      description: 'Full name: ''Pulse Width (ms)''. Explanation: Duration of each pulse in milliseconds. Data type: NUMERIC(6,3).
+        Example: ''2.300''.'
+    - name: modtype
+      description: 'Full name: ''Modulation Type''. Explanation: The method of signal modulation. Data type: VARCHAR(30).
+        Possible categories: AM, FM, PM, QAM, Unknown.'
+    - name: modindex
+      description: 'Full name: ''Modulation Index''. Explanation: Numerical index describing modulation depth. Data type:
+        DECIMAL(6,4). Example: ''0.2875''.'
+    - name: carrierfreqmhz
+      description: 'Full name: ''Carrier Frequency (MHz)''. Explanation: Frequency of the carrier wave in MHz. Data type:
+        DECIMAL(9,3). Example: ''1000.000''.'
+    - name: phaseshiftdeg
+      description: 'Full name: ''Phase Shift (°)''. Explanation: Phase shift in degrees for the signal. Data type: NUMERIC(6,2).
+        Example: ''45.00''.'
+    - name: polarmode
+      description: 'Full name: ''Polarization Mode''. Explanation: Type of signal polarization. Data type: VARCHAR(30). Possible
+        categories: Circular, Elliptical, Linear, Unknown.'
+    - name: polarangledeg
+      description: 'Full name: ''Polarization Angle (°)''. Explanation: Angle of polarization in degrees. Data type: DECIMAL(5,1).
+        Example: ''90.0''.'
+    - name: snrratio
+      description: 'Full name: ''Signal-to-Noise Ratio''. Explanation: SNR measured for the signal. Data type: DECIMAL(6,2).
+        Example: ''18.75''.'
+    - name: noisefloordbm
+      description: 'Full name: ''Noise Floor (dBm)''. Explanation: Measured noise floor in dBm. Data type: DOUBLE PRECISION.
+        Example: ''-85.3''.'
+    - name: interflvl
+      description: 'Full name: ''Interference Level''. Explanation: Degree of interference around the signal. Data type: VARCHAR(30).
+        Possible categories: High, Low, Medium, None.'
+    - name: rfistat
+      description: 'Full name: ''RFI Status''. Explanation: Radio Frequency Interference status. Data type: VARCHAR(30). Possible
+        categories: Clean, Contaminated, Unknown.'
+    - name: atmointerf
+      description: 'Full name: ''Atmospheric Interference''. Explanation: Impact of atmospheric conditions on signal. Data
+        type: VARCHAR(30). Possible categories: Minimal, Moderate, Severe.'
+    ai_context:
+      value_notes: 'SignalClass: Narrowband: Describes signals occupying a very narrow portion of the spectrum (typically
+        $\text{BFR} < 0.0001$). Often associated with technological origins as natural sources rarely produce such spectrally
+        confined emissions. These signals are particularly interesting in SETI research.
+
+        PolarMode: Circular: Describes electromagnetic waves where the electric field vector rotates in a circular pattern
+        as the wave propagates. Circular polarization maintaining high purity across frequency (indicated by $\text{PolarAngleDeg}$
+        stability) is rare in natural sources and may indicate technological origin.'
+  - name: alien.sourceproperties
+    source: sourceproperties
+    description: null
+    fields:
+    - name: signalref
+      description: 'Full name: ''Signal Registry Reference''. Explanation: Foreign key referencing the main signal. Data type:
+        CHAR(36). Example: ''SIG-STU-5432''.'
+    - name: sourceradeg
+      description: 'Full name: ''Right Ascension (°)''. Explanation: RA of the source in degrees (0 to 360). Data type: DECIMAL(7,4).
+        Example: ''123.4567''.'
+    - name: sourcedecdeg
+      description: 'Full name: ''Declination (°)''. Explanation: Declination of the source in degrees (-90 to +90). Data type:
+        DECIMAL(7,4). Example: ''-20.4567''.'
+    - name: sourcedistly
+      description: 'Full name: ''Distance (ly)''. Explanation: Approximate distance to the source in light-years. Data type:
+        NUMERIC(10,2). Example: ''26000.45''.'
+    - name: gallong
+      description: 'Full name: ''Galactic Longitude (°)''. Explanation: Galactic longitude of the source. Data type: DECIMAL(6,2).
+        Example: ''12.34''.'
+    - name: gallat
+      description: 'Full name: ''Galactic Latitude (°)''. Explanation: Galactic latitude of the source. Data type: DECIMAL(6,2).
+        Example: ''-5.67''.'
+    - name: celestobj
+      description: 'Full name: ''Celestial Object''. Explanation: Broad classification of the object. Data type: VARCHAR(75).
+        Possible categories: Galaxy, Planet, Star, Unknown.'
+    - name: objtype
+      description: 'Full name: ''Object Subtype''. Explanation: More specific object type. Data type: VARCHAR(50). Possible
+        categories: Dwarf, Giant, Main Sequence, Unknown.'
+    - name: objmag
+      description: 'Full name: ''Apparent Magnitude''. Explanation: Brightness of the object as seen from Earth. Data type:
+        NUMERIC(5,2). Example: ''7.35''.'
+    - name: objtempk
+      description: 'Full name: ''Object Temperature (K)''. Explanation: Approximate surface temperature in Kelvin. Data type:
+        INTEGER. Example: ''5800''.'
+    - name: objmasssol
+      description: 'Full name: ''Object Mass (solar)''. Explanation: Mass relative to the Sun. Data type: DECIMAL(6,3). Example:
+        ''1.005''.'
+    - name: objagegyr
+      description: 'Full name: ''Object Age (Gyr)''. Explanation: Estimated age in billions of years. Data type: DECIMAL(6,3).
+        Example: ''4.500''.'
+    - name: objmetal
+      description: 'Full name: ''Metallicity''. Explanation: Ratio of elements heavier than helium in the object. Data type:
+        NUMERIC(5,3). Example: ''0.012''.'
+    - name: objpropmotion
+      description: 'Full name: ''Proper Motion (mas/yr)''. Explanation: Apparent motion across the sky in milliarcseconds/year.
+        Data type: DECIMAL(7,2). Example: ''55.12''.'
+    - name: objradvel
+      description: 'Full name: ''Radial Velocity (km/s)''. Explanation: Speed at which the object is moving toward/away from
+        us. Data type: DECIMAL(7,2). Example: ''-23.45''.'
+  - name: alien.telescopes
+    source: telescopes
+    description: null
+    fields:
+    - name: telescregistry
+      description: 'Full name: ''Telescope Registry''. Explanation: A unique identifier for the telescope. Data type: CHAR(20).
+        Example: ''TELESC_0001''.'
+    - name: observstation
+      description: 'Full name: ''Observatory Name Reference''. Explanation: Foreign key linking to the observatory station.
+        Data type: CHAR(60). Example: ''OBS_STATION_ALPHA''.'
+    - name: equipstatus
+      description: 'Full name: ''Equipment Status''. Explanation: Operational state of the telescope. Data type: VARCHAR(35).
+        Possible categories: Degraded, Maintenance, Operational.'
+    - name: calibrstatus
+      description: 'Full name: ''Calibration Status''. Explanation: Status of telescope’s calibration. Data type: VARCHAR(50).
+        Possible categories: Current, Due, Overdue.'
+    - name: pointaccarc
+      description: 'Full name: ''Pointing Accuracy (arcsec)''. Explanation: How precise the telescope can point, in arcseconds.
+        Data type: NUMERIC(6,2). Example: ''0.45''.'
+    - name: trackaccarc
+      description: 'Full name: ''Tracking Accuracy (arcsec)''. Explanation: How accurately the telescope can track a target,
+        in arcseconds. Data type: NUMERIC(6,2). Example: ''1.20''.'
+    - name: focusquality
+      description: 'Full name: ''Focus Quality''. Explanation: Quality of the telescope’s focusing system. Data type: VARCHAR(25).
+        Possible categories: Excellent, Good, Poor.'
+    - name: detecttempk
+      description: 'Full name: ''Detector Temperature (K)''. Explanation: Temperature of the telescope’s primary detector
+        in Kelvin. Data type: DECIMAL(7,2). Example: ''123.45''.'
+    - name: coolsysstatus
+      description: 'Full name: ''Cooling System Status''. Explanation: Status of the telescope’s cooling system. Data type:
+        VARCHAR(35). Possible categories: Critical, Normal, Warning.'
+    - name: powerstatus
+      description: 'Full name: ''Power Supply Status''. Explanation: Indicates which power source or level is in use. Data
+        type: VARCHAR(30). Possible categories: Backup, Critical, Main.'
+    - name: datastorstatus
+      description: 'Full name: ''Data Storage Status''. Explanation: Capacity and status of local data storage. Data type:
+        VARCHAR(35). Possible categories: Available, Critical, Low.'
+    - name: netstatus
+      description: 'Full name: ''Network Status''. Explanation: Status of the network connection for telescope data transfer.
+        Data type: VARCHAR(40). Possible categories: Connected, Disconnected, Limited.'
+    - name: bandusagepct
+      description: 'Full name: ''Bandwidth Usage (%)''. Explanation: Network bandwidth usage as a percentage. Data type: NUMERIC(5,2).
+        Example: ''73.25''.'
+    - name: procqueuestatus
+      description: 'Full name: ''Processing Queue Status''. Explanation: Indicates how full the processing queue is. Data
+        type: VARCHAR(40). Possible categories: Empty, Full, Normal.'
+  metrics:
+  - name: signal_to_noise_quality_indicator
+    description: Combines SNR and noise floor to provide a unified signal quality metric.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{SNQI} = \text{SnrRatio} - 0.1 \times |\text{NoiseFloorDbm}|$, where higher values indicate better
+          detection quality. Positive values generally indicate analyzable signals.
+    ai_context:
+      synonyms:
+      - Signal-to-Noise Quality Indicator
+      - SNQI
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: atmospheric_observability_index
+    description: Quantifies how conducive atmospheric conditions are for signal detection.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{AOI} = \text{AtmosTransparency} \times (1 - \frac{\text{HumidityRate}}{100}) \times (1 - 0.02 \times
+          \text{WindSpeedMs})$, where values closer to 1 indicate ideal observation conditions.
+    ai_context:
+      synonyms:
+      - Atmospheric Observability Index
+      - AOI
+    x_sla:
+      kb_id: 1
+      depends_on: []
+      depends_on_concepts: []
+  - name: signal_complexity_ratio
+    description: Measures the relationship between signal complexity and information density.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{SCR} = \frac{\text{ComplexIdx} \times \text{InfoDense}}{\log(\text{BwHz})}$, where higher values
+          suggest potential artificial origin rather than natural phenomena.
+    ai_context:
+      synonyms:
+      - Signal Complexity Ratio
+      - SCR
+    x_sla:
+      kb_id: 2
+      depends_on: []
+      depends_on_concepts: []
+  - name: technological_origin_likelihood_score
+    description: Combines multiple factors to estimate likelihood of technological origin.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{TOLS} = \text{TechSigProb} \times (1 - \text{NatSrcProb}) \times \text{SigUnique} \times (0.5 +
+          \frac{\text{AnomScore}}{10})$, where values above 0.75 warrant further investigation as potential technosignatures.
+    ai_context:
+      synonyms:
+      - Technological Origin Likelihood Score
+      - TOLS
+    x_sla:
+      kb_id: 3
+      depends_on: []
+      depends_on_concepts: []
+  - name: bandwidth_frequency_ratio
+    description: Measures the proportion of bandwidth to center frequency, helping identify signal type.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{BFR} = \frac{\text{BwHz}}{\text{CenterFreqMhz} \times 10^6}$, where narrow ratios ($<0.001$) often
+          indicate technological signals while wider ratios suggest natural phenomena.
+    ai_context:
+      synonyms:
+      - Bandwidth-Frequency Ratio
+      - BFR
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts: []
+  - name: detection_instrument_sensitivity_factor
+    description: Calculates the effective sensitivity of the detection setup based on telescope and environmental factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{DISF} = (10 - \frac{|\text{AirTempC} - 15|}{10}) \times \text{AtmosTransparency} \times (1 - \frac{\text{HumidityRate}}{200})
+          \times \frac{100 - \text{LunarDistDeg}}{100}$, where values closer to 10 indicate optimal detection sensitivity.
+    ai_context:
+      synonyms:
+      - Detection Instrument Sensitivity Factor
+      - DISF
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: encoding_complexity_index
+    description: Evaluates the sophistication of potential encoding in the signal.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{ECI} = \frac{\text{CompressRatio} \times \text{ComplexIdx} \times \text{EntropyVal}}{10}$, where
+          values above 1.5 suggest deliberate information encoding rather than random patterns.
+    ai_context:
+      synonyms:
+      - Encoding Complexity Index
+      - ECI
+    x_sla:
+      kb_id: 6
+      depends_on: []
+      depends_on_concepts: []
+  - name: signal_stability_metric
+    description: Quantifies overall temporal and spectral stability of a signal.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{SSM} = (1 - \frac{|\text{FreqDriftHzs}|}{\text{FreqMhz} \times 1000}) \times \frac{\text{SigDurSec}}{1
+          + \frac{\text{DoppShiftHz}}{1000}}$, where higher values indicate more stable signals typical of fixed transmitters.
+    ai_context:
+      synonyms:
+      - Signal Stability Metric
+      - SSM
+    x_sla:
+      kb_id: 7
+      depends_on: []
+      depends_on_concepts: []
+  - name: research_priority_index
+    description: Helps researchers prioritize signals for follow-up based on multiple factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{RPI} = (\text{TechSigProb} \times 4 + \frac{\text{BioSigProb}}{100} + \text{SigUnique} \times 2
+          + \frac{\text{AnomScore}}{2}) \times (1 - \text{FalsePosProb})$, where values above 3 indicate high research priority.
+    ai_context:
+      synonyms:
+      - Research Priority Index
+      - RPI
+    x_sla:
+      kb_id: 8
+      depends_on: []
+      depends_on_concepts: []
+  - name: lunar_interference_factor
+    description: Calculates the potential interference from lunar illumination on observations.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{LIF} = (1 - \frac{\text{LunarDistDeg}}{180}) \times (1 - \text{AtmosTransparency})$, where higher
+          values indicate more lunar interference. Values above 0.5 suggest significant lunar contamination in data.
+    ai_context:
+      synonyms:
+      - Lunar Interference Factor
+      - LIF
+    x_sla:
+      kb_id: 9
+      depends_on: []
+      depends_on_concepts: []
+  - name: modulation_complexity_score
+    description: Quantifies the sophistication of signal modulation based on type and stability.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{MCS} = \text{ModIndex} \times (1 + \text{SSM}) \times M_{\text{factor}}$, where $M_{\text{factor}}$
+          is 2 for $\text{ModType} = \text{'AM'}$, 1.5 for 'FM', and 1 for other types. Incorporates Signal Stability Metric
+          (SSM) to weight stable modulations higher.
+    ai_context:
+      synonyms:
+      - Modulation Complexity Score
+      - MCS
+    x_sla:
+      kb_id: 30
+      depends_on:
+      - alien.signal_stability_metric
+      depends_on_concepts: []
+  - name: artificial_intelligence_detection_probability
+    description: Calculates likelihood of artificial intelligence origin based on encoding complexity and technosignature
+      indicators.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{AIDP} = \frac{\text{ECI} \times \text{TOLS}}{1 + \text{NatSrcProb}}$, where ECI (Encoding Complexity
+          Index) and TOLS (Technological Origin Likelihood Score) are weighted against natural source probability.
+    ai_context:
+      synonyms:
+      - Artificial Intelligence Detection Probability
+      - AIDP
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - alien.encoding_complexity_index
+      - alien.technological_origin_likelihood_score
+      depends_on_concepts: []
+  - name: observation_quality_factor
+    description: Provides a comprehensive measure of observational conditions quality.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: '$\text{OQF} = \text{AOI} \times (1 - \text{LIF}) \times (\text{PointAccArc} < 2 ? 1 : \frac{2}{\text{PointAccArc}})$,
+          where AOI (Atmospheric Observability Index) and LIF (Lunar Interference Factor) are combined with telescope pointing
+          accuracy.'
+    ai_context:
+      synonyms:
+      - Observation Quality Factor
+      - OQF
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - alien.atmospheric_observability_index
+      - alien.lunar_interference_factor
+      depends_on_concepts: []
+  - name: information_entropy_ratio
+    description: Compares signal entropy to expected natural background entropy.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{IER} = \frac{\text{EntropyVal}}{\text{NatSrcProb} \times 0.9 + 0.1}$, where values significantly
+          greater than 1 suggest non-natural information content. Uses NatSrcProb as a baseline for expected natural entropy.
+    ai_context:
+      synonyms:
+      - Information Entropy Ratio
+      - IER
+    x_sla:
+      kb_id: 33
+      depends_on: []
+      depends_on_concepts: []
+  - name: signal_processing_efficiency_index
+    description: Evaluates the computational efficiency of signal processing relative to complexity.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{SPEI} = \frac{\text{DecodeIters} \times \text{ProcTimeHrs}}{\text{ECI} \times \text{ComplexIdx}}$,
+          where ECI (Encoding Complexity Index) provides the complexity component to normalize processing time and iterations.
+    ai_context:
+      synonyms:
+      - Signal Processing Efficiency Index
+      - SPEI
+    x_sla:
+      kb_id: 34
+      depends_on:
+      - alien.encoding_complexity_index
+      depends_on_concepts: []
+  - name: celestial_location_significance_factor
+    description: Calculates significance of signal source location based on astronomical targets of interest.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: '$\text{CLSF} = (\text{CelestObj} ? 2 : 1) \times (\text{ObjType} == \text{''Giant''} \&\& \text{ObjMassSol}
+          \text{ between } 0.8 \text{ and } 1.2 ? 1.5 : 1) \times (\text{ObjMetal} > 0 ? \text{ObjMetal} + 1 : 0.5)$, where
+          higher values indicate source locations more likely to harbor intelligent life.'
+    ai_context:
+      synonyms:
+      - Celestial Location Significance Factor
+      - CLSF
+    x_sla:
+      kb_id: 35
+      depends_on: []
+      depends_on_concepts: []
+  - name: confirmation_confidence_score
+    description: Quantifies overall confidence in signal verification across multiple parameters.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: '$\text{CCS} = (1 - \text{FalsePosProb}) \times \text{DecodeConf} \times \text{ClassConf} \times (\text{SNQI}
+          > 0 ? \frac{\text{SNQI}}{10} + 0.5 : 0.1)$, where SNQI (Signal-to-Noise Quality Indicator) provides a quality weighting
+          factor.'
+    ai_context:
+      synonyms:
+      - Confirmation Confidence Score
+      - CCS
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - alien.signal_to_noise_quality_indicator
+      depends_on_concepts: []
+  - name: habitable_zone_signal_relevance
+    description: Assesses signal relevance based on source's position in habitable zone.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: '$\text{HZSR} = \text{TOLS} \times (\text{ObjType} == \text{''Dwarf''} ? (0.7 \leq \text{ObjMassSol} \leq
+          1.4 ? (0.8 \leq \frac{\text{SourceDistLy}}{\sqrt{\text{ObjMassSol}}} \leq 1.7 ? 2 : 0.5) : 0.3) : 0.1)$, where TOLS
+          (Technological Origin Likelihood Score) is weighted by stellar habitability factors.'
+    ai_context:
+      synonyms:
+      - Habitable Zone Signal Relevance
+      - HZSR
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - alien.technological_origin_likelihood_score
+      depends_on_concepts: []
+  - name: pattern_recognition_confidence
+    description: Measures confidence in identified signal patterns based on multiple factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: '$\text{PRC} = (\text{RepeatCount} > 1 ? 1 + \log_{10}(\text{RepeatCount}) : 0.5) \times (\text{EntropyVal}
+          < 0.9 ? 1 : 0.3) \times \text{SCR}$, where SCR (Signal Complexity Ratio) provides complexity weighting.'
+    ai_context:
+      synonyms:
+      - Pattern Recognition Confidence
+      - PRC
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - alien.signal_complexity_ratio
+      depends_on_concepts: []
+  - name: ccs_approximation
+    description: Simplified CCS calculation using direct signal-to-noise ratio values when full Signal-to-Noise Quality Indicator
+      (SNQI) data is unavailable.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: '$(1 - \text{FalsePosProb}) \times \text{DecodeConf} \times (\text{SNR} - 0.1 \times |\text{NoiseFloorDbm}|
+          > 0 ? \frac{\text{SNR} - 0.1 \times |\text{NoiseFloorDbm}|}{10} + 0.5 : 0.1)$'
+    ai_context:
+      synonyms:
+      - CCS Approximation
+    x_sla:
+      kb_id: 47
+      depends_on:
+      - alien.confirmation_confidence_score
+      depends_on_concepts: []
+  - name: bandwidth_to_frequency_ratio
+    description: Normalized signal width relative to its central frequency.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: $\text{BFR} = \frac{\text{BwHz}}{\text{CenterFreqMhz} \times 1{,}000{,}000}$, used to characterize signal
+          spread relative to its frequency band.
+    ai_context:
+      synonyms:
+      - Bandwidth-to-Frequency Ratio
+      - BFR
+    x_sla:
+      kb_id: 51
+      depends_on: []
+      depends_on_concepts: []

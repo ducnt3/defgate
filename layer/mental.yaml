@@ -1,0 +1,823 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: mental
+  description: LiveSQLBench-Base-Lite database 'mental' (SQLite).
+  ai_context:
+    concepts: 'High-Risk Patient: A patient with suicrisk \in \{High, Severe\} or mental\_health\_scores[''depression''][''phq9\_score'']
+      > 15 or mental\_health\_scores[''anxiety''][''gad7\_score''] > 15,
+
+      Treatment-Resistant Patient: A patient with txresp = Poor and txadh \in \{Medium, High\}
+
+      Complex Care Needs: A patient with SRP > 20\% and PFIS > 2.5 and subuse \in \{Opioids, Multiple\}
+
+      Stable Recovery Patient: A patient with recstatus = Stable and funcimpv \in \{Moderate, Significant\}
+
+      Low Engagement Risk: A patient with TES < 1.5 and txeng \in \{Low, Non-compliant\}
+
+      Resource-Supported Facility: A facility with resource_score \geq 2 \text{where } resource_score = \begin{cases} 3 &
+      \text{if } support\_and\_resources[''community\_resources''] = Comprehensive \\ 2 & \text{if } support\_and\_resources[''community\_resources'']
+      = Adequate \\ 1 & \text{if } support\_and\_resources[''community\_resources''] = Limited \end{cases}.
+
+      High Social Support Patient: A patient with SSE \geq 5
+
+      Frequent Crisis Patient: A patient with CIF > 2
+
+      Non-Compliant Patient: A patient with txadh = Non-compliant and medadh = Non-compliant
+
+      High Appointment Adherence: A patient with MAR < 1
+
+      High-Need, Under-Resourced Facility: A facility where FRPI > 4.5 and FRAI < 1.5, \text{indicating high Facility Risk
+      Profile Index (FRPI) and low Facility Resource Adequacy Index (FRAI)}
+
+      Facility with Engaged but High-Impairment Population: A facility where EAS > 2.0 and PFIS > 2.0, \text{showing high
+      Engagement-Adherence Score (EAS) alongside high Patient Functional Impairment Score (PFIS)}
+
+      Patient with Strong Recovery Capital: A patient where SSE \geq 5 and their funcimp value corresponds to a score of 1
+      (Mild), potentially indicating strong basis for sustained recovery. Relates to concepts measured by SSE and PFIS.
+
+      Facility Attrition Risk Indicator: A facility where EAS < 1.5 and MAR > 2.5, \text{based on low Engagement-Adherence
+      Score (EAS) and high Missed Appointment Rate (MAR)}
+
+      Well-Resourced High-Support Environment: A facility where FRAI \geq 2.0 and the average SSE \geq 4.5, \text{indicating
+      high Facility Resource Adequacy Index (FRAI) and high average Social Support Effectiveness (SSE)}
+
+      Patient with Severe Comorbid Distress Profile: A patient where mental_health_scores[''depression''][''phq9_score'']
+      \geq 15 AND mental_health_scores[''anxiety''][''gad7_score''] \geq 15 AND funcimp = ''Severe''. \text{This profile relates
+      to high individual contributions to APSF, AGSF, and PFIS}.
+
+      Facility with Potential Treatment Inertia: A facility where TES > 2.2 and TAR < 0.6, \text{based on Therapy Engagement
+      Score (TES) and Treatment Adherence Rate (TAR)}
+
+      Patient with High Crisis & Low Support Profile: A patient where their individual crisisint count (from treatmentbasics
+      table) > 2 AND their individual SSE score (calculated from assessmentsocialanddiagnosis) < 3. \text{This profile relates
+      to high contribution to CIF and low individual SSE}.
+
+      Facility Demonstrating Strong Patient Retention: A facility where TAR > 0.75 and MAR < 1.0, \text{based on Treatment
+      Adherence Rate (TAR) and Missed Appointment Rate (MAR)}
+
+      High Severity, High Risk Patient Group: A patient where (mental_health_scores[''depression''][''phq9_score''] > 19 OR
+      mental_health_scores[''anxiety''][''gad7_score''] > 14) AND suicrisk IN {''High'', ''Severe''}.
+
+      Facility with High Clinical Leverage Potential: A facility where EAS > 2.5 AND SSI > 15, \text{indicating high Engagement-Adherence
+      Score (EAS) alongside a high Symptom Severity Index (SSI).}
+
+      Patient Exhibiting Fragile Stability: A patient meeting Stable Recovery Patient criteria BUT having an average missappt
+      > 2 across their encounters OR an individual SSE score < 3. \text{Combines Stable Recovery Patient status with risk
+      factors related to MAR and SSE}.
+
+      Resource-Intensive High-Risk Patient Cohort: A patient meeting criteria for both Complex Care Needs AND Frequent Crisis
+      Patient (17).
+
+      Facility with Potential Engagement-Outcome Disconnect: A facility where TES > 2.0 AND RTI < 0.8, \text{indicating high
+      Therapy Engagement Score (TES) but a low Recovery Trajectory Index (RTI).}
+
+      Systemically Stressed Facility Environment: A facility where RDD > 1.0 AND meeting criteria for Facility Attrition Risk
+      Indicator. \text{Combines a high Resource-Demand Differential (RDD) with indicators of high attrition risk.}
+
+      Facility Performance Quadrant (FPQ): A facility is assigned to one of four quadrants: ''High Adherence, High Stability''
+      if TAR ≥ median_tar and PSM ≥ median_psm; ''High Adherence, Low Stability'' if TAR ≥ median_tar and PSM < median_psm;
+      ''Low Adherence, High Stability'' if TAR < median_tar and PSM ≥ median_psm; ''Low Adherence, Low Stability'' if TAR
+      < median_tar and PSM < median_psm.
+
+      Stale Treatment Outcome Records: Records in the `treatmentoutcomes` table where the `timemark` of the linked encounter
+      in the `encounters` table is older than a defined interval (e.g., 60 days).'
+    value_notes: 'PHQ-9 Score (Depression): Ranges from 0 to 27. A score of 0–4 indicates minimal depression, 5–9 mild, 10–14
+      moderate, 15–19 moderately severe, and 20–27 severe.
+
+      GAD-7 Score (Anxiety): Ranges from 0 to 21. A score of 0–4 indicates minimal anxiety, 5–9 mild, 10–14 moderate, and
+      15–21 severe.
+
+      Suicide Risk Level: Ranges from Low to Severe. Low indicates minimal risk, Medium indicates some concern, High indicates
+      immediate concern, and Severe indicates urgent intervention needed.
+
+      Therapy Engagement: Ranges from Non-compliant to High. Non-compliant indicates no participation, Low indicates minimal
+      participation, Medium indicates regular participation, and High indicates active engagement.
+
+      Community Resources: Ranges from Limited to Comprehensive. Limited indicates few or no resources, Adequate indicates
+      sufficient resources, and Comprehensive indicates extensive resources.
+
+      Functional Impairment: Ranges from Mild to Severe. Mild indicates minimal impact on daily life, Moderate indicates noticeable
+      impact, and Severe indicates significant disruption.
+
+      Treatment Adherence: Ranges from Non-compliant to High. Non-compliant indicates no adherence, Low indicates occasional
+      adherence, Medium indicates regular adherence, and High indicates consistent adherence.
+
+      Crisis Intervention Count: A numeric value indicating the number of crisis interventions. A value of 0 indicates no
+      interventions, while higher values (e.g., 3) indicate frequent interventions.
+
+      Social Support Level: Ranges from Limited to Strong. Limited indicates minimal support, Moderate indicates some support,
+      and Strong indicates robust support.
+
+      Missed Appointment Count: A numeric value indicating the number of missed appointments. A value of 0 indicates perfect
+      attendance, while higher values (e.g., 5) indicate frequent absences.'
+  datasets:
+  - name: mental.assessmentbasics
+    source: assessmentbasics
+    description: null
+    fields:
+    - name: abkey
+      description: A VARCHAR(30) primary key for each assessment (e.g., 'AB001').
+    - name: atype
+      description: An enum (assessmenttype_enum) capturing the assessment type (Initial, Emergency, Routine, Follow-up).
+    - name: amethod
+      description: An enum (assessmentmethod_enum) for how the assessment was done (Phone, Self-report, In-person, Telehealth).
+    - name: adurmin
+      description: A SMALLINT indicating assessment duration in minutes (e.g., 45).
+    - name: alang
+      description: An enum (assessmentlanguage_enum) describing which language was used (Chinese, French, Spanish, English,
+        Other).
+    - name: avalid
+      description: An enum (assessmentvalidity_enum) capturing validity (Questionable, Invalid, Valid).
+    - name: respconsist
+      description: An enum (responseconsistency_enum) describing response consistency (Medium, High, Low).
+    - name: symptvalid
+      description: An enum (symptomvalidity_enum) describing symptom validity (Questionable, Valid, Invalid).
+    - name: patownerref
+      description: A VARCHAR(20) FK referencing Patients(PatKey), linking the assessment to its patient.
+  - name: mental.assessmentsocialanddiagnosis
+    source: assessmentsocialanddiagnosis
+    description: null
+    fields:
+    - name: asdkey
+      description: A VARCHAR(30) primary key matching ABKey from AssessmentBasics (FK).
+    - name: recstatus
+      description: An enum (recoverystatus_enum) describing recovery status (Relapse, Stable, Advanced, Early).
+    - name: socsup
+      description: An enum (socialsupportlevel_enum) measuring social support (Strong, Limited, Moderate).
+    - name: faminv
+      description: An enum (familyinvolvement_enum) indicating family involvement level (Low, High, Medium).
+    - name: relqual
+      description: An enum (relationshipquality_enum) describing overall relationship quality (Poor, Conflicted, Good, Fair).
+    - name: workfunc
+      description: An enum (workfunctioning_enum) referencing work functioning (Disabled, Poor, Fair, Good).
+    - name: socfunc
+      description: An enum (socialfunctioning_enum) referencing social functioning (Isolated, Fair, Good, Poor).
+    - name: adlfunc
+      description: An enum (adlfunctioning_enum) describing ADL performance (Minimal Help, Independent, Moderate Help, Dependent).
+    - name: strslvl
+      description: A NUMERIC(3,1) measuring perceived stress level (e.g., 6.0).
+    - name: copskill
+      description: An enum (copingskills_enum) capturing coping skill quality (Good, Poor, Fair, Limited).
+    - name: resscr
+      description: A NUMERIC(3,1) measuring resilience (e.g., 5.5).
+    - name: inlevel
+      description: An enum (insightlevel_enum) describing insight (Fair, Good, Poor).
+    - name: motivlevel
+      description: An enum (motivationlevel_enum) referencing motivation (High, Low, Medium).
+    - name: primdx
+      description: An enum (primarydx_enum) for the primary diagnosis (Anxiety, PTSD, Bipolar, Schizophrenia, Depression).
+    - name: secdx
+      description: An enum (secondarydx_enum) for secondary diagnosis (OCD, Personality Disorder, Substance Use, Eating Disorder).
+    - name: dxdurm
+      description: A SMALLINT specifying diagnosis duration in months (e.g., 12).
+    - name: prevhosp
+      description: A SMALLINT counting past hospitalizations (e.g., 2).
+    - name: lasthospdt
+      description: A DATE capturing the date of the last hospitalization (e.g., '2025-01-10').
+    - name: qolscr
+      description: A SMALLINT measuring Quality of Life score (0–100).
+    - name: funcimp
+      description: An enum (functionalimpairment_enum) describing functional impairment (Severe, Moderate, Mild).
+  - name: mental.assessmentsymptomsandrisk
+    source: assessmentsymptomsandrisk
+    description: null
+    fields:
+    - name: asrkey
+      description: A VARCHAR(30) primary key matching ABKey from AssessmentBasics (FK).
+    - name: suicideation
+      description: An enum (suicidalideation_enum) capturing suicidal ideation (Intent, Active, Plan, Passive).
+    - name: suicrisk
+      description: An enum (suiciderisk_enum) describing suicide risk level (Medium, High, Low, Severe).
+    - name: selfharm
+      description: An enum (selfharm_enum) indicating self-harm history (Recent, Past, Current).
+    - name: violrisk
+      description: An enum (violencerisk_enum) for violence risk (Medium, Low, High).
+    - name: subuse
+      description: An enum (substanceuse_enum) describing which substance is used (Cannabis, Opioids, Alcohol, Multiple).
+    - name: subusefreq
+      description: An enum (substanceusefrequency_enum) for how often substances are used (Daily, Never, Occasional, Regular).
+    - name: subusesev
+      description: An enum (substanceuseseverity_enum) describing severity (Mild, Moderate, Severe).
+    - name: mental_health_scores
+      description: '{"column_meaning": "JSONB column. Aggregates scores related to mental health symptoms and risk factors,
+        such as depression, anxiety, and other symptom metrics.", "fields_meaning": {"anxiety": {"gad7_score": "A SMALLINT
+        for GAD-7 score (0–21).", "gad7_severity": "An enum (gad7severity_enum) for anxiety severity (Mild, Moderate, Severe)."},
+        "depression": {"phq9_score": "A SMALLINT for PHQ-9 score (0–27).", "phq9_severity": "An enum (phq9severity_enum) for
+        depression severity (Moderately Severe, Mild, Severe, Moderate)."}, "symptom_scores": ["A NUMERIC(3,1) measuring mood
+        status (e.g., 5.0).", "A NUMERIC(3,1) measuring anxiety level (e.g., 4.5).", "A NUMERIC(3,1) measuring sleep quality
+        (e.g., 3.0).", "A NUMERIC(3,1) measuring appetite (e.g., 2.5).", "A NUMERIC(3,1) measuring energy (e.g., 6.0).", "A
+        NUMERIC(3,1) measuring concentration (e.g., 5.5).", "A NUMERIC(3,1) measuring interest/enjoyment (e.g., 4.0).", "A
+        NUMERIC(3,1) measuring hopelessness (e.g., 2.0)."]}}'
+  - name: mental.clinicians
+    source: clinicians
+    description: null
+    fields:
+    - name: clinkey
+      description: A VARCHAR(20) primary key uniquely identifying the clinician (e.g., 'CLN001').
+    - name: clinconf
+      description: An enum (clinicianconfidence_enum) capturing the clinician's confidence (Medium, Low, High).
+    - name: assesslim
+      description: An enum (assessmentlimitations_enum) describing any limitations (Cognitive, Engagement, Language).
+    - name: docustat
+      description: An enum (documentationstatus_enum) for documentation status (Complete, Incomplete, Pending).
+    - name: billcode
+      description: A VARCHAR(15) storing billing or service code (e.g., '99214').
+    - name: nxtrevdt
+      description: A DATE indicating next planned review date (e.g., '2025-06-01').
+    - name: carecoord
+      description: An enum (carecoordination_enum) describing care coordination level (Intensive, Regular, Limited).
+    - name: refneed
+      description: An enum (referralneeds_enum) capturing referral needs (Services, Testing, Specialist).
+    - name: fuptype
+      description: An enum (followuptype_enum) describing follow-up type (Therapy, Routine, Urgent, Medication Check).
+    - name: fupfreq
+      description: An enum (followupfrequency_enum) describing follow-up frequency (Weekly, Quarterly, Biweekly, Monthly).
+    - name: facconnect
+      description: A VARCHAR(20) FK referencing Facilities(FacKey), linking this clinician to a facility.
+  - name: mental.encounters
+    source: encounters
+    description: null
+    fields:
+    - name: enckey
+      description: A VARCHAR(30) primary key identifying the encounter (e.g., 'ENC001').
+    - name: timemark
+      description: A TIMESTAMP for when the encounter or record was created/logged.
+    - name: abref
+      description: A VARCHAR(30) FK referencing AssessmentBasics(ABKey).
+    - name: patref
+      description: A VARCHAR(20) FK referencing Patients(PatKey).
+    - name: clinid
+      description: A VARCHAR(20) referencing the clinician ID (not an enforced FK).
+    - name: facid
+      description: A VARCHAR(20) referencing the facility ID (not an enforced FK).
+    - name: missappt
+      description: A NUMERIC(2,1) capturing how many appointments were missed or how frequently (e.g., 1.0).
+    - name: txbarrier
+      description: An enum (treatmentbarriers_enum) indicating barriers to treatment (Multiple, Time, Financial, Transportation).
+    - name: nxapptdt
+      description: A DATE capturing the next appointment date (e.g., '2025-06-10').
+    - name: dqscore
+      description: A SMALLINT data quality score (0–100 scale).
+    - name: assesscomplete
+      description: A VARCHAR(250) note on assessment completeness (e.g., 'Sections B & C incomplete').
+  - name: mental.facilities
+    source: facilities
+    description: null
+    fields:
+    - name: fackey
+      description: A VARCHAR(20) primary key uniquely identifying the facility (e.g., 'FAC001').
+    - name: rsource
+      description: An enum (referralsource_enum) for how the patient was referred (Self, Court, Physician, Emergency, Family).
+    - name: envstress
+      description: An enum (environmentalstressors_enum) describing stressors in the environment (Mild, Moderate, Severe).
+    - name: lifeimpact
+      description: An enum (lifeeventsimpact_enum) showing how life events impact the patient (Mild, Moderate, Severe).
+    - name: seasonpat
+      description: An enum (seasonalpattern_enum) capturing any seasonal pattern in symptoms (Summer, Winter, Variable).
+    - name: leglissue
+      description: An enum (legalissues_enum) describing the patient's legal issues (Resolved, Pending, Ongoing).
+    - name: ssystemchg
+      description: An enum (supportsystemchanges_enum) describing changes in support system (Variable, Improved, Declined).
+    - name: support_and_resources
+      description: '{"column_meaning": "JSONB column. Stores information about the facility''s support services, community
+        resources, emergency contacts, and plan statuses.", "fields_meaning": {"community_resources": "An enum (communityresources_enum)
+        describing local resource availability (Limited, Comprehensive, Adequate).", "emergency_contact": "A VARCHAR(200)
+        capturing emergency contact info or phone numbers (e.g., ''Hotline: 1-800-xxx'').", "plans": {"crisis_plan_status":
+        "An enum (crisisplanstatus_enum) for the crisis plan status (Not Needed, Needs Update, In Place).", "safety_plan_status":
+        "An enum (safetyplanstatus_enum) for the safety plan status (Needs Update, In Place, Not Needed)."}, "support_services":
+        "A VARCHAR(200) listing available or recommended support services (e.g., ''Peer support group, vocational rehab'')."}}'
+  - name: mental.patients
+    source: patients
+    description: null
+    fields:
+    - name: patkey
+      description: A VARCHAR(20) primary key uniquely identifying each patient (e.g., 'PAT001').
+    - name: patage
+      description: A SMALLINT indicating the patient's age in years.
+    - name: patgender
+      description: An enum (patientgender_enum) for the patient's gender (Other, F, M).
+    - name: pateth
+      description: An enum (patientethnicity_enum) indicating the patient's ethnicity (Other, Hispanic, African, Asian, Caucasian).
+    - name: edulevel
+      description: An enum (educationlevel_enum) describing highest education achieved (High School, Other, Bachelor, Master,
+        Doctorate).
+    - name: empstat
+      description: An enum (employmentstatus_enum) capturing employment status (Retired, Employed, Unemployed, Disabled, Student).
+    - name: maristat
+      description: An enum (maritalstatus_enum) describing marital status (Widowed, Married, Single, Divorced).
+    - name: livingarr
+      description: An enum (livingarrangement_enum) for living arrangement (Alone, Partner, Family, Group Home, Homeless).
+    - name: insurtype
+      description: An enum (insurancetype_enum) referencing type of insurance (Medicaid, Medicare, Private).
+    - name: insurstat
+      description: An enum (insurancestatus_enum) describing insurance status (Pending, Approved, Denied).
+    - name: disabstat
+      description: An enum (disabilitystatus_enum) indicating disability status (Pending, Permanent, Temporary).
+    - name: housestable
+      description: An enum (housingstability_enum) describing housing stability (Homeless, Stable, At Risk, Unstable).
+    - name: cultfactor
+      description: An enum (culturalfactors_enum) capturing relevant cultural factors (Language, Beliefs, Family, Multiple).
+    - name: stigmaimp
+      description: An enum (stigmaimpact_enum) describing stigma impact (Moderate, Mild, Severe).
+    - name: finstress
+      description: An enum (financialstress_enum) describing financial stress level (Severe, Mild, Moderate).
+    - name: clinleadref
+      description: null
+  - name: mental.treatmentbasics
+    source: treatmentbasics
+    description: null
+    fields:
+    - name: txkey
+      description: A SERIAL primary key for each treatment record (e.g., 101).
+    - name: encref
+      description: A VARCHAR(30) FK referencing Encounters(EncKey).
+    - name: curmed
+      description: A TEXT field listing current medications (e.g., 'SSRIs, Mood stabilizer').
+    - name: medadh
+      description: An enum (medicationadherence_enum) for medication adherence (Medium, Low, Non-compliant, High).
+    - name: medside
+      description: An enum (medicationsideeffects_enum) describing side effect severity (Mild, Moderate, Severe).
+    - name: medchg
+      description: An enum (medicationchanges_enum) for medication changes (Dose Adjustment, Augmentation, Switch).
+    - name: crisisint
+      description: A NUMERIC(2,1) capturing any crisis interventions count or measure (e.g., 2.0).
+    - name: therapy_details
+      description: '{"column_meaning": "JSONB column. Captures details about the therapy provided, including type, frequency,
+        duration, engagement, and changes.", "fields_meaning": {"changes": "An enum (therapychanges_enum) for therapy changes
+        (Frequency Change, Modality Change, Therapist Change).", "duration_months": "A SMALLINT capturing the therapy duration
+        in months (e.g., 6).", "engagement": "An enum (therapyengagement_enum) describing engagement (Medium, High, Low, Non-compliant).",
+        "frequency": "An enum (therapyfrequency_enum) describing therapy frequency (Biweekly, Monthly, Weekly).", "type":
+        "An enum (therapytype_enum) describing therapy modality (DBT, Group, Psychodynamic, CBT)."}}'
+  - name: mental.treatmentoutcomes
+    source: treatmentoutcomes
+    description: null
+    fields:
+    - name: txoutkey
+      description: A SERIAL primary key for treatment outcome records (e.g., 201).
+    - name: txref
+      description: An INT FK referencing TreatmentBasics(TxKey).
+    - name: thprog
+      description: An enum (therapyprogress_enum) describing therapy progress (Fair, Good, Poor).
+    - name: txadh
+      description: An enum (treatmentadherence_enum) referencing overall treatment adherence (Non-compliant, Medium, Low,
+        High).
+    - name: txresp
+      description: An enum (treatmentresponse_enum) for treatment response (Poor, Good, Partial).
+    - name: sideburd
+      description: An enum (sideeffectburden_enum) describing side effect burden (Mild, Moderate, Severe).
+    - name: txgoalstat
+      description: An enum (treatmentgoalsstatus_enum) for treatment goals status (Not Started, Achieved, In Progress, Modified).
+    - name: recgoalstat
+      description: An enum (recoverygoalsstatus_enum) for recovery goals status (Not Started, Achieved, In Progress, Modified).
+    - name: sympimp
+      description: An enum (symptomimprovement_enum) indicating symptom improvement (Moderate, Minimal, Significant).
+    - name: funcimpv
+      description: An enum (functionalimprovement_enum) capturing functional improvement (Moderate, Minimal, Significant).
+    - name: workstatchg
+      description: An enum (workstatuschanges_enum) referencing changes in work status (Leave, Reduced Hours, Terminated).
+    - name: satscr
+      description: A NUMERIC(3,1) satisfaction score (0–10 scale) (e.g., 8.5).
+    - name: theralliance
+      description: An enum (therapeuticalliance_enum) describing alliance (Moderate, Poor, Strong, Weak).
+    - name: txeng
+      description: An enum (treatmentengagement_enum) describing overall engagement (Non-compliant, High, Medium, Low).
+    - name: txsat
+      description: An enum (treatmentsatisfaction_enum) describing treatment satisfaction (Medium, Dissatisfied, Low, High).
+  metrics:
+  - name: average_phq_9_score_by_facility
+    description: Calculates the average PHQ-9 depression score for patients assessed at a specific facility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: APSF = \frac{\sum_{i \in assessmentsymptomsandrisk} (mental\_health\_scores_i['depression']['phq9\_score'])}
+          {|assessmentsymptomsandrisk|}
+    ai_context:
+      synonyms:
+      - Average PHQ-9 Score by Facility
+      - APSF
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: average_gad_7_score_by_facility
+    description: Calculates the average GAD-7 anxiety score for patients assessed at a specific facility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: AGSF = \frac{\sum_{i \in assessmentsymptomsandrisk} (mental\_health\_scores_i['anxiety']['gad7\_score'])}
+          {|assessmentsymptomsandrisk|}, \text{where } mental\_health\_scores_i['anxiety']['gad7\_score'] \text{ is the GAD-7
+          score for each assessment in the assessmentsymptomsandrisk table, linked to a facility via encounters.facid}
+    ai_context:
+      synonyms:
+      - Average GAD-7 Score by Facility
+      - AGSF
+    x_sla:
+      kb_id: 1
+      depends_on: []
+      depends_on_concepts: []
+  - name: treatment_adherence_rate
+    description: Measures the proportion of patients with high or medium treatment adherence at a facility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TAR = \frac{|treatmentoutcomes \text{ with } txadh \in \{High, Medium\}|} {|treatmentoutcomes|}
+    ai_context:
+      synonyms:
+      - Treatment Adherence Rate
+      - TAR
+    x_sla:
+      kb_id: 2
+      depends_on: []
+      depends_on_concepts: []
+  - name: suicide_risk_prevalence
+    description: Calculates the percentage of assessments indicating high or severe suicide risk at a facility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SRP = \frac{|assessmentsymptomsandrisk \text{ with } suicrisk \in \{High, Severe\}|} {|assessmentsymptomsandrisk|}
+          \times 100
+    ai_context:
+      synonyms:
+      - Suicide Risk Prevalence
+      - SRP
+    x_sla:
+      kb_id: 3
+      depends_on: []
+      depends_on_concepts: []
+  - name: therapy_engagement_score
+    description: Computes an average engagement score across therapy sessions.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TES = \frac{\sum_{i \in treatmentbasics} (therapy\_details_i['engagement\_score'])} {|treatmentbasics|},
+          \text{where } engagement\_score = \begin{cases} 3 & \text{if } therapy\_details['engagement'] = High \\ 2 & \text{if
+          } therapy\_details['engagement'] = Medium \\ 1 & \text{if } therapy\_details['engagement'] = Low \\ 0 & \text{if
+          } therapy\_details['engagement'] = Non-compliant \end{cases}, \text{and } therapy\_details \text{ is the JSONB column
+          in the treatmentbasics table}
+    ai_context:
+      synonyms:
+      - Therapy Engagement Score
+      - TES
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts: []
+  - name: facility_resource_adequacy_index
+    description: Quantifies the adequacy of community resources available at a facility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: FRAI = \frac{\sum_{i \in facilities} resource\_score_i} {|facilities|}, \text{where } resource\_score
+          = \begin{cases} 3 & \text{if } support\_and\_resources['community\_resources'] = Comprehensive \\ 2 & \text{if }
+          support\_and\_resources['community\_resources'] = Adequate \\ 1 & \text{if } support\_and\_resources['community\_resources']
+          = Limited \end{cases}, \text{and } support\_and\_resources \text{ is the JSONB column in the facilities table}
+    ai_context:
+      synonyms:
+      - Facility Resource Adequacy Index
+      - FRAI
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: patient_functional_impairment_score
+    description: Calculates an average functional impairment score across patients.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PFIS = \frac{\sum_{i \in assessmentsocialanddiagnosis} funcimp\_score_i} {|assessmentsocialanddiagnosis|},
+          \text{where } funcimp\_score = \begin{cases} 3 & \text{if } funcimp = Severe \\ 2 & \text{if } funcimp = Moderate
+          \\ 1 & \text{if } funcimp = Mild \end{cases}
+    ai_context:
+      synonyms:
+      - Patient Functional Impairment Score
+      - PFIS
+    x_sla:
+      kb_id: 6
+      depends_on: []
+      depends_on_concepts: []
+  - name: crisis_intervention_frequency
+    description: Measures the average number of crisis interventions per patient at a facility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CIF = \frac{\sum_{i \in treatmentbasics} crisisint_i} {|patients|}
+    ai_context:
+      synonyms:
+      - Crisis Intervention Frequency
+      - CIF
+    x_sla:
+      kb_id: 7
+      depends_on: []
+      depends_on_concepts: []
+  - name: social_support_effectiveness
+    description: Evaluates the effectiveness of social support based on social support level and relationship quality.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SSE = \frac{\sum_{i \in assessmentsocialanddiagnosis} (socsup\_score_i + relqual\_score_i)} {|assessmentsocialanddiagnosis|},
+          \text{where } socsup\_score = \begin{cases} 3 & \text{if } socsup = Strong \\ 2 & \text{if } socsup = Moderate \\
+          1 & \text{if } socsup = Limited \end{cases}, \text{and } relqual\_score = \begin{cases} 3 & \text{if } relqual =
+          Good \\ 2 & \text{if } relqual = Fair \\ 1 & \text{if } relqual = Poor \\ 0 & \text{if } relqual = Conflicted \end{cases}
+    ai_context:
+      synonyms:
+      - Social Support Effectiveness
+      - SSE
+    x_sla:
+      kb_id: 8
+      depends_on: []
+      depends_on_concepts: []
+  - name: missed_appointment_rate
+    description: Calculates the average number of missed appointments per patient at a facility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MAR = \frac{\sum_{i \in encounters} missappt_i} {|patients|}
+    ai_context:
+      synonyms:
+      - Missed Appointment Rate
+      - MAR
+    x_sla:
+      kb_id: 9
+      depends_on: []
+      depends_on_concepts: []
+  - name: symptom_severity_index
+    description: Calculates a combined average symptom severity score for a facility, based on depression and anxiety.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SSI = \frac{APSF + AGSF}{2}, \text{using Average PHQ-9 Score (APSF) and Average GAD-7 Score (AGSF)}
+    ai_context:
+      synonyms:
+      - Symptom Severity Index
+      - SSI
+    x_sla:
+      kb_id: 30
+      depends_on:
+      - mental.average_gad_7_score_by_facility
+      - mental.average_phq_9_score_by_facility
+      depends_on_concepts: []
+  - name: engagement_adherence_score
+    description: Computes a composite score reflecting patient participation and adherence to treatment plans at a facility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EAS = \frac{TES + (TAR \times 3)}{2}, \text{normalizing Treatment Adherence Rate (TAR) to the Therapy
+          Engagement Score (TES) scale (0-3)}
+    ai_context:
+      synonyms:
+      - Engagement-Adherence Score
+      - EAS
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - mental.therapy_engagement_score
+      - mental.treatment_adherence_rate
+      depends_on_concepts: []
+  - name: facility_risk_profile_index
+    description: Generates an index indicating the overall risk level associated with the patient population at a facility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: FRPI = (\frac{SRP}{100} \times 5) + PFIS, \text{weighting Suicide Risk Prevalence (SRP) and combining
+          with Patient Functional Impairment Score (PFIS)}
+    ai_context:
+      synonyms:
+      - Facility Risk Profile Index
+      - FRPI
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - mental.patient_functional_impairment_score
+      - mental.suicide_risk_prevalence
+      depends_on_concepts: []
+  - name: patient_stability_metric
+    description: Calculates an index reflecting patient stability, inversely related to crisis frequency and missed appointments.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PSM = \frac{1}{1 + CIF + MAR}, \text{where higher values indicate greater stability based on Crisis Intervention
+          Frequency (CIF) and Missed Appointment Rate (MAR)}
+    ai_context:
+      synonyms:
+      - Patient Stability Metric
+      - PSM
+    x_sla:
+      kb_id: 33
+      depends_on:
+      - mental.crisis_intervention_frequency
+      - mental.missed_appointment_rate
+      depends_on_concepts: []
+  - name: resource_demand_differential
+    description: Measures the potential gap between average patient functional needs and available facility resources.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RDD = PFIS - FRAI, \text{comparing Patient Functional Impairment Score (PFIS) to Facility Resource Adequacy
+          Index (FRAI)}
+    ai_context:
+      synonyms:
+      - Resource-Demand Differential
+      - RDD
+    x_sla:
+      kb_id: 34
+      depends_on:
+      - mental.facility_resource_adequacy_index
+      - mental.patient_functional_impairment_score
+      depends_on_concepts: []
+  - name: socio_environmental_support_index
+    description: Computes a composite index reflecting the quality of the patient's social environment and the facility's
+      resource context.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SESI = \frac{SSE_{avg} + FRAI}{2}, \text{combining average Social Support Effectiveness (SSE) across patients
+          with Facility Resource Adequacy Index (FRAI)}
+    ai_context:
+      synonyms:
+      - Socio-Environmental Support Index
+      - SESI
+    x_sla:
+      kb_id: 35
+      depends_on:
+      - mental.facility_resource_adequacy_index
+      - mental.social_support_effectiveness
+      depends_on_concepts: []
+  - name: adherence_effectiveness_ratio
+    description: Calculates a ratio comparing treatment adherence rate to the average functional impairment, suggesting potential
+      treatment impact relative to need.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: AER = \frac{TAR}{PFIS}, \text{using Treatment Adherence Rate (TAR) and Patient Functional Impairment Score
+          (PFIS) (handle PFIS=0)}
+    ai_context:
+      synonyms:
+      - Adherence Effectiveness Ratio
+      - AER
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - mental.patient_functional_impairment_score
+      - mental.treatment_adherence_rate
+      depends_on_concepts: []
+  - name: engagement_deficit_index
+    description: Quantifies the degree of patient disengagement, considering both therapy engagement scores and appointment
+      attendance.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EDI = (3 - TES) \times (1 + MAR), \text{calculating the gap from maximum Therapy Engagement Score (TES)
+          weighted by Missed Appointment Rate (MAR)}
+    ai_context:
+      synonyms:
+      - Engagement Deficit Index
+      - EDI
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - mental.missed_appointment_rate
+      - mental.therapy_engagement_score
+      depends_on_concepts: []
+  - name: comprehensive_facility_risk_score
+    description: A normalized index assessing overall facility risk based on combined depression severity, suicide risk prevalence,
+      and functional impairment.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CFRS = \frac{APSF}{27} + \frac{SRP}{100} + \frac{PFIS}{3}, \text{normalizing Average PHQ-9 Score (APSF),
+          Suicide Risk Prevalence (SRP), and Patient Functional Impairment Score (PFIS) to a 0-1 scale and summing}
+    ai_context:
+      synonyms:
+      - Comprehensive Facility Risk Score
+      - CFRS
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - mental.average_phq_9_score_by_facility
+      - mental.patient_functional_impairment_score
+      - mental.suicide_risk_prevalence
+      depends_on_concepts: []
+  - name: support_system_pressure_index
+    description: Index assessing the pressure on support systems based on crisis frequency relative to social support effectiveness.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SSPI = \frac{CIF}{SSE_{avg} + 1}, \text{calculating Crisis Intervention Frequency (CIF) relative to average
+          Social Support Effectiveness (SSE) (adding 1 to avoid division by zero)}
+    ai_context:
+      synonyms:
+      - Support System Pressure Index
+      - SSPI
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - mental.crisis_intervention_frequency
+      - mental.social_support_effectiveness
+      depends_on_concepts: []
+  - name: clinical_improvement_potential_index
+    description: Calculates a ratio comparing patient engagement/adherence to overall symptom severity at a facility, suggesting
+      potential responsiveness to intervention.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CIPI = \frac{EAS}{SSI + 1}, \text{using Engagement-Adherence Score (EAS) and Symptom Severity Index (SSI).
+          Higher values suggest higher engagement relative to current symptom burden.}
+    ai_context:
+      synonyms:
+      - Clinical Improvement Potential Index
+      - CIPI
+    x_sla:
+      kb_id: 50
+      depends_on:
+      - mental.engagement_adherence_score
+      - mental.symptom_severity_index
+      depends_on_concepts: []
+  - name: facility_efficiency_index
+    description: Estimates facility efficiency by relating the achieved patient stability metric to the available facility
+      resource adequacy.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: FEI = PSM \times FRAI, \text{multiplying Patient Stability Metric (PSM) by Facility Resource Adequacy
+          Index (FRAI). Higher scores suggest better stability achieved per resource level.}
+    ai_context:
+      synonyms:
+      - Facility Efficiency Index
+      - FEI
+    x_sla:
+      kb_id: 51
+      depends_on:
+      - mental.facility_resource_adequacy_index
+      - mental.patient_stability_metric
+      depends_on_concepts: []
+  - name: therapeutic_alliance_engagement_score
+    description: Computes a combined score reflecting both the average clinician-reported therapeutic alliance and the calculated
+      therapy engagement score for a facility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TAES = \frac{Average(theralliance\_score) + TES}{2}, \text{where } theralliance\_score = \begin{cases}
+          3 & \text{if } theralliance = Strong \\ 2 & \text{if } theralliance = Moderate \\ 1 & \text{if } theralliance =
+          Weak \\ 0 & \text{if } theralliance = Poor \end{cases}, \text{averaged across treatmentoutcomes, combined with Therapy
+          Engagement Score (TES)}.
+    ai_context:
+      synonyms:
+      - Therapeutic Alliance & Engagement Score
+      - TAES
+    x_sla:
+      kb_id: 52
+      depends_on:
+      - mental.therapy_engagement_score
+      depends_on_concepts: []
+  - name: recovery_trajectory_index
+    description: Estimates the effectiveness of treatment adherence in achieving functional improvement at a facility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RTI = \frac{\sum_{i \in treatmentoutcomes} (funcimpv\_score_i)}{|treatmentoutcomes|} \times TAR, \text{where
+          } funcimpv\_score = \begin{cases} 3 & \text{if } funcimpv = Significant \\ 2 & \text{if } funcimpv = Moderate \\
+          1 & \text{if } funcimpv = Minimal \end{cases}
+    ai_context:
+      synonyms:
+      - Recovery Trajectory Index
+      - RTI
+    x_sla:
+      kb_id: 53
+      depends_on:
+      - mental.treatment_adherence_rate
+      depends_on_concepts: []
+  - name: crisis_adherence_ratio
+    description: Calculates the ratio of crisis intervention frequency to the treatment adherence rate, indicating crises
+      occurring per unit of adherence.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CAR = \frac{CIF}{TAR + 0.01}, \text{dividing Crisis Intervention Frequency (CIF) by Treatment Adherence
+          Rate (TAR) (adjusted to prevent division by zero). Higher values indicate more crises relative to adherence levels.}
+    ai_context:
+      synonyms:
+      - Crisis Adherence Ratio
+      - CAR
+    x_sla:
+      kb_id: 54
+      depends_on:
+      - mental.crisis_intervention_frequency
+      - mental.treatment_adherence_rate
+      depends_on_concepts: []
+  - name: correlation_between_resource_adequacy_and_adherence
+    description: Measures the correlation between individual facility resource adequacy scores and treatment adherence rates.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CRAA = \text{CORR}(resource\_score, tar), \text{where } resource\_score \text{ is the facility's resource
+          adequacy score, and } tar \text{ is the treatment adherence rate for the facility.}
+    ai_context:
+      synonyms:
+      - Correlation Between Resource Adequacy and Adherence
+      - CRAA
+    x_sla:
+      kb_id: 60
+      depends_on:
+      - mental.facility_resource_adequacy_index
+      - mental.treatment_adherence_rate
+      depends_on_concepts: []

@@ -1,0 +1,778 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: disaster
+  description: LiveSQLBench-Base-Lite database 'disaster' (SQLite).
+  ai_context:
+    concepts: 'Critical Resource Shortage: A condition where storeavailm3 is less than 10% of storecapm3 AND supplyflowstate
+      is ''Strained'' or ''Disrupted'', indicating severe logistical constraints that may compromise disaster response
+
+      High-Risk Response Operation: Operations where emerglevel is ''Red'' or ''Black'' AND safetyranking is ''High Risk''
+      AND secincidentcount > 50, indicating dangerous conditions requiring special safety protocols
+
+      Resource Optimization Opportunity: A scenario where hubutilpct < 30 while simultaneously having distributionpoints >
+      20, suggesting potential for redistribution of resources to maximize efficiency
+
+      Vulnerable Population Hotspot: Areas where vulnerabilityreview is ''Complete'' with distequityidx < 0.3 AND coordeffectlvl
+      is ''Low'', indicating populations with high vulnerability and inadequate coordination support
+
+      Operational Excellence: Operations with deliverysuccessrate > 90 AND invaccpct > 95 AND OEI > 3, representing highly
+      effective logistics and resource management
+
+      Sustainable Response Operation: Operations where EIF < 50 AND renewenergypct > 30 AND recyclepct > 60, demonstrating
+      environmental responsibility during emergency response
+
+      Public Health Emergency: Conditions where diseaserisk is ''High'' AND waterqualityindex < 50 AND PHRS < 40, indicating
+      critical threats to public health requiring immediate intervention
+
+      Financial Crisis Risk: Operations where fundsutilpct > 80 AND fundingstate is ''Critical'' AND FSR < 0.2, indicating
+      severe financial strain that threatens operational continuity
+
+      Community Resilience Builder: Operations where localcapacitygrowth is ''Active'' AND commengagelvl is ''High'' AND BSI
+      > 70, representing efforts that effectively build sustainable community resilience
+
+      Logistics Breakdown: Situations where LPM < 30 AND lastmilestatus is ''Suspended'' AND vehiclebreakrate > 15, indicating
+      critical failures in the logistics system requiring immediate intervention
+
+      Critical Resource Prioritization Need: Operations experiencing Critical Resource Shortage where PER < 0.5 AND emerglevel
+      is either ''Red'' or ''Black'', indicating a severe mismatch between available resources and critical operational needs
+
+      High-Impact Communication Failure: Areas where impactMetrics.communication is ''Down'' AND CRF < 40 AND coordeffectlvl
+      is ''Low'', representing critical communication failures that severely impede response coordination
+
+      Sustainable Operation Excellence: Operations qualifying as Operational Excellence while simultaneously meeting Sustainable
+      Response Operation criteria, representing the gold standard for effective and environmentally responsible disaster management
+
+      Financial Vulnerability Zone: Operations facing Financial Crisis Risk where RUR > 0.9 AND resourceallocstate is ''Critical'',
+      indicating dangerous convergence of financial instability and high resource utilization
+
+      Critical Health Response Requirement: Areas experiencing Public Health Emergency where HSCI < 30 AND staffingProfile.readiness.ppe_status
+      is ''Critical'', indicating severely compromised health response capacity requiring immediate intervention
+
+      Logistics System Collapse Risk: Operations experiencing Logistics Breakdown where LNR < 20 AND vehiclebreakrate > 25,
+      indicating a logistics system on the verge of complete collapse requiring immediate external support
+
+      Community Resilience Opportunity: Areas where CEE > 2.5 AND vulnerabilityreview is ''Complete'' BUT NOT qualifying as
+      Community Resilience Builder, representing opportunities where community engagement is strong but resilience building
+      efforts need strengthening
+
+      Cross-Agency Coordination Crisis: Situations where CACI < 1.5 AND secincidentcount > 40 AND emerglevel is ''Black'',
+      indicating dangerous breakdowns in inter-agency coordination during critical emergency situations
+
+      Resource Distribution Inequity: Operations where RDE < 0.4 AND distequityidx < 0.5 AND distributionpoints < 5, indicating
+      serious inequities in how resources reach affected populations
+
+      Rapid Response Success Model: Operations where RTER > 20 AND OEI > 2.5 AND deliverysuccessrate > 85, representing highly
+      effective and rapidly deployed response operations that can serve as models for future disasters
+
+      Resource Utilization Classification: High Utilization (RUR > 5) indicates potentially overloaded hubs that may need
+      resource expansion; Moderate Utilization (2 ≤ RUR ≤ 5) represents optimal resource usage balance; Low Utilization (RUR
+      < 2) indicates underutilized hubs with potential efficiency gains through resource reallocation
+
+      Environmental Impact Classification: Sustainable (EIF < 50) indicates operations with minimal environmental footprint
+      and strong sustainability practices; Moderate Impact (50 ≤ EIF < 100) represents operations with reasonable environmental
+      management; High Impact (EIF ≥ 100) indicates operations with significant environmental footprint requiring mitigation
+      strategies
+
+      Community Resilience Classification: Operations satisfying criteria from Community Resilience Builder are classified
+      as Community Resilience Builder; operations meeting criteria from Community Resilience Opportunity are classified as
+      Community Resilience Opportunity; all other operations are classified as Standard Operation'
+    value_notes: 'impactMetrics.communication: Operational indicates fully functioning communication networks, Limited means
+      partial communication capabilities with restrictions, and Down represents complete failure of communication infrastructure
+      requiring alternative methods
+
+      impactMetrics.damage_level: Minor represents limited structural damage with most systems functional, Moderate indicates
+      significant damage with some systems compromised, Severe shows extensive damage with most systems affected, and Catastrophic
+      represents complete devastation with total system failures
+
+      staffingProfile.readiness.ppe_status: Adequate means sufficient PPE available for all personnel, Limited indicates restrictions
+      in PPE distribution requiring prioritization, and Critical represents severe shortages threatening staff safety and
+      operational continuity'
+  datasets:
+  - name: disaster.beneficiariesandassessments
+    source: beneficiariesandassessments
+    description: null
+    fields:
+    - name: beneregistry
+      description: A VARCHAR(20) primary key for the beneficiary or assessment record (e.g., 'BENE0001').
+    - name: benedistref
+      description: A VARCHAR(20) referencing DisasterEvents(DistRegistry), connecting beneficiaries to an event (e.g., 'DIST0001').
+    - name: beneopsref
+      description: A VARCHAR(20) referencing Operations(OpsRegistry), linking to the ongoing operations (e.g., 'OPS0001').
+    - name: beneregister
+      description: 'An enum (BeneRegister_enum) describing beneficiary registration; values: ''Complete'', ''Pending'', ''Partial''.'
+    - name: vulnerabilityreview
+      description: 'An enum (VulnerabilityReview_enum) indicating vulnerability assessment; values: ''Complete'', ''Pending'',
+        ''In Progress''.'
+    - name: needsassessstatus
+      description: 'An enum (NeedsAssessStatus_enum) capturing needs assessment status; values: ''Due'', ''Overdue'', ''Updated''.'
+    - name: distequityidx
+      description: A DECIMAL(5,2) for distribution equity index (e.g., 0.85).
+    - name: benefeedbackscore
+      description: A DECIMAL(5,2) measuring beneficiary feedback (e.g., 90.50).
+    - name: commengagelvl
+      description: 'An enum (CommEngageLvl_enum) describing community engagement; values: ''High'', ''Low'', ''Medium''.'
+    - name: localcapacitygrowth
+      description: 'An enum (LocalCapacityGrowth_enum) tracking local capacity building; values: ''Limited'', ''Active''.'
+  - name: disaster.coordinationandevaluation
+    source: coordinationandevaluation
+    description: null
+    fields:
+    - name: coordevalregistry
+      description: A VARCHAR(20) primary key for coordination and evaluation records (e.g., 'COORD0001').
+    - name: coorddistref
+      description: A VARCHAR(20) referencing DisasterEvents(DistRegistry) (e.g., 'DIST0001').
+    - name: coordopsref
+      description: A VARCHAR(20) referencing Operations(OpsRegistry) (e.g., 'OPS0001').
+    - name: secincidentcount
+      description: An INT logging how many security incidents have occurred (e.g., 2).
+    - name: safetyranking
+      description: 'An enum (SafetyRanking_enum) describing safety level; values: ''Safe'', ''Moderate'', ''High Risk''.'
+    - name: accesslimitation
+      description: 'An enum (AccessLimitation_enum) capturing access restrictions; values: ''Severe'', ''Partial''.'
+    - name: coordeffectlvl
+      description: 'An enum (CoordEffectLvl_enum) indicating coordination effectiveness; values: ''Medium'', ''Low'', ''High''.'
+    - name: partnerorgs
+      description: A TEXT field listing partner organizations or supporting groups (e.g., 'NGO-A; LocalGov; RedCross').
+    - name: infosharingstate
+      description: 'An enum (InfoSharingState_enum) for information sharing; values: ''Poor'', ''Limited'', ''Effective''.'
+    - name: reportcompliance
+      description: A NUMERIC(4,1) measuring compliance with reporting (e.g., 9.0).
+    - name: dataqualityvalue
+      description: An INT rating data quality (e.g., 85).
+    - name: monitoringfreq
+      description: 'An enum (MonitoringFreq_enum) capturing monitoring frequency; values: ''Monthly'', ''Daily'', ''Weekly''.'
+    - name: evaluationstage
+      description: 'An enum (EvaluationStage_enum) describing current evaluation status; values: ''Overdue'', ''Due'', ''Current''.'
+    - name: lessonslearnedstage
+      description: 'An enum (LessonsLearnedStage_enum) for how lessons learned documentation is handled; values: ''In Progress'',
+        ''Documented'', ''Pending''.'
+    - name: contingencyplanstage
+      description: 'An enum (ContingencyPlanStage_enum) for contingency plan status; values: ''Overdue'', ''Due'', ''Updated''.'
+    - name: riskmitigationsteps
+      description: 'An enum (RiskMitigationSteps_enum) describing risk mitigation actions; values: ''Insufficient'', ''Partial'',
+        ''Adequate''.'
+    - name: insurancescope
+      description: 'An enum (InsuranceScope_enum) labeling insurance coverage; values: ''Full'', ''Partial''.'
+    - name: compliancestate
+      description: 'An enum (ComplianceState_enum) capturing compliance level; values: ''Partial'', ''Compliant'', ''Non-Compliant''.'
+    - name: auditstate
+      description: 'An enum (AuditState_enum) indicating audit status; values: ''Completed'', ''Due'', ''Overdue''.'
+    - name: qualitycontrolsteps
+      description: 'An enum (QualityControlSteps_enum) explaining quality control measures; values: ''Moderate'', ''Strong'',
+        ''Weak''.'
+    - name: stakeholdersatisf
+      description: A NUMERIC(3,2) rating stakeholder satisfaction (e.g., 8.75).
+    - name: mediacoversentiment
+      description: 'An enum (MediaCoverSentiment_enum) denoting media coverage tone; values: ''Positive'', ''Neutral'', ''Negative''.'
+    - name: publicperception
+      description: A DECIMAL(5,1) capturing public perception measure (e.g., 75.2).
+    - name: documentationstate
+      description: 'An enum (DocumentationState_enum) labeling completeness of documentation; values: ''Partial'', ''Incomplete'',
+        ''Complete''.'
+    - name: lessonsrecorded
+      description: A TEXT field noting documented lessons (e.g., 'More pre-disaster drills needed.').
+    - name: bestpracticeslisted
+      description: A TEXT field capturing recognized best practices (e.g., 'Daily stand-up meetings, decentralized supply
+        hubs.').
+    - name: improvementrecs
+      description: A TEXT field logging improvement recommendations (e.g., 'Upgrade transport routes, increase staff training.').
+    - name: nextreviewdate
+      description: A DATE indicating when the next review is scheduled (e.g., '2026-01-15').
+    - name: notes
+      description: A TEXT field for extra commentary or insights from coordinators, unbounded length.
+    ai_context:
+      value_notes: 'coordeffectlvl: High indicates seamless integration and information sharing across agencies, Medium represents
+        adequate coordination with occasional communication gaps, and Low indicates significant coordination problems hindering
+        effective response'
+  - name: disaster.disasterevents
+    source: disasterevents
+    description: null
+    fields:
+    - name: distregistry
+      description: A VARCHAR(20) primary key uniquely identifying each disaster record (e.g., 'DIST0001').
+    - name: timemark
+      description: A TIMESTAMP indicating when this disaster event record was created (e.g., '2025-04-15 10:30:00').
+    - name: haztype
+      description: An enum (HazType_enum) describing the primary hazard type; possible values include 'Wildfire', 'Earthquake',
+        'Tsunami', 'Flood', 'Hurricane'.
+    - name: hazlevel
+      description: An enum (HazLevel_enum) specifying the hazard’s severity level; possible values include 'Level 1', 'Level
+        2', 'Level 3', 'Level 4', 'Level 5'.
+    - name: affectedarea
+      description: A VARCHAR(100) naming the geographic area impacted by the disaster (e.g., 'Coastal Region').
+    - name: regiontag
+      description: A CHAR(10) tagging the region code (e.g., 'REG001').
+    - name: latcoord
+      description: A NUMERIC(9,6) capturing the latitude coordinate of the affected area (e.g., 34.052235).
+    - name: loncoord
+      description: A DECIMAL(10,7) capturing the longitude coordinate (e.g., -118.243683).
+    - name: impactmetrics
+      description: '{"column_meaning": "JSONB column. Consolidates impact-related metrics of the disaster including population
+        effects, infrastructure damage, and communication status.", "fields_meaning": {"communication": "An enum (CommNetState_enum)
+        for communication network status; possible values: ''Limited'', ''Operational'', ''Down''.", "damage_level": "An enum
+        (DamageReport_enum) labeling the damage severity; possible values: ''Severe'', ''Moderate'', ''Minor'', ''Catastrophic''.",
+        "infrastructure": {"damage_percent": "A DECIMAL(5,2) measuring infrastructure damage as a percentage (e.g., 45.30).",
+        "power_outage_percent": "A DECIMAL(7,3) capturing the percentage of power outages (e.g., 75.200).", "water_damage_percent":
+        "An INT indicating the water system damage percentage (e.g., 60)."}, "population": {"affected": "An INTEGER counting
+        how many people are affected (e.g., 150000).", "casualties": "An INTEGER representing the total number of fatalities
+        (e.g., 50).", "displaced": "An INTEGER indicating the number of displaced individuals (e.g., 10000).", "injured":
+        "An INT logging how many were injured (e.g., 200).", "missing": "An INT showing how many persons are missing (e.g.,
+        25)."}, "transportation": "An enum (TransportAccess_enum) describing transportation accessibility; possible values:
+        ''Full'', ''Limited'', ''Minimal''."}}'
+    ai_context:
+      value_notes: 'hazlevel: Level 1 represents minimal threat, Level 2 indicates moderate danger, Level 3 shows significant
+        hazard, Level 4 denotes severe emergency situation, and Level 5 signifies catastrophic conditions requiring maximum
+        response'
+  - name: disaster.distributionhubs
+    source: distributionhubs
+    description: null
+    fields:
+    - name: hubregistry
+      description: A VARCHAR(20) primary key identifying each distribution hub record (e.g., 'HUB0001').
+    - name: disteventref
+      description: A VARCHAR(20) referencing DisasterEvents(DistRegistry), linking this hub to a specific disaster event (e.g.,
+        'DIST0001').
+    - name: hubcaptons
+      description: A DECIMAL(11,2) for the hub’s maximum capacity in tons (e.g., 350.00).
+    - name: hubutilpct
+      description: A DECIMAL(7,3) showing the percentage of hub capacity currently utilized (e.g., 85.300).
+    - name: storecapm3
+      description: A NUMERIC(9,2) representing total storage capacity in cubic meters (e.g., 2000.00).
+    - name: storeavailm3
+      description: A DECIMAL(8,3) specifying how many cubic meters of storage remain available (e.g., 450.750).
+    - name: coldstorecapm3
+      description: A DECIMAL(10,3) indicating cold-storage capacity in cubic meters (e.g., 150.300).
+    - name: coldstoretempc
+      description: A NUMERIC(4,1) for the temperature in the cold storage facility (e.g., -5.0).
+    - name: warehousestate
+      description: 'An enum (WarehouseState_enum) describing the warehouse’s condition; values: ''Fair'', ''Excellent'', ''Good'',
+        ''Poor''.'
+    - name: invaccpct
+      description: A DECIMAL(5,2) representing inventory accuracy as a percentage (e.g., 98.50).
+    - name: stockturnrate
+      description: A DECIMAL(5,2) measuring how often inventory is turned over during a specific period (e.g., 5.20).
+  - name: disaster.environmentandhealth
+    source: environmentandhealth
+    description: null
+    fields:
+    - name: envhealthregistry
+      description: A VARCHAR(20) primary key identifying each environment and health record (e.g., 'ENVH0001').
+    - name: envdistref
+      description: A VARCHAR(20) referencing DisasterEvents(DistRegistry), linking environment/health data to an event (e.g.,
+        'DIST0001').
+    - name: envimpactrate
+      description: 'An enum (EnvImpactRate_enum) rating environmental impact; values: ''Low'', ''High'', ''Medium''.'
+    - name: wastemanagementstate
+      description: 'An enum (WasteManagementState_enum) describing waste management capability; values: ''Adequate'', ''Limited'',
+        ''Critical''.'
+    - name: recyclepct
+      description: A NUMERIC(4,1) capturing the recycling rate percentage (e.g., 10.5).
+    - name: carbontons
+      description: A DECIMAL(10,3) counting carbon emissions in tons (e.g., 250.000).
+    - name: renewenergypct
+      description: A NUMERIC(5,2) logging what percent of energy usage is renewable (e.g., 15.50).
+    - name: waterqualityindex
+      description: A DECIMAL(5,2) measuring water quality (e.g., 80.25).
+    - name: sanitationcoverage
+      description: A NUMERIC(7,3) representing sanitation coverage percentage (e.g., 92.500).
+    - name: diseaserisk
+      description: 'An enum (DiseaseRisk_enum) for disease outbreak threat; values: ''High'', ''Medium'', ''Low''.'
+    - name: medicalemergencycapacity
+      description: 'An enum (MedicalEmergencyCapacity_enum) capturing medical emergency readiness; values: ''Adequate'', ''Critical'',
+        ''Limited''.'
+    - name: vaccinationcoverage
+      description: A DECIMAL(6,3) showing percent of population vaccinated (e.g., 85.200).
+    - name: mentalhealthaid
+      description: 'An enum (MentalHealthAid_enum) measuring mental health support; values: ''Limited'', ''Available''.'
+  - name: disaster.financials
+    source: financials
+    description: null
+    fields:
+    - name: financeregistry
+      description: A VARCHAR(20) primary key uniquely identifying each financial record (e.g., 'FIN0001').
+    - name: findistref
+      description: A VARCHAR(20) referencing DisasterEvents(DistRegistry), tying finances to a specific event (e.g., 'DIST0001').
+    - name: finopsref
+      description: A VARCHAR(20) referencing Operations(OpsRegistry), linking finances to operations (e.g., 'OPS0001').
+    - name: budgetallotusd
+      description: A DECIMAL(16,3) for the allocated budget in USD (e.g., 1000000.000).
+    - name: fundsutilpct
+      description: A DECIMAL(7,3) measuring percentage of utilized funds (e.g., 75.500).
+    - name: costbeneusd
+      description: A NUMERIC(14,3) capturing the cost per beneficiary in USD (e.g., 15.250).
+    - name: opscostsusd
+      description: A DECIMAL(15,2) describing total operational costs (e.g., 350000.00).
+    - name: transportcostsusd
+      description: An INT representing transportation costs (e.g., 15000).
+    - name: storagecostsusd
+      description: A NUMERIC(13,3) detailing storage costs (e.g., 8000.000).
+    - name: personnelcostsusd
+      description: A DECIMAL(15,4) enumerating personnel costs in USD (e.g., 50000.0000).
+    - name: fundingstate
+      description: 'An enum (FundingState_enum) labeling funding status; values: ''Critical'', ''Adequate'', ''Limited''.'
+    - name: donorcommitmentsusd
+      description: A DECIMAL(14,2) representing pledged donor funds (e.g., 200000.00).
+    - name: resourcegapsusd
+      description: An INT recording the gap in resources needed (e.g., 50000).
+    ai_context:
+      value_notes: 'fundingstate: Adequate means sufficient funds available for current operations, Limited indicates funding
+        constraints affecting some activities, and Critical represents severe funding shortages threatening essential operations'
+  - name: disaster.humanresources
+    source: humanresources
+    description: null
+    fields:
+    - name: hrregistry
+      description: A VARCHAR(20) primary key for the human resources record (e.g., 'HR0001').
+    - name: hrdistref
+      description: A VARCHAR(20) referencing DisasterEvents(DistRegistry), associating staff with an event (e.g., 'DIST0001').
+    - name: hropsref
+      description: A VARCHAR(20) referencing Operations(OpsRegistry), linking staff resources to operations (e.g., 'OPS0001').
+    - name: staffingprofile
+      description: '{"column_meaning": "JSONB column. Consolidates staffing information, including personnel counts by specialty,
+        volunteer resources, and operational readiness metrics.", "fields_meaning": {"personnel": {"logistics": "An INTEGER
+        for logistics staff count (e.g., 8).", "medical": "An INT specifying how many medical personnel (e.g., 10).", "security":
+        "An INT labeling security staff (e.g., 5).", "total": "An INTEGER counting total staff members (e.g., 50).", "volunteers":
+        "An INT enumerating the number of volunteers (e.g., 20)."}, "readiness": {"availability_percent": "A DECIMAL(5,2)
+        for percentage of staff availability (e.g., 85.50).", "comm_equipment": "An enum (CommEquipment_enum) for communication
+        gear; values: ''Sufficient'', ''Insufficient'', ''Limited''.", "ppe_status": "An enum (PPEStatus_enum) indicating
+        PPE availability; values: ''Limited'', ''Critical'', ''Adequate''.", "training_status": "An enum (TrainingState_enum)
+        describing training progress; values: ''Complete'', ''In Progress'', ''Required''."}}}'
+  - name: disaster.operations
+    source: operations
+    description: null
+    fields:
+    - name: opsregistry
+      description: A VARCHAR(20) primary key for each operations record (e.g., 'OPS0001').
+    - name: opsdistref
+      description: A VARCHAR(20) referencing DisasterEvents(DistRegistry), tying these operations to a disaster (e.g., 'DIST0001').
+    - name: opshubref
+      description: A VARCHAR(20) referencing DistributionHubs(HubRegistry), associating operations with a particular hub (e.g.,
+        'HUB0001').
+    - name: emerglevel
+      description: 'An enum (EmergLevel_enum) labeling the emergency level; possible values: ''Black'', ''Orange'', ''Red'',
+        ''Yellow''.'
+    - name: respphase
+      description: 'An enum (RespPhase_enum) for the disaster response phase; possible values: ''Reconstruction'', ''Recovery'',
+        ''Emergency'', ''Initial''.'
+    - name: opsstatus
+      description: 'An enum (OpsStatus_enum) showing the operation’s status; values: ''Completed'', ''Scaling Down'', ''Active'',
+        ''Planning''.'
+    - name: coordcenter
+      description: A VARCHAR(80) describing the coordination center or command location (e.g., 'Central Ops HQ').
+    - name: opsstartdate
+      description: A DATE indicating when operations began (e.g., '2025-04-01').
+    - name: estdurationdays
+      description: An INT estimating how many days the operation will last (e.g., 30).
+    - name: priorityrank
+      description: 'An enum (PriorityRank_enum) defining the priority level; possible values: ''High'', ''Medium'', ''Low'',
+        ''Critical''.'
+    - name: resourceallocstate
+      description: 'An enum (ResourceAllocState_enum) describing resource allocation; possible values: ''Limited'', ''Critical'',
+        ''Sufficient''.'
+    - name: supplyflowstate
+      description: 'An enum (SupplyFlowState_enum) indicating supply chain flow status; possible values: ''Disrupted'', ''Stable'',
+        ''Strained''.'
+    ai_context:
+      value_notes: 'emerglevel: Yellow indicates monitoring phase with minimal activation, Orange represents partial activation
+        with elevated alert, Red signifies full activation for serious emergencies, and Black denotes critical emergency situations
+        requiring all available resources
+
+        respphase: Initial phase focuses on immediate life-saving actions, Emergency phase addresses critical needs and stabilization,
+        Recovery phase works on restoring basic services and infrastructure, and Reconstruction phase involves long-term rebuilding
+        efforts
+
+        resourceallocstate: Sufficient means resources meet current operational needs, Limited indicates resources are stretched
+        and prioritization is necessary, and Critical represents severe shortages requiring immediate supplementation'
+  - name: disaster.supplies
+    source: supplies
+    description: null
+    fields:
+    - name: supplyregistry
+      description: A VARCHAR(20) primary key identifying each supplies record (e.g., 'SUP0001').
+    - name: supplydistref
+      description: A VARCHAR(20) referencing DisasterEvents(DistRegistry) to link supplies to an event (e.g., 'DIST0001').
+    - name: supplyhubref
+      description: A VARCHAR(20) referencing DistributionHubs(HubRegistry), tying supplies to a particular hub (e.g., 'HUB0001').
+    - name: resourceinventory
+      description: '{"column_meaning": "JSONB column. Provides a comprehensive view of all supply resources available for
+        disaster response, including food, water, shelter, medical, and power-related supplies.", "fields_meaning": {"essentials":
+        {"food_tons": "A DECIMAL(11,3) denoting the quantity of food in tons (e.g., 12.500).", "water_liters": "A NUMERIC(12,3)
+        specifying the water supply in liters (e.g., 25000.000)."}, "hygiene_kits": "An INT measuring the quantity of hygiene
+        kits (e.g., 300).", "medical": "An INT counting medical supply units (e.g., 500).", "power": {"fuel_liters": "A DECIMAL(9,1)
+        specifying the liters of fuel reserve (e.g., 5000.0).", "generators": "An INT for how many power generators are available
+        (e.g., 10)."}, "shelter": {"blankets": "An INTEGER storing the total number of blankets (e.g., 1000).", "units": "An
+        INT showing how many shelter kits or tents (e.g., 200)."}}}'
+  - name: disaster.transportation
+    source: transportation
+    description: null
+    fields:
+    - name: transportregistry
+      description: A VARCHAR(20) primary key uniquely identifying the transportation record (e.g., 'TRANS0001').
+    - name: transportdistref
+      description: A VARCHAR(20) referencing DisasterEvents(DistRegistry) (e.g., 'DIST0001').
+    - name: transporthubref
+      description: A VARCHAR(20) referencing DistributionHubs(HubRegistry), linking transport to a hub (e.g., 'HUB0001').
+    - name: transportsupref
+      description: A VARCHAR(20) referencing Supplies(SupplyRegistry), connecting transport operations to supplies (e.g.,
+        'SUP0001').
+    - name: vehiclecount
+      description: An INT recording how many vehicles are assigned (e.g., 15).
+    - name: trucksavailable
+      description: An INT counting the number of trucks available (e.g., 5).
+    - name: helosavailable
+      description: An INTEGER specifying how many helicopters are available (e.g., 2).
+    - name: boatsavailable
+      description: A BIGINT measuring how many boats can be used (e.g., 1).
+    - name: totaldeliverytons
+      description: A DECIMAL(9,3) for the total cargo capacity in tons (e.g., 50.000).
+    - name: dailydeliverytons
+      description: A DECIMAL(8,2) capturing daily delivery capacity in tons (e.g., 7.50).
+    - name: lastmilestatus
+      description: 'An enum (LastMileStatus_enum) indicating last-mile delivery progress; values: ''On Track'', ''Delayed'',
+        ''Suspended''.'
+    - name: distributionpoints
+      description: An INTEGER labeling how many drop-off or distribution points exist (e.g., 10).
+    - name: avgdeliveryhours
+      description: A DECIMAL(5,2) measuring average hours per delivery route (e.g., 8.50).
+    - name: deliverysuccessrate
+      description: A DECIMAL(7,3) describing the delivery success percentage (e.g., 95.200).
+    - name: routeoptstatus
+      description: 'An enum (RouteOptStatus_enum) describing routing optimization; values: ''In Progress'', ''Optimized'',
+        ''Required''.'
+    - name: fuelefficiencylpk
+      description: A DECIMAL(6,3) logging liters of fuel used per km (e.g., 0.250).
+    - name: maintenancestate
+      description: 'An enum (MaintenanceState_enum) capturing maintenance status; values: ''Overdue'', ''Up to Date'', ''Due''.'
+    - name: vehiclebreakrate
+      description: A DECIMAL(4,1) measuring how often vehicles break down, as a rate (e.g., 2.5).
+    ai_context:
+      value_notes: 'lastmilestatus: On Track indicates deliveries proceeding as scheduled, Delayed shows deliveries facing
+        non-critical setbacks, and Suspended means deliveries have temporarily halted due to severe constraints'
+  metrics:
+  - name: resource_utilization_ratio
+    description: Measures how effectively hub capacity is being used relative to available resources
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RUR = \frac{hubutilpct}{100} \times \frac{storecapm3}{storeavailm3 + 1}
+    ai_context:
+      synonyms:
+      - Resource Utilization Ratio
+      - RUR
+    x_sla:
+      kb_id: 10
+      depends_on: []
+      depends_on_concepts: []
+  - name: operational_efficiency_index
+    description: Quantifies operational efficiency based on resource allocation and supply flow
+    expression:
+      dialects:
+      - dialect: latex
+        expression: OEI = \frac{deliverysuccessrate}{100} \times \left(1 - \frac{avgdeliveryhours}{24}\right) \times \left(1
+          + \frac{distributionpoints}{10}\right)
+    ai_context:
+      synonyms:
+      - Operational Efficiency Index
+      - OEI
+    x_sla:
+      kb_id: 11
+      depends_on: []
+      depends_on_concepts: []
+  - name: communication_security_risk
+    description: Measures the security risk associated with communication systems during disaster response
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CSR = secincidentcount \times 5 + (100 - reportcompliance) + 90 - (dataqualityvalue \times 3)
+    ai_context:
+      synonyms:
+      - Communication Security Risk
+      - CSR
+    x_sla:
+      kb_id: 12
+      depends_on: []
+      depends_on_concepts: []
+  - name: personnel_effectiveness_ratio
+    description: Evaluates how effectively human resources are utilized in operations
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PER = \frac{staffingprofile->>'personnel'->>'total'}{(personnelcostsusd / 10000)} \times \frac{staffingprofile->>'readiness'->>'availability_percent'}{100}
+    ai_context:
+      synonyms:
+      - Personnel Effectiveness Ratio
+      - PER
+    x_sla:
+      kb_id: 13
+      depends_on: []
+      depends_on_concepts: []
+  - name: market_stability_index
+    description: Assesses the stability and reliability of disaster response operations over time
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MSI = \frac{estdurationdays}{365.0} \times \frac{deliverysuccessrate}{100.0} \times \left(1 - \frac{secincidentcount}{partnerorgs::integer
+          \times 10 + 1}\right) \times 100, \text{ where estdurationdays represents operation duration from operations table,
+          deliverysuccessrate captures logistics reliability from transportation table, and secincidentcount/partnerorgs ratio
+          approximates system disruptions per partner organization}
+    ai_context:
+      synonyms:
+      - Market Stability Index
+      - MSI
+    x_sla:
+      kb_id: 14
+      depends_on: []
+      depends_on_concepts: []
+  - name: logistics_performance_metric
+    description: Measures the overall performance of logistics operations
+    expression:
+      dialects:
+      - dialect: latex
+        expression: LPM = \frac{totaldeliverytons}{hubcaptons} \times deliverysuccessrate \times \left(1 - \frac{vehiclebreakrate}{100}\right)
+          \times 100
+    ai_context:
+      synonyms:
+      - Logistics Performance Metric
+      - LPM
+    x_sla:
+      kb_id: 15
+      depends_on: []
+      depends_on_concepts: []
+  - name: environmental_impact_factor
+    description: Quantifies the environmental footprint of disaster response operations
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EIF = carbontons \times \left(1 - \frac{renewenergypct}{100}\right) + (100 - recyclepct) \times 0.5
+    ai_context:
+      synonyms:
+      - Environmental Impact Factor
+      - EIF
+    x_sla:
+      kb_id: 16
+      depends_on: []
+      depends_on_concepts: []
+  - name: public_health_resilience_score
+    description: Evaluates the resilience of public health systems during disasters
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PHRS = waterqualityindex \times 0.4 + sanitationcoverage \times 0.3 + vaccinationcoverage \times 0.3
+    ai_context:
+      synonyms:
+      - Public Health Resilience Score
+      - PHRS
+    x_sla:
+      kb_id: 17
+      depends_on: []
+      depends_on_concepts: []
+  - name: financial_sustainability_ratio
+    description: Assesses the financial sustainability of disaster response operations
+    expression:
+      dialects:
+      - dialect: latex
+        expression: FSR = \frac{donorcommitmentsusd}{budgetallotusd} \times \left(1 - \frac{fundsutilpct}{100}\right) - \frac{resourcegapsusd}{budgetallotusd}
+    ai_context:
+      synonyms:
+      - Financial Sustainability Ratio
+      - FSR
+    x_sla:
+      kb_id: 18
+      depends_on: []
+      depends_on_concepts: []
+  - name: beneficiary_satisfaction_index
+    description: Measures the satisfaction level of aid recipients
+    expression:
+      dialects:
+      - dialect: latex
+        expression: BSI = benefeedbackscore \times 10 + (commengage\_numeric \times 20) + distequityidx \times 50, \text{
+          where commengage\_numeric maps Low=1, Medium=2, High=3}
+    ai_context:
+      synonyms:
+      - Beneficiary Satisfaction Index
+      - BSI
+    x_sla:
+      kb_id: 19
+      depends_on: []
+      depends_on_concepts: []
+  - name: response_time_effectiveness_ratio
+    description: Measures how quickly and effectively disaster response operations are deployed
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RTER = \frac{100}{estdurationdays + 1} \times \frac{deliverysuccessrate}{100} \times \left(\frac{4 - respphase\_numeric}{3}\right),
+          \text{ where respphase\_numeric maps Initial=1, Emergency=2, Recovery=3, Reconstruction=4, else=0, representing
+          faster deployment relative to disaster phase}
+    ai_context:
+      synonyms:
+      - Response Time Effectiveness Ratio
+      - RTER
+    x_sla:
+      kb_id: 30
+      depends_on: []
+      depends_on_concepts:
+      - respphase
+  - name: resource_distribution_equity
+    description: Evaluates the fairness of resource distribution across affected areas
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RDE = distequityidx \times \left(1 + \frac{distributionpoints}{20}\right) \times \left(1 - \frac{100 -
+          deliverysuccessrate}{100}\right) \times coordeffect\_factor, \text{ where coordeffect\_factor is 1.2 for High, 1.0
+          for Medium, 0.8 for Low coordination effectiveness level, and 0 for else}
+    ai_context:
+      synonyms:
+      - Resource Distribution Equity
+      - RDE
+    x_sla:
+      kb_id: 31
+      depends_on: []
+      depends_on_concepts:
+      - coordeffectlvl
+  - name: communication_resilience_factor
+    description: Measures the resilience of communication systems during disasters
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CRF = 100 - \frac{CSR}{2} \times communication\_factor, \text{ where communication\_factor is 1.0 for
+          Operational, 0.6 for Limited, and 0.3 for Down communication status from impactMetrics.communication}
+    ai_context:
+      synonyms:
+      - Communication Resilience Factor
+      - CRF
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - disaster.communication_security_risk
+      depends_on_concepts: []
+  - name: supply_chain_sustainability_index
+    description: Assesses the environmental sustainability of the disaster supply chain
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SCSI = 100 - EIF \times \frac{totaldeliverytons}{1000} \times \left(\frac{fuelefficiencylpk}{20}\right),
+          \text{ where EIF measures the environmental impact and higher scores represent more sustainable supply chains}
+    ai_context:
+      synonyms:
+      - Supply Chain Sustainability Index
+      - SCSI
+    x_sla:
+      kb_id: 33
+      depends_on:
+      - disaster.environmental_impact_factor
+      depends_on_concepts: []
+  - name: staffing_to_need_ratio
+    description: Evaluates whether staffing levels match operational requirements
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SNR = \frac{staffingprofile->>'personnel'->>'total'}{(impactMetrics->>'population'->>'affected'/10000)}
+          \times PER \times ppe\_factor, \text{ where ppe\_factor is 1.2 for Adequate, 0.8 for Limited, 0.5 for Critical PPE
+          status, and 0 for else}
+    ai_context:
+      synonyms:
+      - Staffing to Need Ratio
+      - SNR
+    x_sla:
+      kb_id: 34
+      depends_on:
+      - disaster.personnel_effectiveness_ratio
+      depends_on_concepts:
+      - staffingProfile.readiness.ppe_status
+  - name: financial_efficiency_metric
+    description: Measures the cost-effectiveness of disaster operations
+    expression:
+      dialects:
+      - dialect: latex
+        expression: FEM = \frac{benefeedbackscore}{costbeneusd} \times FSR \times \left(1 + \frac{OEI}{10}\right), \text{
+          where higher scores represent more efficient use of financial resources}
+    ai_context:
+      synonyms:
+      - Financial Efficiency Metric
+      - FEM
+    x_sla:
+      kb_id: 35
+      depends_on:
+      - disaster.financial_sustainability_ratio
+      - disaster.operational_efficiency_index
+      depends_on_concepts: []
+  - name: logistics_network_resilience
+    description: Quantifies the ability of the logistics network to withstand disruption
+    expression:
+      dialects:
+      - dialect: latex
+        expression: LNR = LPM \times \frac{vehiclecount}{20} \times lastmile\_factor, \text{ where lastmile\_factor is 1.0
+          for On Track, 0.7 for Delayed, 0.4 for Suspended lastmilestatus, 0 for else}
+    ai_context:
+      synonyms:
+      - Logistics Network Resilience
+      - LNR
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - disaster.logistics_performance_metric
+      depends_on_concepts: []
+  - name: health_system_capacity_index
+    description: Measures the disaster area's health system ability to handle medical emergencies
+    expression:
+      dialects:
+      - dialect: latex
+        expression: HSCI = PHRS \times medcap\_numeric \times \left(1 - \frac{hazlevel\_numeric}{6}\right), \text{ where medcap\_numeric
+          maps Adequate=1.0, Limited=0.6, Critical=0.3, else=0 for medical emergency capacity, and hazlevel\_numeric represents
+          severity level from 1-5}
+    ai_context:
+      synonyms:
+      - Health System Capacity Index
+      - HSCI
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - disaster.public_health_resilience_score
+      depends_on_concepts:
+      - hazlevel
+  - name: community_engagement_effectiveness
+    description: Evaluates how effectively operations engage with affected communities
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CEE = \frac{BSI}{100} \times commengage\_numeric \times \left(\frac{stakeholdersatisf + 1}{5}\right),
+          \text{ where commengage\_numeric maps Low=1, Medium=2, High=3, else=0 for community engagement level}
+    ai_context:
+      synonyms:
+      - Community Engagement Effectiveness
+      - CEE
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - disaster.beneficiary_satisfaction_index
+      depends_on_concepts: []
+  - name: cross_agency_coordination_index
+    description: Quantifies how effectively multiple agencies coordinate during disaster response
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CACI = \frac{partnerorgs}{10} \times coordeffect\_numeric \times \left(\frac{infosharing\_numeric + 1}{3}\right),
+          \text{ where coordeffect\_numeric maps Low=1, Medium=2, High=3, else=0 and infosharing\_numeric maps Poor=1, Limited=2,
+          Effective=3, else=0}
+    ai_context:
+      synonyms:
+      - Cross-Agency Coordination Index
+      - CACI
+    x_sla:
+      kb_id: 39
+      depends_on: []
+      depends_on_concepts: []
+  - name: available_storage_percentage
+    description: Calculates what proportion of total storage capacity is currently available
+    expression:
+      dialects:
+      - dialect: latex
+        expression: The percentage calculated by dividing available storage (storeavailm3) by total storage capacity (storecapm3)
+          and multiplying by 100
+    ai_context:
+      synonyms:
+      - available storage percentage
+    x_sla:
+      kb_id: 53
+      depends_on: []
+      depends_on_concepts: []

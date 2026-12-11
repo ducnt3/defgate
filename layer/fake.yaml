@@ -1,0 +1,992 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: fake
+  description: LiveSQLBench-Base-Lite database 'fake' (SQLite).
+  ai_context:
+    concepts: 'High-Risk Account: An account with SRS > 0.8 and at least one active security detection with threatlvl = ''Critical''
+
+      Bot Network: A cluster where clustsize > 10 and average BBI > 0.7 for all accounts in cluster
+
+      Trusted Account: An account with PCI > 0.8 and no security detections in the past 180 days
+
+      Content Farm: An account with CMS > 0.7 and postfreq > 50 posts per day
+
+      Sockpuppet Network: A group of accounts where linkacctnum > 5 and CAS > 0.8
+
+      Dormant Bot: An account with acctstatus = ''Dormant''.
+
+      VPN Abuser: An account with TEI > 0.8 and at least 3 different countries in login locations
+
+      Engagement Manipulator: An account where engauth < 0.3 and tempinteractpat = ''Automated''
+
+      Serial Violator: An account with susphist > 2 and warnnum > 5
+
+      Amplification Network: A cluster where clustrole = ''Amplifier'' and coordscore > 0.8
+
+      High-Risk Bot Network: A Bot Network with CBR > 0.8 and SRS > 0.7
+
+      Trusted Content Creator: An account with ETS > 0.8 and CIS < 0.2
+
+      Authentication Risk Account: An account with ARS > 0.7 and at least one VPN Abuser detection
+
+      Network Security Threat: An account with NTS < 0.3 and is part of a Bot Network
+
+      Content Manipulation Ring: A Sockpuppet Network where all accounts have CMS > 0.7
+
+      Automated Spam Network: A Bot Network where average ABS > 0.8 and all accounts are Content Farms
+
+      Cross-Platform Threat: A High-Risk Account with CPRI > 0.9 and is part of a Sockpuppet Network
+
+      Behavioral Anomaly Cluster: A cluster where average BAS > 0.8 and contains at least one Bot Network
+
+      Mass Manipulation Campaign: A Content Manipulation Ring where CIS > 0.8 for all accounts
+
+      Advanced Persistent Threat: A High-Risk Bot Network with NMI > 0.9 and TEI > 0.8
+
+      Coordinated Influence Operation: A network where NSI > 0.8 and CAE > 0.7 and contains at least one Content Manipulation
+      Ring
+
+      Behavioral Pattern Anomaly: An account with BCS < 0.3 and TPDS > 0.7 and is not a Trusted Account
+
+      Cross-Platform Bot Network: A Bot Network where CPCS > 0.8 and all accounts have similar MACI patterns
+
+      Authentication Anomaly Cluster: A cluster where average APS < 0.3 and contains at least one Authentication Risk Account
+
+      Network Influence Hub: An account with NIC > 0.8 and CAE > 0.7 that is part of a Coordinated Influence Operation
+
+      Reputation Manipulation Ring: A Content Manipulation Ring where all accounts have RVI > 0.7 and similar CDPS patterns
+
+      Synchronized Behavior Cluster: A cluster where NSI > 0.9 and all accounts have similar BCS patterns
+
+      Multi-Platform Threat Network: A Cross-Platform Threat where CPCS > 0.8 and all accounts are part of a Synchronized
+      Behavior Cluster
+
+      Advanced Influence Campaign: A Mass Manipulation Campaign containing at least one Network Influence Hub and high NSI
+
+      Persistent Pattern Anomaly: A Behavioral Pattern Anomaly that persists for over 30 days and maintains high TPDS
+
+      Reputational Risk: An account with reputscore < 30 and high abuserepnum, prioritized by the top quartile of abuse reports.
+
+      High-Impact Amplifier: An account with netinflscore > 80 and postfreq > 30 posts per day.
+
+      High-Activity Account: An account with session_count > 1000 or total_post_frequency > 50.
+
+      High-Activity Account: An account with session_count > 1000 or total_post_frequency > 50.
+
+      TEI Risk Category: A category assigned as ''Low Risk'' (Quartile 1), ''Moderate Risk'' (Quartile 2), ''High Risk'' (Quartile
+      3), or ''Very High Risk'' (Quartile 4) based on the account''s calculated TEI Quartile.
+
+      cluster identifier: In this context, the platform identifier (`platident`) associated with the accounts in the potential
+      Amplification Network is the cluster identifier.
+
+      Account Inactivity: Condition met when: \text{last activity proxy time} < (\text{CURRENT_DATE} - \text{''90 days''})'
+    value_notes: 'detection_score_profile.overall.confval: Ranges from 0 to 1. Values above 0.8 indicate high-confidence detections,
+      while values below 0.3 suggest uncertain results requiring manual review.
+
+      moderationaction.coordscore: Ranges from 0 to 1. Scores above 0.7 strongly indicate coordinated behavior, while scores
+      below 0.2 suggest independent actions.
+
+      networkmetrics.network_engagement_metrics.engagement_metrics.engauth: Ranges from 0 to 1. Scores above 0.9 indicate
+      highly authentic engagement, while scores below 0.4 suggest artificial or automated engagement.
+
+      contentbehavior.cntuniqscore: Ranges from 0 to 1. Scores above 0.8 indicate highly unique content, while scores below
+      0.3 suggest duplicate or templated content.
+
+      messaginganalysis.convnatval: Ranges from 0 to 1. Values above 0.7 indicate natural human conversation, while values
+      below 0.3 suggest automated or scripted responses.
+
+      technicalinfo.iprepscore: Ranges from 0 to 1. Scores above 0.8 indicate trusted IPs, while scores below 0.3 suggest
+      potentially malicious or compromised IPs.
+
+      profile_composition.completeness: Ranges from 0 to 1. Values above 0.8 indicate well-maintained profiles, while values
+      below 0.4 suggest placeholder or abandoned profiles.
+
+      moderationaction.trustval: Ranges from 0 to 1. Values above 0.7 indicate highly trusted accounts, while values below
+      0.3 suggest untrusted or suspicious accounts.
+
+      moderationaction.impactval: Ranges from 0 to 1. Values above 0.7 indicate high-impact violations requiring immediate
+      attention, while values below 0.3 suggest low-priority issues.
+
+      detection_score_profile.behavior_scores.botlikscore: Ranges from 0 to 100. Scores above 70 strongly indicate bot behavior,
+      while scores below 20 suggest human-like behavior patterns.
+
+      review priority: A field in the `account` table set to a specific value like ''Review_Inactive_Trusted'' to signal that
+      an otherwise trusted account requires review due to prolonged inactivity.'
+  datasets:
+  - name: fake.account
+    source: account
+    description: null
+    fields:
+    - name: accindex
+      description: A CHAR(12) primary key uniquely identifying each account record (e.g., 'AC1234567890').
+    - name: acctident
+      description: A VARCHAR(14) field holding an external-facing or system-defined account identifier (e.g., 'ACC2686094').
+    - name: platident
+      description: An 8-character field indicating which platform ID the account is associated with (e.g., 'PL784').
+    - name: plattype
+      description: An enum (PlatformType_enum) describing the platform type (Microblog, Social Network, Video Platform, Forum).
+    - name: acctcreatedate
+      description: A DATE indicating when the account was created (e.g., '2025-02-20').
+    - name: acctagespan
+      description: A SMALLINT showing the account’s age in days since creation (e.g., '45').
+    - name: acctstatus
+      description: An enum (AccountStatus_enum) capturing the account status (Active, Deleted, Suspended, Dormant).
+    - name: acctcategory
+      description: An enum (AccountType_enum) labeling the account type (Personal, Bot, Hybrid, Business).
+    - name: authstatus
+      description: An enum (VerificationStatus_enum) describing the verification state (Unverified, Pending, Failed, Suspicious).
+  - name: fake.contentbehavior
+    source: contentbehavior
+    description: null
+    fields:
+    - name: cntref
+      description: A CHAR(12) primary key for each content behavior record (e.g., 'CB1234567890').
+    - name: cntsessref
+      description: A CHAR(12) referencing SessionBehavior(SessRef) (e.g., 'SE1234567890').
+    - name: postnum
+      description: An INTEGER counting total posts (e.g., '45').
+    - name: postfreq
+      description: NUMERIC(5,3) capturing post frequency (e.g., '1.235').
+    - name: postintvar
+      description: NUMERIC(6,3) variance in posting intervals (e.g., '0.457').
+    - name: cntsimscore
+      description: NUMERIC(4,2) content similarity (e.g., '0.85').
+    - name: cntuniqscore
+      description: NUMERIC(5,4) content uniqueness measure (e.g., '0.9432').
+    - name: cntdiverseval
+      description: NUMERIC(6,3) diversity of user’s content (e.g., '1.234').
+    - name: cntlangnum
+      description: An enum (ContentLanguageCount_enum) showing language count in posts (1, 2, 3, 4, or 5).
+    - name: cnttopicent
+      description: NUMERIC(4,3) topic entropy measure (e.g., '0.123').
+    - name: hashusepat
+      description: An enum (HashtagUsagePattern_enum) describing hashtag usage (Trending, Normal, Random, Spam).
+    - name: hashratio
+      description: NUMERIC(3,2) fraction of posts with at least one hashtag (e.g., '0.23').
+    - name: mentionpat
+      description: An enum (MentionPattern_enum) describing mention usage (Normal, Random, Targeted, Spam).
+    - name: mentionratio
+      description: NUMERIC(5,3) fraction of posts with mentions (e.g., '0.568').
+    - name: urlsharefreq
+      description: A VARCHAR(24) showing how often URLs are shared (e.g., 'HighFreq').
+    - name: urldomdiv
+      description: NUMERIC(4,2) domain diversity among shared URLs (e.g., '1.23').
+    - name: mediaupratio
+      description: NUMERIC(5,3) fraction of posts including media (e.g., '0.345').
+    - name: mediareratio
+      description: NUMERIC(6,4) how often the same media is reused (e.g., '0.2345').
+  - name: fake.messaginganalysis
+    source: messaginganalysis
+    description: null
+    fields:
+    - name: msgkey
+      description: A CHAR(12) primary key for each messaging analysis record (e.g., 'MA1234567890').
+    - name: msgcntref
+      description: References ContentBehavior(CntRef) (e.g., 'CB1234567890').
+    - name: msgnetref
+      description: References NetworkMetrics(NetKey) (e.g., 'NE1234567890').
+    - name: msgsimscore
+      description: NUMERIC(4,3) message similarity measure (e.g., '0.562').
+    - name: msgfreq
+      description: NUMERIC(6,2) how frequently messages are sent (e.g., '45.67').
+    - name: msgtgtdiv
+      description: NUMERIC(4,2) diversity of message targets (e.g., '1.25').
+    - name: resptimepat
+      description: An enum (ResponseTimePattern_enum) labeling response speed (Natural, Delayed, Random, Instant).
+    - name: convnatval
+      description: NUMERIC(4,3) how natural conversation flow is (e.g., '0.753').
+    - name: sentvar
+      description: NUMERIC(6,4) sentiment variation (e.g., '0.1234').
+    - name: langsoph
+      description: NUMERIC(5,3) linguistic sophistication (e.g., '0.763').
+    - name: txtuniq
+      description: NUMERIC(4,2) text uniqueness across messages (e.g., '0.85').
+    - name: keypatmatch
+      description: A VARCHAR(32) describing detected keyword/pattern (e.g., 'spam_trigger').
+    - name: topiccoh
+      description: NUMERIC(5,4) topic coherence rating (e.g., '0.8743').
+  - name: fake.moderationaction
+    source: moderationaction
+    description: null
+    fields:
+    - name: modactkey
+      description: A CHAR(12) primary key uniquely identifying each moderation action record (e.g., 'MA0000001234').
+    - name: masedetref
+      description: A CHAR(12) referencing SecurityDetection(SecDetKey) (e.g., 'SD1234567890').
+    - name: macntref
+      description: A CHAR(12) referencing ContentBehavior(CntRef) (e.g., 'CB1234567890').
+    - name: abuserepnum
+      description: A SMALLINT counting how many abuse reports (e.g., '2').
+    - name: violtypedist
+      description: A JSONB mapping violation types (e.g., '{"spam":5, "hate":1}').
+    - name: susphist
+      description: An enum (SuspensionHistory_enum) detailing past suspensions (0 through 5).
+    - name: warnnum
+      description: A SMALLINT showing how many warnings were issued (e.g., '1').
+    - name: appealnum
+      description: An enum (AppealCount_enum) for how many appeals were filed (0 through 5).
+    - name: linkacctnum
+      description: A SMALLINT counting linked/sockpuppet accounts (e.g., '3').
+    - name: clustsize
+      description: A SMALLINT representing the size of the related account cluster (e.g., '10').
+    - name: clustrole
+      description: An enum (ClusterRole_enum) labeling the user’s cluster role (Isolated, Follower, Leader, Amplifier).
+    - name: netinflscore
+      description: A NUMERIC(5,2) rating network influence (e.g., '7.85').
+    - name: coordscore
+      description: A NUMERIC(4,2) measuring coordinated behavior (e.g., '0.73').
+    - name: authenscore
+      description: A NUMERIC(5,3) rating authenticity (e.g., '0.745').
+    - name: credscore
+      description: A NUMERIC(4,1) rating credibility (e.g., '7.9').
+    - name: reputscore
+      description: A NUMERIC(5,4) user’s reputation measure (e.g., '0.8943').
+    - name: trustval
+      description: A NUMERIC(4,2) capturing trust level (e.g., '0.60').
+    - name: impactval
+      description: A NUMERIC(4,3) rating the potential impact of the violation (e.g., '1.034').
+    - name: monitorpriority
+      description: An enum (MonitoringPriority_enum) indicating how closely to watch (Low, Medium, Urgent, High).
+    - name: investstatus
+      description: An enum (InvestigationStatus_enum) describing investigation status (Pending, Active, Completed).
+    - name: actiontaken
+      description: An enum (ActionTaken_enum) summarizing final moderation (Suspension, Warning, Restriction).
+    - name: reviewfreq
+      description: An enum (ReviewFrequency_enum) describing re-review frequency (Monthly, Quarterly, Daily, Weekly).
+    - name: lastrevdate
+      description: A DATE showing last moderation review (e.g., '2025-03-20').
+    - name: nextrevdate
+      description: A DATE scheduling the next moderation review (e.g., '2025-04-20').
+  - name: fake.networkmetrics
+    source: networkmetrics
+    description: null
+    fields:
+    - name: netkey
+      description: A CHAR(12) primary key for each network metrics record (e.g., 'NE1234567890').
+    - name: netsessref
+      description: A CHAR(12) referencing SessionBehavior(SessRef) (e.g., 'SE1234567890').
+    - name: network_engagement_metrics
+      description: '{"column_meaning": "JSONB column. Groups connection‑growth, engagement‑quality, and interaction‑diversity
+        measures into one JSONB field for quick network‑level behaviour profiling.", "fields_meaning": {"connection_metrics":
+        {"conngrowpat": "An enum (ConnectionGrowthPattern_enum) describing connection growth (Suspicious, Burst, Bot-like,
+        Organic).", "connqualscore": "NUMERIC(4,1) rating connection quality (e.g., ''7.5'').", "followgrowrate": "NUMERIC(4,3)
+        how quickly follower count grows (e.g., ''1.234'').", "followinggrowrate": "NUMERIC(5,4) how quickly following count
+        grows (e.g., ''2.5678'').", "followingnum": "A BIGINT for how many accounts the user follows (e.g., ''6789'').", "follownum":
+        "A BIGINT for how many followers the user has (e.g., ''12345'').", "followratio": "NUMERIC(6,2) ratio of followers
+        to following (e.g., ''1.50'').", "mutualconnratio": "NUMERIC(3,1) ratio of mutual connections (e.g., ''0.8'')."},
+        "engagement_metrics": {"cmtratio": "NUMERIC(3,2) portion of interactions that are comments (e.g., ''0.30'').", "engauth":
+        "NUMERIC(5,4) measuring authenticity of engagement (e.g., ''0.8524'').", "engrate": "NUMERIC(4,3) user’s engagement
+        rate (e.g., ''0.123'').", "likeratio": "NUMERIC(3,2) portion of interactions that are likes (e.g., ''0.25'').", "sharerate":
+        "NUMERIC(4,3) portion of interactions that are shares (e.g., ''0.456'')."}, "interaction_metrics": {"interactdiv":
+        "NUMERIC(4,2) diversity of interactions (e.g., ''1.25'').", "interactreci": "NUMERIC(5,3) reciprocity measure (e.g.,
+        ''0.789'').", "tempinteractpat": "An enum (TemporalInteractionPattern_enum) describing interaction timing (Natural,
+        Periodic, Random, Automated)."}}}'
+  - name: fake.profile
+    source: profile
+    description: null
+    fields:
+    - name: profkey
+      description: A CHAR(12) primary key uniquely identifying each profile record (e.g., 'PF1234567890').
+    - name: profaccref
+      description: A CHAR(12) referencing Account(AccIndex), linking this profile to a single account (e.g., 'AC1234567890').
+    - name: profile_composition
+      description: '{"column_meaning": "JSONB column. Consolidates username, picture, bio, location, and contact‑credibility
+        attributes to streamline profile‑quality checks and downstream ML feature extraction.", "fields_meaning": {"bio":
+        {"biokeycheck": "An enum (BioKeywordMatch_enum) flagging suspicious or notable keywords (Suspicious, Normal, Spam,
+        Promo).", "biolang": "An enum (BioLanguage_enum) for the bio’s language code (en, multiple, mixed, unknown).", "biolinknum":
+        "An enum (BioLinkCount_enum) for the number of links (0 through 5).", "biospan": "A SMALLINT measuring bio length
+        in characters (e.g., ''160'')."}, "completeness": "NUMERIC(3,2) reflecting how complete the profile is (e.g., ''0.85'').",
+        "contact": {"maildomainfmt": "An enum (EmailDomainType_enum) describing the email domain (Free, Unknown, Custom, Disposable).",
+        "phnumstate": "An enum (PhoneNumberStatus_enum) describing phone number status (Invalid, VOIP, Valid)."}, "display_name":
+        {"dispnameshift": "A SMALLINT counting how many times the display name changed (e.g., ''3'')."}, "location": {"locgiven":
+        "An enum (LocationProvided_enum) describing location provisioning (Fake, No, Yes, Multiple).", "locshiftnum": "A SMALLINT
+        showing how many times the stated location changed (e.g., ''2'')."}, "picture": {"picformat": "An enum (ProfilePictureType_enum)
+        describing the profile picture type (Stock, AI Generated, Real, Celebrity).", "picscval": "NUMERIC(4,1) scoring the
+        authenticity/quality of the picture (e.g., ''7.5'')."}, "username": {"profnametag": "An enum (ProfileNamePattern_enum)
+        describing the profile’s name style (Sequential, Template, Random, Natural).", "usrentval": "NUMERIC(5,4) capturing
+        username entropy (e.g., ''0.2549'').", "usrlen": "A SMALLINT indicating how many characters are in the username (e.g.,
+        ''12'').", "usrpatn": "An enum (UsernamePattern_enum) storing the username pattern (Random, Generated, Meaningful,
+        AlphaNum)."}}}'
+  - name: fake.securitydetection
+    source: securitydetection
+    description: null
+    fields:
+    - name: secdetkey
+      description: A CHAR(12) primary key uniquely identifying each security detection (e.g., 'SD1234567890').
+    - name: sectechref
+      description: A CHAR(12) referencing TechnicalInfo(TechKey) (e.g., 'TI1234567890').
+    - name: detecttime
+      description: A TIMESTAMP noting when the security event was detected (e.g., '2025-03-14 10:15:00').
+    - name: detectsource
+      description: An enum (DetectionSource_enum) for how detection was triggered (Manual Review, User Report, Pattern Match,
+        Algorithm).
+    - name: lastupd
+      description: A TIMESTAMP indicating the last update (e.g., '2025-03-15 05:20:00').
+    - name: updfreqhrs
+      description: A SMALLINT for how often (in hours) re-evaluation occurs (e.g., '24').
+    - name: detection_score_profile
+      description: '{"column_meaning": "JSONB column. Aggregates all granular detection scores, risk indicators, and model‑reliability
+        attributes so the full threat posture of a security event can be inspected with a single JSONB read.", "fields_meaning":
+        {"behavior_scores": {"autobehavscore": "NUMERIC(5,3) rating how automated the user’s behavior is (e.g., ''0.754'').",
+        "botlikscore": "NUMERIC(6,3) capturing the likelihood of bot behavior (e.g., ''0.784'').", "commintscore": "NUMERIC(6,4)
+        rating commercial/spam intent (e.g., ''0.1234'').", "spambehavscore": "NUMERIC(4,2) measuring spam-related behavior
+        (e.g., ''0.87'')."}, "detection_reliability": {"detmethrel": "NUMERIC(4,3) detection method reliability (e.g., ''0.855'').",
+        "featver": "A VARCHAR(12) labeling the detection feature set version (e.g., ''feat_set2'').", "modelver": "A VARCHAR(12)
+        labeling the detection model version (e.g., ''mdl_v1.3'')."}, "overall": {"confval": "NUMERIC(6,5) confidence in the
+        final detection verdict (e.g., ''0.98765'').", "detectconf": "A NUMERIC(3,2) confidence level (e.g., ''0.93'').",
+        "fposprob": "NUMERIC(5,4) false positive probability (e.g., ''0.0345'').", "riskval": "NUMERIC(4,2) overall risk rating
+        (e.g., ''0.93'').", "threatlvl": "An enum (ThreatLevel_enum) describing threat priority (Critical, High, Low, Medium)."},
+        "pattern_scores": {"behavpatscore": "NUMERIC(5,2) capturing overall suspicious patterns (e.g., ''0.75'').", "contpatscore":
+        "NUMERIC(5,3) capturing suspicious content patterns (e.g., ''0.642'').", "netpatscore": "NUMERIC(4,2) capturing suspicious
+        network-level patterns (e.g., ''0.85'').", "profpatscore": "NUMERIC(4,3) suspicious profile patterns (e.g., ''0.632'').",
+        "techpatscore": "NUMERIC(4,3) suspicious technical patterns (e.g., ''0.872'').", "temppatscore": "NUMERIC(6,3) measuring
+        irregularities in temporal patterns (e.g., ''1.234'')."}}}'
+  - name: fake.sessionbehavior
+    source: sessionbehavior
+    description: null
+    fields:
+    - name: sessref
+      description: A CHAR(12) primary key uniquely identifying each session behavior record (e.g., 'SE1234567890').
+    - name: sessprofref
+      description: A CHAR(12) referencing Profile(ProfKey) (e.g., 'PF1234567890').
+    - name: logintimepat
+      description: An enum (LoginTimePattern_enum) describing login times (Burst, Bot-like, Random, Regular).
+    - name: loginfreq
+      description: An enum (LoginFrequency_enum) labeling login frequency (Medium, High, Low, Suspicious).
+    - name: loginlocvar
+      description: NUMERIC(4,1) measuring variance in login locations (e.g., '2.7').
+    - name: sesslenmean
+      description: NUMERIC(7,2) average session length (e.g., '123.45').
+    - name: sesscount
+      description: An INTEGER counting total sessions (e.g., '57').
+    - name: actregval
+      description: NUMERIC(4,2) measuring how regularly the user logs in (e.g., '0.75').
+    - name: acttimedist
+      description: 'A JSONB structure capturing session activity distribution (e.g., ''{"morning": 30, "night": 70}'').'
+  - name: fake.technicalinfo
+    source: technicalinfo
+    description: null
+    fields:
+    - name: techkey
+      description: A CHAR(12) primary key for each technical info record (e.g., 'TI1234567890').
+    - name: technetref
+      description: References NetworkMetrics(NetKey) (e.g., 'NE1234567890').
+    - name: techmsgref
+      description: References MessagingAnalysis(MsgKey) (e.g., 'MA1234567890').
+    - name: regip
+      description: An INET column storing the registration IP (e.g., '192.168.0.10').
+    - name: iprepscore
+      description: A NUMERIC(6,3) rating IP reputation (e.g., '0.752').
+    - name: ipcountrynum
+      description: A SMALLINT tracking how many countries this IP is linked to (e.g., '1').
+    - name: vpnratio
+      description: A NUMERIC(7,4) fraction indicating VPN usage frequency (e.g., '0.3456').
+    - name: proxycount
+      description: A SMALLINT counting times a proxy was detected (e.g., '2').
+    - name: torflag
+      description: An enum (TorUsageDetected_enum) (Yes, Suspected, No).
+    - name: devtotal
+      description: A SMALLINT total number of devices (e.g., '3').
+    - name: devtypedist
+      description: A JSONB describing device types (e.g., '{"mobile":2, "desktop":1}').
+    - name: browserdiv
+      description: A NUMERIC(5,3) measure of browser diversity (e.g., '1.230').
+    - name: uaconsval
+      description: A NUMERIC(6,5) capturing user-agent consistency (e.g., '0.76543').
+  metrics:
+  - name: account_activity_frequency
+    description: Measures how frequently an account engages in platform activities relative to its age.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: AAF = \frac{\text{sesscount}}{\text{acctagespan}}
+    ai_context:
+      synonyms:
+      - Account Activity Frequency
+      - AAF
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: content_authenticity_score
+    description: Aggregates multiple authenticity indicators into a single score.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CAS = 0.3 \times \text{authenscore} + 0.3 \times \text{cntuniqscore} + 0.4 \times \text{convnatval} where
+          values are normalized to [0,1]
+    ai_context:
+      synonyms:
+      - Content Authenticity Score
+      - CAS
+    x_sla:
+      kb_id: 1
+      depends_on: []
+      depends_on_concepts: []
+  - name: network_growth_velocity
+    description: Measures the rate of network growth considering both followers and following.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: NGV = \sqrt{\text{followgrowrate}^2 + \text{followinggrowrate}^2}
+    ai_context:
+      synonyms:
+      - Network Growth Velocity
+      - NGV
+    x_sla:
+      kb_id: 2
+      depends_on: []
+      depends_on_concepts: []
+  - name: bot_behavior_index
+    description: Combines multiple bot-detection metrics into a single score.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: BBI = 0.4 \times \text{botlikscore} + 0.3 \times \text{autobehavscore} + 0.3 \times (1 - \text{convnatval})
+    ai_context:
+      synonyms:
+      - Bot Behavior Index
+      - BBI
+    x_sla:
+      kb_id: 3
+      depends_on: []
+      depends_on_concepts: []
+  - name: security_risk_score
+    description: Calculates overall security risk based on multiple factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SRS = 0.4 \times \text{riskval} + 0.3 \times (1 - \text{trustval}) + 0.3 \times \text{impactval}
+    ai_context:
+      synonyms:
+      - Security Risk Score
+      - SRS
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts: []
+  - name: profile_credibility_index
+    description: Evaluates overall profile credibility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PCI = 0.3 \times \text{credscore} + 0.3 \times \text{reputscore} + 0.4 \times \text{completeness}
+    ai_context:
+      synonyms:
+      - Profile Credibility Index
+      - PCI
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: coordinated_activity_score
+    description: Measures likelihood of coordinated behavior across accounts.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CAS = 0.5 \times \text{coordscore} + 0.3 \times \text{netinflscore} + 0.2 \times \frac{\text{clustsize}}{100}
+    ai_context:
+      synonyms:
+      - Coordinated Activity Score
+      - CAS
+    x_sla:
+      kb_id: 6
+      depends_on: []
+      depends_on_concepts: []
+  - name: technical_evasion_index
+    description: Quantifies attempts to evade detection.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TEI = 0.4 \times \text{vpnratio} + 0.3 \times \frac{\text{proxycount}}{10} + 0.3 \times \frac{\text{ipcountrynum}}{20}
+    ai_context:
+      synonyms:
+      - Technical Evasion Index
+      - TEI
+    x_sla:
+      kb_id: 7
+      depends_on: []
+      depends_on_concepts: []
+  - name: content_manipulation_score
+    description: Evaluates content manipulation patterns.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CMS = 0.4 \times (1 - \text{cntuniqscore}) + 0.3 \times \text{mediareratio} + 0.3 \times (1 - \text{txtuniq})
+    ai_context:
+      synonyms:
+      - Content Manipulation Score
+      - CMS
+    x_sla:
+      kb_id: 8
+      depends_on: []
+      depends_on_concepts: []
+  - name: moderation_priority_score
+    description: Calculates priority for moderation review.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MPS = 0.3 \times \frac{\text{abuserepnum}}{1000} + 0.4 \times \text{impactval} + 0.3 \times \text{riskval}
+    ai_context:
+      synonyms:
+      - Moderation Priority Score
+      - MPS
+    x_sla:
+      kb_id: 9
+      depends_on: []
+      depends_on_concepts: []
+  - name: cross_platform_risk_index
+    description: Evaluates risk across multiple platform types for the same account.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CPRI = SRS \times (1 + 0.2 \times \text{ipcountrynum})
+    ai_context:
+      synonyms:
+      - Cross-Platform Risk Index
+      - CPRI
+    x_sla:
+      kb_id: 30
+      depends_on:
+      - fake.security_risk_score
+      depends_on_concepts: []
+  - name: network_manipulation_index
+    description: Measures the extent of network manipulation considering bot behavior and coordination.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: NMI = 0.6 \times BBI + 0.4 \times CAS
+    ai_context:
+      synonyms:
+      - Network Manipulation Index
+      - NMI
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - fake.bot_behavior_index
+      - fake.coordinated_activity_score
+      depends_on_concepts: []
+  - name: enhanced_trust_score
+    description: Calculates trust score considering both profile credibility and content authenticity.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ETS = 0.5 \times PCI + 0.5 \times CAS
+    ai_context:
+      synonyms:
+      - Enhanced Trust Score
+      - ETS
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - fake.content_authenticity_score
+      - fake.profile_credibility_index
+      depends_on_concepts: []
+  - name: coordinated_bot_risk
+    description: Assesses risk from coordinated bot networks.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CBR = BBI \times CAS \times \frac{\text{clustsize}}{100}
+    ai_context:
+      synonyms:
+      - Coordinated Bot Risk
+      - CBR
+    x_sla:
+      kb_id: 33
+      depends_on:
+      - fake.bot_behavior_index
+      - fake.coordinated_activity_score
+      depends_on_concepts: []
+  - name: content_security_index
+    description: Evaluates content security considering manipulation and authenticity.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CSI = 0.7 \times (1 - CMS) + 0.3 \times CAS
+    ai_context:
+      synonyms:
+      - Content Security Index
+      - CSI
+    x_sla:
+      kb_id: 34
+      depends_on:
+      - fake.content_authenticity_score
+      - fake.content_manipulation_score
+      depends_on_concepts: []
+  - name: automated_behavior_score
+    description: Measures degree of automation in account behavior.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ABS = 0.4 \times BBI + 0.3 \times TEI + 0.3 \times (1 - CAS)
+    ai_context:
+      synonyms:
+      - Automated Behavior Score
+      - ABS
+    x_sla:
+      kb_id: 35
+      depends_on:
+      - fake.bot_behavior_index
+      - fake.content_authenticity_score
+      - fake.technical_evasion_index
+      depends_on_concepts: []
+  - name: network_trust_score
+    description: Evaluates trustworthiness of account's network connections.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: NTS = PCI \times (1 - NGV) \times (1 - CBR)
+    ai_context:
+      synonyms:
+      - Network Trust Score
+      - NTS
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - fake.coordinated_bot_risk
+      - fake.network_growth_velocity
+      - fake.profile_credibility_index
+      depends_on_concepts: []
+  - name: content_impact_score
+    description: Measures potential impact of manipulated content.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CIS = CMS \times MPS \times \frac{\text{netinflscore}}{100}
+    ai_context:
+      synonyms:
+      - Content Impact Score
+      - CIS
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - fake.content_manipulation_score
+      - fake.moderation_priority_score
+      depends_on_concepts: []
+  - name: authentication_risk_score
+    description: Assesses authentication-related risks.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ARS = 0.5 \times TEI + 0.3 \times (1 - PCI) + 0.2 \times SRS
+    ai_context:
+      synonyms:
+      - Authentication Risk Score
+      - ARS
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - fake.profile_credibility_index
+      - fake.security_risk_score
+      - fake.technical_evasion_index
+      depends_on_concepts: []
+  - name: behavioral_anomaly_score
+    description: Quantifies unusual behavior patterns.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: BAS = 0.4 \times BBI + 0.4 \times AAF + 0.2 \times NGV
+    ai_context:
+      synonyms:
+      - Behavioral Anomaly Score
+      - BAS
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - fake.account_activity_frequency
+      - fake.bot_behavior_index
+      - fake.network_growth_velocity
+      depends_on_concepts: []
+  - name: temporal_pattern_deviation_score
+    description: Measures deviation from established temporal activity patterns.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TPDS = \sqrt{\sum_{i=1}^{24} (\frac{\text{obsfreq}_i - \text{expfreq}_i}{\text{expfreq}_i})^2}
+    ai_context:
+      synonyms:
+      - Temporal Pattern Deviation Score
+      - TPDS
+    x_sla:
+      kb_id: 50
+      depends_on:
+      - fake.account_activity_frequency
+      - fake.behavioral_anomaly_score
+      depends_on_concepts: []
+  - name: network_influence_centrality
+    description: Quantifies account's position and influence in interaction network.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: NIC = 0.4 \times \text{connqualscore} + 0.3 \times \text{netinflscore} + 0.3 \times \text{interactdiv}
+    ai_context:
+      synonyms:
+      - Network Influence Centrality
+      - NIC
+    x_sla:
+      kb_id: 51
+      depends_on: []
+      depends_on_concepts: []
+  - name: multi_account_correlation_index
+    description: Measures behavioral correlation across linked accounts.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MACI = \frac{\sum_{i=1}^{n} \sum_{j=i+1}^{n} \text{corr}(i,j)}{\binom{n}{2}} where n is linked accounts
+    ai_context:
+      synonyms:
+      - Multi-Account Correlation Index
+      - MACI
+    x_sla:
+      kb_id: 52
+      depends_on:
+      - fake.automated_behavior_score
+      - fake.network_manipulation_index
+      depends_on_concepts: []
+  - name: reputation_volatility_index
+    description: Quantifies stability of account reputation over time.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RVI = \frac{\sigma_{\text{reputscore}}}{\mu_{\text{reputscore}}} \times (1 + \frac{|\Delta\text{reputscore}|}{\Delta
+          t})
+    ai_context:
+      synonyms:
+      - Reputation Volatility Index
+      - RVI
+    x_sla:
+      kb_id: 53
+      depends_on:
+      - fake.profile_credibility_index
+      - fake.security_risk_score
+      depends_on_concepts: []
+  - name: content_distribution_pattern_score
+    description: Analyzes patterns in content posting and sharing.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CDPS = 0.4 \times \text{entropy}(\text{posttimes}) + 0.3 \times \text{burstiness} + 0.3 \times (1 - \text{periodicity})
+    ai_context:
+      synonyms:
+      - Content Distribution Pattern Score
+      - CDPS
+    x_sla:
+      kb_id: 54
+      depends_on:
+      - fake.content_impact_score
+      - fake.content_manipulation_score
+      depends_on_concepts: []
+  - name: behavioral_consistency_score
+    description: Measures consistency of account behavior patterns.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: BCS = (1 - TPDS) \times (1 - RVI) \times (1 - \frac{\text{patterndev}}{100})
+    ai_context:
+      synonyms:
+      - Behavioral Consistency Score
+      - BCS
+    x_sla:
+      kb_id: 55
+      depends_on:
+      - fake.reputation_volatility_index
+      - fake.temporal_pattern_deviation_score
+      depends_on_concepts: []
+  - name: network_synchronization_index
+    description: Quantifies synchronized activities across account clusters.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: NSI = \frac{\sum_{i=1}^{n} \sum_{j=i+1}^{n} \text{sync}(i,j)}{\text{clustsize}} \times MACI
+    ai_context:
+      synonyms:
+      - Network Synchronization Index
+      - NSI
+    x_sla:
+      kb_id: 56
+      depends_on:
+      - fake.multi_account_correlation_index
+      - fake.network_manipulation_index
+      depends_on_concepts: []
+  - name: content_amplification_effect
+    description: Measures the cascade effect of content sharing.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CAE = \text{CIS} \times NIC \times \log(1 + \text{resharecount})
+    ai_context:
+      synonyms:
+      - Content Amplification Effect
+      - CAE
+    x_sla:
+      kb_id: 57
+      depends_on:
+      - fake.content_impact_score
+      - fake.network_influence_centrality
+      depends_on_concepts: []
+  - name: authentication_pattern_score
+    description: Evaluates consistency of authentication behaviors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: APS = (1 - TEI) \times BCS \times (1 - \frac{\text{authanom}}{100})
+    ai_context:
+      synonyms:
+      - Authentication Pattern Score
+      - APS
+    x_sla:
+      kb_id: 58
+      depends_on:
+      - fake.behavioral_consistency_score
+      - fake.technical_evasion_index
+      depends_on_concepts: []
+  - name: cross_platform_correlation_score
+    description: Measures behavioral correlation across platforms.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CPCS = CPRI \times MACI \times (1 + \frac{\text{platformlinks}}{10})
+    ai_context:
+      synonyms:
+      - Cross-Platform Correlation Score
+      - CPCS
+    x_sla:
+      kb_id: 59
+      depends_on:
+      - fake.cross_platform_risk_index
+      - fake.multi_account_correlation_index
+      depends_on_concepts: []
+  - name: tei_quartile
+    description: Categorizes accounts into four groups based on their TEI values.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: "Q_{TEI} = \begin{cases} 1 & \text{if TEI} in [0, P_{25}] \\ 2 & \text{if TEI} in (P_{25}, P_{50}] \\\
+          \ 3 & \text{if TEI} in (P_{50}, P_{75}] \\ 4 & \text{if TEI} in (P_{75}, P_{100}] \\end{cases} where P_n represents\
+          \ the nth percentile of TEI values"
+    ai_context:
+      synonyms:
+      - TEI quartile
+    x_sla:
+      kb_id: 70
+      depends_on:
+      - fake.technical_evasion_index
+      depends_on_concepts: []
+  - name: latest_bot_likelihood_score
+    description: The most recent bot likelihood score for an account based on security detection timestamps.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: LBS_a = \text{botlikscore}(\max_{t \in T_a} \text{detecttime}_t) where T_a is the set of all detection
+          timestamps for account a
+    ai_context:
+      synonyms:
+      - Latest Bot Likelihood Score
+      - LBS
+    x_sla:
+      kb_id: 71
+      depends_on: []
+      depends_on_concepts:
+      - detection_score_profile.behavior_scores.botlikscore
+  - name: session_count
+    description: Measures the total number of session records associated with an account.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SC_a = \left| \{ \text{sessref} \in \text{sessionbehavior} \mid \text{sessprofref} = \text{profkey}, \text{profaccref}
+          = a \} \right|
+    ai_context:
+      synonyms:
+      - Session Count
+      - SC
+    x_sla:
+      kb_id: 75
+      depends_on: []
+      depends_on_concepts: []
+  - name: total_post_frequency
+    description: Measures the total posting frequency across all sessions for an account.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TPF_a = \sum_{\text{cntref} \in \text{contentbehavior}} \text{postfreq}, \quad \text{where } \text{cntsessref}
+          = \text{sessref}, \text{sessprofref} = \text{profkey}, \text{profaccref} = a
+    ai_context:
+      synonyms:
+      - Total Post Frequency
+      - TPF
+    x_sla:
+      kb_id: 76
+      depends_on: []
+      depends_on_concepts: []
+  - name: influence_ranking_by_nic
+    description: A ranking system that orders accounts based on their NIC scores from highest to lowest.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: '\text{rank}_i = |\{j : \text{NIC}_j > \text{NIC}_i\}| + 1 where i is the current account and j iterates
+          over all accounts'
+    ai_context:
+      synonyms:
+      - influence ranking by NIC
+    x_sla:
+      kb_id: 78
+      depends_on:
+      - fake.network_influence_centrality
+      depends_on_concepts: []
+  - name: member_count
+    description: The total number of unique accounts within an identified cluster.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Calculated using COUNT(DISTINCT account_index) for accounts grouped by the cluster identifier.
+    ai_context:
+      synonyms:
+      - member count
+    x_sla:
+      kb_id: 81
+      depends_on: []
+      depends_on_concepts:
+      - cluster identifier
+  - name: maximum_coordination_score
+    description: The highest coordination score observed among the members of an identified cluster.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: \max_{a \in cluster C} (\text{coordscore}_a)
+    ai_context:
+      synonyms:
+      - maximum coordination score
+    x_sla:
+      kb_id: 82
+      depends_on: []
+      depends_on_concepts:
+      - cluster identifier
+  - name: member_account_ids
+    description: A collection (array) of the unique account indexes belonging to an identified cluster.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: \{ \text{accindex}_a \mid a \in cluster C \}
+    ai_context:
+      synonyms:
+      - member account IDs
+    x_sla:
+      kb_id: 83
+      depends_on: []
+      depends_on_concepts:
+      - cluster identifier
+  - name: last_activity_proxy_time
+    description: An estimated timestamp of the last known activity for an account, used when direct session timestamps are
+      unavailable or insufficient.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Derived as \max(\text{detecttime}) from associated securitydetection records for an account.
+    ai_context:
+      synonyms:
+      - last activity proxy time
+    x_sla:
+      kb_id: 84
+      depends_on: []
+      depends_on_concepts: []

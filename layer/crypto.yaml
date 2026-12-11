@@ -1,0 +1,713 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: crypto
+  description: LiveSQLBench-Base-Lite database 'crypto' (SQLite).
+  ai_context:
+    concepts: 'Whale Order: An order where the dealcount exceeds 10% of the available liquidity (bidunits or askunits) at
+      the current best bid or ask price.
+
+      Liquidation Risk Level: Positions are categorized as ''Safe'', ''Moderate'', or ''High Risk'' based on how close the
+      current market price is to the liqquote (liquidation price). A position is ''High Risk'' when market price is within
+      5% of liqquote.
+
+      Arbitrage Window: A market condition where the Arbitrage Opportunity Score exceeds 0.05, indicating substantial price
+      discrepancies that can be exploited.
+
+      Over-Leveraged Position: A position where the leverage (posmagn) multiplied by the volatility measure (volmeter) exceeds
+      500, indicating high risk exposure.
+
+      Market Maker Activity: Market conditions where exectune is predominantly ''Maker'' and makermotion is ''High'', indicating
+      strong liquidity provision by market makers.
+
+      Smart Money Flow: Market conditions where smartforce exceeds both retailflow and instflow by at least 20%, indicating
+      strong directional bias from sophisticated traders.
+
+      Liquidity Crisis: Market conditions where the Liquidity Ratio falls below 0.01, indicating insufficient market depth
+      relative to typical trading volume.
+
+      Momentum Divergence: Market condition where price makes new highs/lows while momentum indicators (buyforce, sellforce)
+      move in the opposite direction.
+
+      Margin Call Risk: Accounts where the Margin Utilization exceeds 80%, putting them at risk of margin calls if market
+      prices move adversely.
+
+      Technical Breakout: Market condition where price exceeds the highspotday or falls below lowspotday with volume (volday)
+      at least 50% above the 30-day average.
+
+      Critically Over-Leveraged Position: A position that qualifies as an Over-Leveraged Position where additionally the Effective
+      Leverage exceeds 20 and the Margin Utilization exceeds 90%, creating extreme liquidation risk.
+
+      High-Quality Arbitrage Opportunity: An Arbitrage Window where the Arbitrage ROI exceeds 0.5% and the Market Efficiency
+      Ratio is less than 1.2, indicating high potential return with low execution risk.
+
+      Technical Reversal Signal: A market condition where Technical Signal Strength exceeds 8 in absolute value while simultaneously
+      showing Momentum Divergence, providing reinforcing signals of a potential trend reversal.
+
+      Liquidity Constrained Position: A position where the Market Depth Ratio is less than 2.0, indicating that the position
+      size is large relative to available market depth, potentially leading to significant slippage upon exit.
+
+      Optimal Trading Window: Market conditions where the Volatility-Adjusted Spread is less than 1.0 and the Market Maker
+      Activity indicates ''High'', suggesting tight spreads relative to volatility and strong liquidity provision.
+
+      Risk-Efficient Position: A position where the Risk-Adjusted Return exceeds 1.5 and the Risk-to-Reward Ratio is less
+      than 0.5, indicating strong returns relative to risk exposure and favorable potential profit compared to potential loss.
+
+      Whale-Driven Market: Market conditions where whalemotion is ''High'' and there is at least one Whale Order in the same
+      direction as the Smart Money Flow, indicating coordinated activity among large market participants.
+
+      Liquidation Cascade Risk: Market conditions where more than 15% of open positions are classified as Liquidation Risk
+      Level ''High Risk'' and the Order Book Imbalance Ratio exceeds 0.3 in absolute value, indicating concentrated risk and
+      imbalanced liquidity.
+
+      Perfect Technical Setup: Market conditions where Technical Signal Strength exceeds 7, the techmeter direction matches
+      mktfeel sentiment direction, and no Momentum Divergence is present, indicating strong, consistent technical signals.
+
+      Flash Crash Vulnerability: Market conditions where Liquidation Cascade Risk is present, more than 30% of positions qualify
+      as Over-Leveraged Position, and a Liquidity Crisis is developing, creating perfect conditions for a potential flash
+      crash.
+
+      Flow Dominance: Categorized as ''Smart Money Dominant'' when smartforce > retail_flow * 1.2 AND smartforce > inst_flow
+      * 1.2; ''Retail Dominant'' when retail_flow > smartforce * 1.2 AND retail_flow > inst_flow * 1.2; ''Institutional Dominant''
+      when inst_flow > smartforce * 1.2 AND inst_flow > retail_flow * 1.2; otherwise ''Mixed''.
+
+      Effective Leverage Risk Classification: A position is labeled as ''High Risk'' if its Effective Leverage exceeds 20,
+      otherwise as ''Normal''.'
+    value_notes: 'posedge: An enum with values ''Long'' or ''Short''. ''Long'' indicates a position that profits from price
+      increases of the underlying asset. ''Short'' indicates a position that profits from price decreases of the underlying
+      asset.
+
+      posmagn: An enum with values ''1'', ''2'', ''3'', ''5'', ''10'', ''20'', ''50'', or ''100'', representing leverage multipliers.
+      For example, ''10'' means the position uses 10x leverage, amplifying both potential profits and losses by a factor of
+      10 compared to an unleveraged position.
+
+      mktfeel: An enum with values ''Bearish'', ''Bullish'', or ''Neutral''. ''Bearish'' indicates negative market sentiment
+      with expectations of price decreases. ''Bullish'' indicates positive market sentiment with expectations of price increases.
+      ''Neutral'' indicates balanced market sentiment with no strong directional bias.
+
+      techmeter: An enum with values ''Buy'', ''Sell'', or ''Hold''. ''Buy'' indicates technical indicators suggest purchasing
+      the asset. ''Sell'' indicates technical indicators suggest selling the asset. ''Hold'' indicates technical indicators
+      suggest maintaining current positions without new trades.
+
+      whalemotion: An enum with values ''Low'', ''Medium'', or ''High''. ''Low'' indicates minimal activity from large traders.
+      ''Medium'' indicates moderate activity from large traders. ''High'' indicates significant activity from large traders,
+      potentially signaling important market movements.
+
+      makermotion: An enum with values ''Low'', ''Medium'', or ''High''. ''Low'' indicates minimal market maker activity with
+      potentially wider spreads. ''Medium'' indicates normal market maker activity. ''High'' indicates substantial market
+      maker activity, typically resulting in tighter spreads and higher liquidity.'
+  datasets:
+  - name: crypto.accountbalances
+    source: accountbalances
+    description: null
+    fields:
+    - name: accountbalancesnode
+      description: A BIGSERIAL PK for each balance record (e.g., 88888).
+    - name: walletsum
+      description: A DECIMAL(12,3) total wallet balance (e.g., '1500.500').
+    - name: availsum
+      description: A DECIMAL(12,3) freely available portion (e.g., '1000.250').
+    - name: frozensum
+      description: A DECIMAL(12,3) locked/frozen portion (e.g., '500.250').
+    - name: margsum
+      description: A DECIMAL(12,3) margin account balance (e.g., '2000.000').
+    - name: unrealline
+      description: A DOUBLE PRECISION unrealized PNL (e.g., 120.75).
+    - name: realline
+      description: A DOUBLE PRECISION realized PNL (e.g., -45.25).
+    - name: usertag
+      description: A CHAR(36) FK referencing Users(UserStamp).
+  - name: crypto.analyticsindicators
+    source: analyticsindicators
+    description: null
+    fields:
+    - name: analyticsindicatorsnode
+      description: A BIGSERIAL PK for analytics records (e.g., 99999).
+    - name: mdataref
+      description: A BIGINT FK referencing MarketData(MarketDataNode).
+    - name: mstatsref
+      description: A BIGINT FK referencing MarketStats(MarketStatsMark).
+    - name: market_sentiment_indicators
+      description: '{"column_meaning": "JSONB column. Aggregates order‑book walls, momentum gauges, technical oscillators,
+        flow imbalances, large‑player activity, and arbitrage signals to streamline advanced analytics and back‑testing.",
+        "fields_meaning": {"arbitrage": {"arbpotential": "A NUMERIC(10,4) arbitrage potential (e.g., ''0.0575'').", "basisgap":
+        "A NUMERIC(10,4) basis spread (futures vs spot) (e.g., ''0.0300'').", "fundgap": "A NUMERIC(10,4) funding arbitrage
+        difference (e.g., ''0.0050'').", "xexchband": "A NUMERIC(10,4) cross-exchange spread (e.g., ''0.0125'')."}, "big_players":
+        {"makermotion": "An enum (MakerMotion_enum) for market maker activity (Low, Medium, High).", "whalemotion": "An enum
+        (WhaleMotion_enum) for large trader activity (Low, Medium, High)."}, "flow": {"flowimbal": "A DOUBLE PRECISION for
+        order-flow imbalance (e.g., 12.5).", "instflow": "A REAL capturing institutional flows (e.g., 7.9).", "largeflowrate":
+        "A DECIMAL(12,3) fraction of large orders (e.g., ''0.125'').", "retailflow": "A REAL capturing retail flows (e.g.,
+        5.3).", "smartforce": "A REAL capturing ''smart money'' flows (e.g., 10.2).", "tradeimbal": "A DOUBLE PRECISION for
+        trade-flow imbalance (e.g., -8.75)."}, "momentum": {"buyforce": "A REAL indicating buy momentum (e.g., 35.7).", "mktfeel":
+        "An enum (MktFeel_enum) for overall sentiment (Bearish, Bullish, Neutral).", "sellforce": "A REAL indicating sell
+        momentum (e.g., 25.4).", "techmeter": "An enum (TechMeter_enum) summarizing technical signals (Buy, Sell, Hold)."},
+        "oscillators": {"bbandspan": "A NUMERIC(12,3) Bollinger Band width (e.g., ''150.250'').", "macdtrail": "A NUMERIC(12,3)
+        capturing MACD line (e.g., ''1.234'').", "rsi14spot": "A NUMERIC(13,3) storing RSI(14) (e.g., ''45.123'')."}, "walls":
+        {"buywallband": "A DECIMAL(10,3) measuring buy wall distance (e.g., ''450.500'').", "sellwallband": "A DECIMAL(10,3)
+        measuring sell wall distance (e.g., ''480.250'')."}}}'
+  - name: crypto.fees
+    source: fees
+    description: null
+    fields:
+    - name: feesnode
+      description: A BIGSERIAL primary key for fee records (e.g., 30012).
+    - name: feerange
+      description: An enum (FeeRange_enum) describing the user's fee tier (Tier4, Tier1, Tier3, Tier2).
+    - name: feerate
+      description: A DECIMAL(8,5) capturing fee percentage (e.g., '0.00050').
+    - name: feetotal
+      description: A DECIMAL(12,6) total fee charged (e.g., '0.250000').
+    - name: feecoin
+      description: An enum (FeeCoin_enum) for the currency used to pay fees (USDC, USD, USDT).
+    - name: rebrate
+      description: A DECIMAL(8,5) capturing the maker rebate rate (e.g., '0.00015').
+    - name: rebtotal
+      description: A DECIMAL(12,6) total rebate (e.g., '0.075000').
+    - name: orderslink
+      description: A CHAR(36) referencing Orders(RecordVault), linking fees to a specific order.
+  - name: crypto.marketdata
+    source: marketdata
+    description: null
+    fields:
+    - name: marketdatanode
+      description: A BIGSERIAL PK identifying a market data snapshot (e.g., 987654).
+    - name: quote_depth_snapshot
+      description: '{"column_meaning": "JSONB column. Captures a full market‑microstructure snapshot—best quotes, size, depth,
+        spreads, and derived mid/mark/index prices—inside a single JSONB column.", "fields_meaning": {"depth": {"askdepth":
+        "A REAL summarizing deeper ask liquidity (e.g., 42.1).", "askunits": "A NUMERIC(12,4) quantity at best ask (e.g.,
+        ''8.0000'').", "biddepth": "A REAL summarizing deeper bid liquidity (e.g., 56.7).", "bidunits": "A NUMERIC(12,4) quantity
+        at best bid (e.g., ''12.5000'')."}, "metadata": {"exchnote": "A CHAR(10) for exchange code (e.g., ''FTX'').", "mktcombo":
+        "A VARCHAR(30) naming the trading pair (e.g., ''ETH/USDT'').", "timetrack": "A TIMESTAMP noting when data was recorded
+        (e.g., ''2025-05-10 13:45:30'')."}, "quotes": {"askquote": "A DECIMAL(12,3) best ask price (e.g., ''27555.100'').",
+        "bidquote": "A DECIMAL(12,3) best bid price (e.g., ''27550.250'').", "indexquote": "A DECIMAL(12,3) index price if
+        used (e.g., ''27560.125'').", "markquote": "A DECIMAL(12,3) reference ''mark'' price for derivatives (e.g., ''27553.000'').",
+        "midquote": "A DECIMAL(12,3) midpoint price (e.g., ''27552.675'')."}, "spread": {"spreadband": "A DOUBLE PRECISION
+        for raw spread (e.g., 4.850).", "spreadrate": "A DECIMAL(8,4) spread as a ratio or percentage (e.g., ''0.0175'')."}}}'
+  - name: crypto.marketstats
+    source: marketstats
+    description: null
+    fields:
+    - name: marketstatsmark
+      description: A BIGSERIAL PK for market stats (e.g., 112233).
+    - name: fundrate
+      description: A DECIMAL(6,4) funding rate for futures (e.g., '0.0100').
+    - name: fundspot
+      description: A TIMESTAMP for next or recent funding event (e.g., '2025-05-11 08:00:00').
+    - name: openstake
+      description: A NUMERIC(15,5) open interest (e.g., '125000.50000').
+    - name: volday
+      description: A DOUBLE PRECISION showing 24h volume (e.g., 1204567.8).
+    - name: tradeday
+      description: An INTEGER for 24h trade count (e.g., 34567).
+    - name: tnoverday
+      description: A DECIMAL(12,3) 24h turnover or notional (e.g., '356789.230').
+    - name: priceshiftday
+      description: A DECIMAL(12,3) net 24h price change (e.g., '-350.250').
+    - name: highspotday
+      description: A DECIMAL(12,3) 24h high (e.g., '28100.000').
+    - name: lowspotday
+      description: A DECIMAL(12,3) 24h low (e.g., '27200.000').
+    - name: vwapday
+      description: A DECIMAL(12,3) volume-weighted average price (e.g., '27700.125').
+    - name: mktsize
+      description: A NUMERIC(13,3) total market cap or size (e.g., '125000000.000').
+    - name: circtotal
+      description: A NUMERIC(13,3) circulating supply (e.g., '18000000.000').
+    - name: totsupply
+      description: A NUMERIC(13,3) total supply (e.g., '21000000.000').
+    - name: maxsupply
+      description: A NUMERIC(13,3) maximum supply if applicable (e.g., '21000000.000').
+    - name: mkthold
+      description: A DECIMAL(13,3) market dominance or share (e.g., '45.000').
+    - name: traderank
+      description: An INTEGER rank for volume or liquidity (e.g., 2).
+    - name: liquidscore
+      description: A DECIMAL(8,2) liquidity measure (e.g., '85.20').
+    - name: volmeter
+      description: A DECIMAL(8,2) volatility or fluctuation rating (e.g., '35.50').
+    - name: mdlink
+      description: A BIGINT FK to MarketData(MarketDataNode), associating stats with a snapshot.
+  - name: crypto.orderexecutions
+    source: orderexecutions
+    description: null
+    fields:
+    - name: orderexecmark
+      description: A BIGSERIAL primary key for each fill/execution (e.g., 210345).
+    - name: fillcount
+      description: A DECIMAL(8,4) showing how many units were filled (e.g., '0.0500').
+    - name: remaincount
+      description: A NUMERIC(8,4) showing how many units remain unfilled (e.g., '0.0750').
+    - name: fillquote
+      description: A DECIMAL(12,3) capturing the fill price (e.g., '27699.150').
+    - name: fillsum
+      description: A DECIMAL(12,3) notional of the fill (e.g., '1384.958').
+    - name: expirespot
+      description: A TIMESTAMP if the partial fill or order slice expires (e.g., '2025-05-10 15:00:00').
+    - name: cancelnote
+      description: An enum (CancelNote_enum) describing cancel reason (Expired, InsufficientFunds, UserRequested).
+    - name: exectune
+      description: An enum (ExecTune_enum) indicating execution style (Maker, Taker).
+    - name: ordersmark
+      description: A CHAR(36) referencing Orders(RecordVault) to link back to the original order.
+    ai_context:
+      value_notes: 'exectune: An enum with values ''Maker'' or ''Taker''. ''Maker'' indicates the order added liquidity to
+        the order book by not matching immediately. ''Taker'' indicates the order removed liquidity from the order book by
+        matching with existing orders immediately upon placement.'
+  - name: crypto.orders
+    source: orders
+    description: null
+    fields:
+    - name: orderspivot
+      description: A BIGSERIAL primary key uniquely identifying each order (e.g., 15002).
+    - name: recordvault
+      description: A CHAR(36) unique order reference (e.g., '58d9c141-7f13-4cd3-ba93-f520bf922f7c').
+    - name: timecode
+      description: A TIMESTAMP recording order creation (e.g., '2025-05-10 13:45:00').
+    - name: exchspot
+      description: A CHAR(10) referencing the exchange ID (e.g., 'BINANCE').
+    - name: mktnote
+      description: A VARCHAR(30) naming the market pair or trading symbol (e.g., 'BTC/USDT').
+    - name: orderstamp
+      description: A CHAR(36) external or client order ID (e.g., 'CL-3c4a8f89-9aed').
+    - name: userlink
+      description: A CHAR(36) FK to Users(UserStamp), linking this order to its owner.
+    - name: ordertune
+      description: An enum (OrderTune_enum) describing order type (Stop, Market, Limit, StopLimit).
+    - name: dealedge
+      description: An enum (DealEdge_enum) indicating side (Sell, Buy).
+    - name: dealquote
+      description: A DECIMAL(12,3) capturing the limit or stop price (e.g., '27800.500').
+    - name: dealcount
+      description: A NUMERIC(12,4) for the order quantity (e.g., '0.1250').
+    - name: notionsum
+      description: A DECIMAL(12,3) notional value (price × quantity) (e.g., '3475.063').
+    - name: orderflow
+      description: An enum (OrderFlow_enum) describing the status (New, PartiallyFilled, Cancelled, Filled).
+    - name: timespan
+      description: An enum (TimeSpan_enum) for time-in-force (IOC, GTC, GTD, FOK).
+    - name: orderbase
+      description: An enum (OrderBase_enum) indicating how the order was placed (API, Web, Mobile, Bot).
+    - name: clientmark
+      description: A VARCHAR(80) holding an optional client-supplied tag (e.g., 'myXtrOrder001').
+    - name: createspot
+      description: A TIMESTAMP showing when the order was first persisted (e.g., '2025-05-10 13:45:00').
+    - name: updatespot
+      description: A TIMESTAMP noting the last update to this order (e.g., '2025-05-10 14:02:15').
+    ai_context:
+      value_notes: 'dealedge: An enum with values ''Buy'' or ''Sell''. ''Buy'' indicates the order is to purchase the base
+        asset using the quote asset (e.g., buying BTC with USDT). ''Sell'' indicates the order is to sell the base asset for
+        the quote asset (e.g., selling BTC for USDT).
+
+        orderflow: An enum with values ''New'', ''PartiallyFilled'', ''Cancelled'', or ''Filled''. ''New'' indicates a newly
+        placed order that hasn''t been matched. ''PartiallyFilled'' means some portion has been executed but not all. ''Cancelled''
+        means the order was cancelled before full execution. ''Filled'' means the order has been completely executed.
+
+        timespan: An enum with values ''IOC'', ''GTC'', ''GTD'', or ''FOK''. ''IOC'' (Immediate-or-Cancel) means execute immediately
+        available portion or cancel. ''GTC'' (Good-Till-Cancelled) means the order remains active until explicitly cancelled.
+        ''GTD'' (Good-Till-Date) means the order remains active until a specified date. ''FOK'' (Fill-or-Kill) means execute
+        completely immediately or cancel entirely.'
+  - name: crypto.riskandmargin
+    source: riskandmargin
+    description: null
+    fields:
+    - name: riskandmarginpivot
+      description: A BIGSERIAL PK for risk/margin records (e.g., 444444).
+    - name: ordervault
+      description: A CHAR(36) FK referencing Orders(RecordVault).
+    - name: risk_margin_profile
+      description: '{"column_meaning": "JSONB column. Bundles leverage settings, margin thresholds, liquidation levels, iceberg
+        layout, multifaceted risk labels, position sizing, margin‑call figures, and collateral details into one field for
+        rapid risk evaluation.", "fields_meaning": {"collateral": {"collcoin": "An enum (CollCoin_enum) referencing collateral
+        currency (USDT, USDC, BTC, ETH).", "collrate": "A DECIMAL(5,3) collateral ratio (e.g., ''0.600'').", "collsum": "A
+        DECIMAL(12,3) collateral amount posted (e.g., ''5000.000'').", "insfundshare": "A DECIMAL(12,3) portion allocated
+        from the insurance fund (e.g., ''50.000'')."}, "iceberg": {"icebcount": "A DOUBLE PRECISION iceberg hidden portion
+        (e.g., 3.25).", "viscount": "A DOUBLE PRECISION visible portion (e.g., 1.75)."}, "leverage": {"levscale": "An enum
+        (LevScale_enum) for leverage (1, 2, 3, 5, 10, 20, 50, 100).", "margform": "An enum (MargForm_enum) for margin mode
+        (Isolated, Cross)."}, "margin_rates": {"bkptquote": "A DECIMAL(12,3) bankruptcy or forced liquidation price (e.g.,
+        ''25000.000'').", "margcallquote": "A DECIMAL(12,3) margin-call trigger price (e.g., ''25500.250'').", "margrate":
+        "A DECIMAL(5,3) margin ratio (e.g., ''0.300'')."}, "margin_thresholds": {"inithold": "A DECIMAL(12,3) initial margin
+        required (e.g., ''500.250'').", "mainthold": "A DECIMAL(12,3) maintenance margin threshold (e.g., ''300.125'')."},
+        "position": {"poscount": "A DECIMAL(12,3) position size in base units (e.g., ''0.300'').", "posedge": "An enum (PosEdge_enum)
+        for position direction (Short, Long).", "posmagn": "An enum (PosMagn_enum) representing position leverage (1, 2, 3,
+        5, 10, 20, 50, 100).", "posriskrate": "A DECIMAL(5,3) position risk ratio (e.g., ''0.455'').", "possum": "A DECIMAL(12,3)
+        notional value of position (e.g., ''8100.000'')."}, "price_levels": {"liqquote": "A NUMERIC(12,3) liquidation price
+        estimate (e.g., ''25000.750'').", "stopquote": "A NUMERIC(12,3) stop price (e.g., ''27000.000'').", "traildiff": "A
+        DECIMAL(12,3) trailing delta (e.g., ''150.500'').", "trigquote": "A DECIMAL(12,3) advanced trigger price (e.g., ''26950.250'')."},
+        "risk_factors": {"cpfactor": "A VARCHAR(30) label for counterparty risk (e.g., ''Tier2Counterparty'').", "custfactor":
+        "A VARCHAR(30) custody risk label (e.g., ''ColdStorage'').", "liqfactor": "A VARCHAR(20) label for liquidation risk
+        (e.g., ''HighRisk'').", "netfactor": "A VARCHAR(30) network risk label (e.g., ''ChainCongestion'').", "regfactor":
+        "A VARCHAR(30) regulatory risk label (e.g., ''RestrictedRegion'').", "setfactor": "A VARCHAR(30) settlement risk label
+        (e.g., ''DailySettle'')."}}}'
+  - name: crypto.systemmonitoring
+    source: systemmonitoring
+    description: null
+    fields:
+    - name: systemmonitoringpivot
+      description: A BIGSERIAL PK for system monitoring info (e.g., 56789).
+    - name: apireqtotal
+      description: An INTEGER counting total API requests in a window (e.g., 45230).
+    - name: apierrtotal
+      description: An INTEGER total of API errors (e.g., 123).
+    - name: apilatmark
+      description: A REAL capturing average API latency (e.g., 150.2).
+    - name: wsstate
+      description: An enum (WSState_enum) describing websocket state (Connected, Disconnected).
+    - name: rateremain
+      description: A SMALLINT for remaining requests before rate limit (e.g., 75).
+    - name: lastupdnote
+      description: A VARCHAR(60) short note on last system update (e.g., 'AutoScale triggered').
+    - name: seqcode
+      description: A VARCHAR(60) sequence/version code for real-time updates (e.g., 'seq-0012').
+    - name: slipratio
+      description: A DECIMAL(12,3) average slippage measure (e.g., '0.250').
+    - name: exectimespan
+      description: A DECIMAL(8,2) typical order execution time in ms or s (e.g., '12.50').
+    - name: queueline
+      description: An INTEGER tracking queued tasks or orders (e.g., 45).
+    - name: mkteffect
+      description: A REAL approximating internal market impact (e.g., 1.2).
+    - name: priceeffect
+      description: A REAL approximating net price improvement (e.g., 0.4).
+    - name: aitrack
+      description: A BIGINT FK to AnalyticsIndicators(AnalyticsIndicatorsNode), linking to advanced analytics.
+  - name: crypto.users
+    source: users
+    description: null
+    fields:
+    - name: usersnode
+      description: A BIGSERIAL primary key uniquely identifying each user (e.g., 1001).
+    - name: userstamp
+      description: A CHAR(36) UUID linking to external/client user references (e.g., 'e3bd1f12-3e93-4b3c-a9f3-84be2593a6d7').
+    - name: acctscope
+      description: An enum (AcctScope_enum) indicating the account scope (Margin, Spot, Options, Futures).
+  metrics:
+  - name: spread_percentage
+    description: Calculates the spread as a percentage of the midpoint price.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Spread Percentage = \frac{askquote - bidquote}{midquote} \times 100, \text{where } askquote \text{ is
+          the best ask price, } bidquote \text{ is the best bid price, and } midquote \text{ is the midpoint price.}
+    ai_context:
+      synonyms:
+      - Spread Percentage
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: slippage_impact
+    description: Calculates the expected price slippage impact for a given order size.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Slippage Impact = \frac{dealcount}{bidunits \text{ or } askunits} \times spreadband, \text{where } dealcount
+          \text{ is the order quantity, } bidunits/askunits \text{ is the quantity available at best bid/ask, and } spreadband
+          \text{ is the raw spread.}
+    ai_context:
+      synonyms:
+      - Slippage Impact
+    x_sla:
+      kb_id: 1
+      depends_on: []
+      depends_on_concepts: []
+  - name: position_value_at_risk
+    description: Calculates the value at risk for a position based on current market conditions.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PVaR = possum \times volmeter \times 0.01, \text{where } possum \text{ is the notional value of position
+          and } volmeter \text{ is the volatility or fluctuation rating.}
+    ai_context:
+      synonyms:
+      - Position Value at Risk
+      - PVaR
+    x_sla:
+      kb_id: 2
+      depends_on: []
+      depends_on_concepts: []
+  - name: arbitrage_opportunity_score
+    description: Quantifies the potential arbitrage opportunity considering multiple factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: AOS = arbpotential + xexchband + (fundgap \times 2) + basisgap, \text{where these components represent
+          different types of arbitrage opportunities.}
+    ai_context:
+      synonyms:
+      - Arbitrage Opportunity Score
+      - AOS
+    x_sla:
+      kb_id: 3
+      depends_on: []
+      depends_on_concepts: []
+  - name: market_impact_cost
+    description: Estimates the market impact cost of executing a large order.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MIC = dealcount \times dealquote \times mkteffect \times 0.01, \text{where } dealcount \text{ is the order
+          quantity, } dealquote \text{ is the limit or stop price, and } mkteffect \text{ is the approximating internal market
+          impact.}
+    ai_context:
+      synonyms:
+      - Market Impact Cost
+      - MIC
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts: []
+  - name: liquidity_ratio
+    description: Measures the ratio of available liquidity to total market volume.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Liquidity Ratio = \frac{(bidunits + askunits) \times midquote}{volday}, \text{where } bidunits \text{
+          and } askunits \text{ are quantities at best bid and ask, } midquote \text{ is the midpoint price, and } volday
+          \text{ is the 24h volume.}
+    ai_context:
+      synonyms:
+      - Liquidity Ratio
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: realized_risk_ratio
+    description: Calculates the ratio of realized PnL to position value at risk.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RRR = \frac{realline}{PVaR}, \text{where } realline \text{ is the realized PnL and } PVaR \text{ is the
+          Position Value at Risk.}
+    ai_context:
+      synonyms:
+      - Realized Risk Ratio
+      - RRR
+    x_sla:
+      kb_id: 6
+      depends_on:
+      - crypto.position_value_at_risk
+      depends_on_concepts: []
+  - name: margin_utilization
+    description: Calculates the percentage of margin being utilized.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Margin Utilization = \frac{inithold}{margsum} \times 100, \text{where } inithold \text{ is the initial
+          margin required and } margsum \text{ is the margin account balance.}
+    ai_context:
+      synonyms:
+      - Margin Utilization
+    x_sla:
+      kb_id: 7
+      depends_on: []
+      depends_on_concepts: []
+  - name: order_fill_rate
+    description: Calculates the percentage of an order that has been filled.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Order Fill Rate = \frac{dealcount - remaincount}{dealcount} \times 100, \text{where } dealcount \text{
+          is the order quantity and } remaincount \text{ is how many units remain unfilled.}
+    ai_context:
+      synonyms:
+      - Order Fill Rate
+    x_sla:
+      kb_id: 8
+      depends_on: []
+      depends_on_concepts: []
+  - name: market_efficiency_ratio
+    description: Measures how efficiently orders are executed compared to expected slippage.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MER = \frac{Slippage Impact}{slipratio}, \text{where } Slippage Impact \text{ is the calculated expected
+          slippage and } slipratio \text{ is the average slippage measure.}
+    ai_context:
+      synonyms:
+      - Market Efficiency Ratio
+      - MER
+    x_sla:
+      kb_id: 9
+      depends_on:
+      - crypto.slippage_impact
+      depends_on_concepts: []
+  - name: risk_adjusted_return
+    description: Calculates return on position adjusted for risk exposure.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Risk-Adjusted Return = \frac{realline}{PVaR \times posriskrate}, \text{where } realline \text{ is the
+          realized PnL, } PVaR \text{ is the Position Value at Risk, and } posriskrate \text{ is the position risk ratio.}
+    ai_context:
+      synonyms:
+      - Risk-Adjusted Return
+    x_sla:
+      kb_id: 30
+      depends_on:
+      - crypto.position_value_at_risk
+      - crypto.realized_risk_ratio
+      depends_on_concepts: []
+  - name: true_cost_of_execution
+    description: Calculates the total cost of order execution including fees and slippage.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: True Cost of Execution = feetotal + (dealcount \times dealquote \times Slippage Impact \times 0.01), \text{where
+          } feetotal \text{ is the total fee charged and } Slippage Impact \text{ is the expected price slippage impact for
+          the order size.}
+    ai_context:
+      synonyms:
+      - True Cost of Execution
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - crypto.slippage_impact
+      depends_on_concepts: []
+  - name: order_book_imbalance_ratio
+    description: Quantifies the imbalance between bid and ask sides of the order book.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Order Book Imbalance Ratio = \frac{biddepth - askdepth}{biddepth + askdepth}, \text{where } biddepth \text{
+          is the deeper bid liquidity and } askdepth \text{ is the deeper ask liquidity. A positive Imbalance Ratio indicates
+          stronger buying pressure, while negative indicates stronger selling pressure.
+    ai_context:
+      synonyms:
+      - Order Book Imbalance Ratio
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - crypto.liquidity_ratio
+      depends_on_concepts: []
+  - name: effective_leverage
+    description: Calculates the actual leverage considering both explicit leverage setting and position size relative to account
+      balance.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Effective Leverage = posmagn \times \frac{possum}{walletsum}, \text{where } posmagn \text{ is the position
+          leverage, } possum \text{ is the notional value of position, and } walletsum \text{ is the total wallet balance.}
+    ai_context:
+      synonyms:
+      - Effective Leverage
+    x_sla:
+      kb_id: 33
+      depends_on: []
+      depends_on_concepts: []
+  - name: profit_factor
+    description: Measures the ratio of profitable trades to losing trades adjusted for their values.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Profit Factor = \frac{\sum positive\ realline}{|\sum negative\ realline|}, \text{where } realline \text{
+          is the realized PnL, calculated separately for positive and negative values.}
+    ai_context:
+      synonyms:
+      - Profit Factor
+    x_sla:
+      kb_id: 34
+      depends_on:
+      - crypto.realized_risk_ratio
+      depends_on_concepts: []
+  - name: arbitrage_roi
+    description: Calculates the potential return on investment for an arbitrage opportunity.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Arbitrage ROI = \frac{AOS \times dealquote}{feetotal \times 2}, \text{where } AOS \text{ is the Arbitrage
+          Opportunity Score and } feetotal \text{ is multiplied by 2 to account for fees on both transactions involved in
+          arbitrage.}
+    ai_context:
+      synonyms:
+      - Arbitrage ROI
+    x_sla:
+      kb_id: 35
+      depends_on:
+      - crypto.arbitrage_opportunity_score
+      - crypto.true_cost_of_execution
+      depends_on_concepts: []
+  - name: market_depth_ratio
+    description: Measures the ratio of order book depth to position size to assess market liquidity for position exit.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Market Depth Ratio = \frac{biddepth \text{ or } askdepth}{dealcount} \times Liquidity Ratio, \text{where
+          } biddepth/askdepth \text{ is used depending on position direction (posedge), } dealcount \text{ is the order quantity,
+          and } Liquidity Ratio \text{ measures available liquidity to total market volume.}
+    ai_context:
+      synonyms:
+      - Market Depth Ratio
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - crypto.liquidity_ratio
+      - crypto.order_fill_rate
+      depends_on_concepts: []
+  - name: volatility_adjusted_spread
+    description: Normalizes the spread by the market volatility to determine if spread is wide relative to expected price
+      movement.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Volatility-Adjusted Spread = \frac{Spread Percentage}{volmeter \times 0.1}, \text{where } Spread Percentage
+          \text{ is the spread as percentage of midpoint price and } volmeter \text{ is the volatility or fluctuation rating.}
+    ai_context:
+      synonyms:
+      - Volatility-Adjusted Spread
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - crypto.spread_percentage
+      depends_on_concepts: []
+  - name: risk_to_reward_ratio
+    description: Calculates the ratio of potential risk to potential reward for a position.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: 'Risk-to-Reward Ratio = \frac{|entryquote - (posedge == ''Long'' ? stopquote : trigquote)|}{|entryquote
+          - (posedge == ''Long'' ? trigquote : stopquote)|}, \text{where } entryquote \text{ is the entry price, } stopquote
+          \text{ is the stop price, } trigquote \text{ is the advanced trigger price, and } posedge \text{ determines position
+          direction (Long or Short).}'
+    ai_context:
+      synonyms:
+      - Risk-to-Reward Ratio
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - crypto.market_efficiency_ratio
+      depends_on_concepts:
+      - posedge
+  - name: technical_signal_strength
+    description: Quantifies the strength of technical signals based on multiple indicators.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: 'Technical Signal Strength = \frac{|rsi14spot - 50| + |macdtrail| + (bbandspan \times 0.01)}{3} \times
+          (techmeter == ''Buy'' ? 1 : techmeter == ''Sell'' ? -1 : 0), \text{where } rsi14spot \text{ is the RSI indicator,
+          } macdtrail \text{ is the MACD line, } bbandspan \text{ is the Bollinger Band width, and } techmeter \text{ determines
+          direction (Buy, Sell, Hold).}'
+    ai_context:
+      synonyms:
+      - Technical Signal Strength
+    x_sla:
+      kb_id: 39
+      depends_on: []
+      depends_on_concepts:
+      - Momentum Divergence
+      - techmeter
+  - name: smart_money_accuracy
+    description: Measures the success rate of smart money flow in predicting the 4-hour price movement direction.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: 'The proportion of times the Smart Money Flow direction matches the 4-hour price movement direction, calculated
+          as: $$ \frac{\text{COUNT(CASE WHEN (smartforce > retailflow AND smartforce > instflow AND next\_price\_4h > mid\_price)
+          OR (smartforce < retailflow AND smartforce < instflow AND next\_price\_4h < mid\_price) THEN 1 ELSE 0 END)}}{\text{COUNT(*)}}
+          $$'
+    ai_context:
+      synonyms:
+      - Smart Money Accuracy
+    x_sla:
+      kb_id: 51
+      depends_on: []
+      depends_on_concepts:
+      - Smart Money Flow

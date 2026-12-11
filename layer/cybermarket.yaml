@@ -1,0 +1,807 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: cybermarket
+  description: LiveSQLBench-Base-Lite database 'cybermarket' (SQLite).
+  ai_context:
+    concepts: 'High-Risk Market: A market with MRS > 500, having more than 100 vendors, a daily flow exceeding 5000 transactions,
+      and at least one ''High'' security alert. These markets typically have the highest potential for illicit activity and
+      represent priority monitoring targets for investigators.
+
+      Trusted Vendor: A vendor with VTI > 80, vendchecklvl of ''Advanced'' or ''Premium'', a dispute rate below 5% of total
+      transactions, and an active history exceeding 90 days. These vendors represent stabilizing forces within markets and
+      typically pose lower immediate enforcement priorities.
+
+      Suspicious Transaction Pattern: A transaction with TAS > 75, payment in privacy-focused cryptocurrencies (Crypto_B),
+      escrow disabled or minimized (escrowused = ''No'' or escrowhrs < 24), and unusual routing complexity (routecomplexity
+      = ''Complex''). These transactions often represent high-risk activities requiring further investigation.
+
+      Money Laundering Indicator: A transaction chain with TCR > 150, involving wallets less than 30 days old (wallage < 30),
+      high turnover rates (wallturnrt > 5), and at least 3 linked transactions (linkedtxcount >= 3). These patterns often
+      indicate attempts to obscure the source or destination of funds.
+
+      High-Security Entity: An entity with SPS > 80, using military-grade encryption, implementing 2FA or multi-factor authentication,
+      and maintaining fewer than 5 vulnerabilities (vulntally < 5). These entities represent lower security breach risks but
+      may indicate sophisticated operators requiring specialized investigation approaches.
+
+      Priority Investigation Target: An investigation with IPS > 200, high law enforcement interest (lawinterest = ''High''),
+      involving a suspicious transaction pattern, and connected to a high-risk market. These cases represent the highest priority
+      for resource allocation and immediate intervention.
+
+      Identity-Protected User: A user with APL > 100, consistently using TOR (tornodecount > 20), employing VPN protection
+      (vpnflag = ''Yes''), and utilizing custom encryption methods. These users demonstrate sophisticated operational security
+      requiring specialized investigation techniques.
+
+      Market Migration Indicator: A pattern where multiple vendors (vendregistry) and buyers (buyregistry) associated with
+      one market (mktregistry) begin appearing on another market within a short timeframe (less than 30 days), often following
+      security incidents or market instability. These migrations typically indicate market disruption events requiring adjustments
+      to monitoring priorities.
+
+      Sophisticated Operational Security: An entity demonstrating APL > 120, consistently using variable language patterns
+      (langpattern = ''Variable''), maintaining minimal communication (msgtally < 10), and employing multiple transaction
+      chains (txchainlen > 5). These patterns indicate professional-level operational security possibly linking to organized
+      criminal activity.
+
+      Cross-Platform Operator: An entity identified through matching cryptographic or communication fingerprints (keymatchcount
+      > 30) operating on three or more markets simultaneously, maintaining consistent security practices, and exhibiting similar
+      transaction patterns across platforms. These operators represent higher-value intelligence targets due to their broader
+      cybermarket ecosystem involvement.
+
+      Unstable Market: A market with MVI > 75, MSI < 40, and at least one ''Critical'' security alert (alertsev = ''Critical'').
+      These markets typically show signs of administrative instability, declining transaction volumes, and may suggest potential
+      exit scam preparation or law enforcement attention.
+
+      Market Kingpin: A vendor with VNC > 85, operating on at least 3 different markets (COUNT(DISTINCT mktref) >= 3), with
+      ''Premium'' verification level (vendchecklvl = ''Premium''), and displaying the characteristics of a Trusted Vendor.
+      These operators represent significant intelligence targets due to their wide-reaching influence.
+
+      High-Exposure Product: A product with PRE > 60, in the ''Physical'' theme category as defined in the product theme classification,
+      without escrow protection (escrowused = ''No''), and transacted with privacy-focused cryptocurrency (paymethod = ''Crypto_B'').
+      These products require immediate monitoring due to their heightened risk profile.
+
+      Deceptive Communication Pattern: A communication with CPR > 70, ''Suspicious'' language patterns as defined in the language
+      pattern classification, high CSR values (CSR > 80), and frequently changing connection parameters. These patterns suggest
+      deliberate attempts to obfuscate identity and intentions.
+
+      Flash Transaction Cluster: A group of transactions with TVM > 50 from related sources, using privacy-focused cryptocurrencies
+      (paymethod = ''Crypto_B'') as defined in the payment method classification, completed within a short timeframe (MAX(eventstamp)
+      - MIN(eventstamp) < 24 hours), and involving minimal escrow time (escrowhrs < 12). Such clusters often indicate coordinated
+      market manipulation or ''smurfing'' behavior.
+
+      Diversified Marketplace: A market with MDS > 65, at least 15 distinct product categories (COUNT(DISTINCT prodsubcat)
+      >= 15), high vendor count (vendcount > 200), and ''Marketplace'' classification (mktclass = ''Marketplace'') as defined
+      in the market classification system. These markets typically present challenging enforcement targets due to their diversified
+      nature.
+
+      OpSec Specialist: An entity with OSI > 85, demonstrating Sophisticated Operational Security characteristics, with exceptionally
+      high APL scores (APL > 120), and using either ''Enhanced'' or ''Custom'' encryption methods (encryptmethod IN (''Enhanced'',
+      ''Custom'')). These entities represent high-value intelligence targets requiring specialized investigation techniques.
+
+      Customer Loyalty Network: A network centered on a vendor with VRS > 90, having repeated transactions with the same buyers
+      (> 5 transactions per buyer), receiving exceptionally high ratings (vendrate > 4.8), and ''Advanced'' or ''Premium''
+      verification level as defined in the vendor verification system. These networks often indicate established trust circles
+      warranting deeper investigation.
+
+      Multi-Platform Threat Entity: An entity with CPRA > 80, displaying Cross-Platform Operator characteristics, with high
+      Wallet Risk Index scores (WRI > 70), and consistently employing the same operational security tactics across platforms.
+      These entities represent priority targets for coordinated investigation efforts due to their expanded reach.
+
+      Complex Money Laundering Operation: A transaction network with MFC > 90, displaying Money Laundering Indicator characteristics,
+      high TCR scores (TCR > 180), and ''High'' money laundering risk classification as defined in the money laundering risk
+      system. These operations represent the most sophisticated financial obfuscation attempts requiring specialized financial
+      investigation approaches.'
+    value_notes: 'cybermarket|markets|mktclass: Market classes define the primary business model: ''Forum'' platforms focus
+      on information exchange and community interactions with minimal direct transactions; ''Service'' markets specialize
+      in offering digital services rather than goods; ''Marketplace'' denotes traditional product-focused platforms with diverse
+      inventory; ''Exchange'' indicates financial transaction services predominantly featuring cryptocurrency trading.
+
+      cybermarket|markets|sizecluster: Size clusters represent market scale and reach: ''Small'' markets typically have under
+      10,000 monthly users and limited vendor presence; ''Medium'' markets host 10,000-50,000 monthly users with moderate
+      vendor diversity; ''Large'' markets serve 50,000-100,000 users with extensive product catalogs; ''Mega'' markets exceed
+      100,000 monthly users with comprehensive vendor networks and represent the highest-risk monitoring targets.
+
+      cybermarket|transactions|paymethod: Payment methods represent varying degrees of anonymity and traceability: ''Crypto_A''
+      typically refers to Bitcoin, offering pseudonymous transactions with public ledgers; ''Crypto_B'' often indicates Monero
+      or similar privacy coins with enhanced transaction obfuscation; ''Crypto_C'' represents emerging or niche cryptocurrencies;
+      ''Token'' indicates platform-specific value exchange systems that operate outside traditional blockchain networks.
+
+      cybermarket|transactions|txstatus: ''Pending'' represents initiated but incomplete transactions awaiting verification
+      or escrow conditions; ''Completed'' indicates successfully executed transactions with all parties satisfied; ''Cancelled''
+      denotes transactions terminated before completion, often requiring refund processing; ''Disputed'' represents contested
+      transactions requiring arbitration, indicating potential fraud or service failure.
+
+      cybermarket|products|prodtheme: ''Digital'' products include software, account credentials, and virtual goods requiring
+      no physical shipping; ''Data'' encompasses information packages like databases, personal information, and intellectual
+      property; ''Service'' refers to activities rather than tangible products, including hacking, documentation, or technical
+      assistance; ''Physical'' indicates tangible goods requiring actual shipment through delivery networks, representing
+      the highest exposure risk category.
+
+      cybermarket|communication|vpnflag: ''Yes'' indicates confirmed VPN usage, demonstrating deliberate attempts to mask
+      true location and identity; ''No'' suggests direct connections potentially revealing actual user locations; ''Suspected''
+      indicates communication patterns consistent with VPN usage but lacking definitive confirmation, requiring further investigation
+      to determine the true level of identity obfuscation.
+
+      cybermarket|communication|langpattern: ''Consistent'' indicates uniform linguistic patterns suggesting single-user accounts
+      with established communication habits; ''Variable'' indicates significant linguistic variations that may signal multiple
+      users sharing an account or automated translation tools; ''Suspicious'' denotes deliberate attempts to mask writing
+      style through syntax switching or unnatural language patterns often associated with deception attempts.
+
+      cybermarket|vendors|vendchecklvl: ''Basic'' vendors have completed minimal verification steps, typically only email
+      and captcha verification with limited platform history; ''Advanced'' vendors have undergone additional verification
+      including identification consistency checks and longer positive platform history; ''Premium'' vendors represent the
+      highest verification tier, having submitted verifiable identity elements and maintained extended positive transaction
+      records with minimal disputes.
+
+      cybermarket|riskanalysis|moneyrisk: ''Low'' indicates minimal risk patterns with transparent transaction flows and consistent
+      monetary behavior; ''Medium'' suggests some unusual patterns warranting monitoring but insufficient evidence for immediate
+      action; ''High'' represents significant red flags such as rapid fund transfers, unusual transaction chains, or known
+      high-risk wallet associations; ''Unknown'' indicates insufficient data to properly assess risk, itself often considered
+      a risk indicator due to potential deliberate obfuscation.
+
+      cybermarket|securitymonitoring|alertsev: ''Low'' alerts indicate minor anomalies requiring minimal attention and posing
+      limited security risk; ''Medium'' alerts signal notable deviations from baseline behavior requiring investigation within
+      standard timeframes; ''High'' alerts denote significant security concerns demanding prompt attention and intervention;
+      ''Critical'' alerts represent severe and immediate security threats requiring urgent action and potential emergency
+      response protocols.'
+  datasets:
+  - name: cybermarket.buyers
+    source: buyers
+    description: null
+    fields:
+    - name: buyregistry
+      description: Primary key (VARCHAR(30)) for a buyer record (e.g., 'BUY-xyz890').
+    - name: buyspan
+      description: An INT specifying how many days the buyer has been active (e.g., 60).
+    - name: buytxtally
+      description: A SMALLINT counting how many purchases/transactions the buyer made (e.g., 25).
+    - name: buyspending
+      description: An enum (BuySpending_enum) describing spending pattern (Variable, High, Low, Medium).
+    - name: buyfreqcat
+      description: An enum (BuyFreqCat_enum) labeling purchase frequency (Heavy, Regular, One-time, Occasional).
+    - name: buychecklvl
+      description: An enum (BuyCheckLvl_enum) specifying buyer verification level (Advanced, Basic).
+    - name: buyriskrate
+      description: A NUMERIC(5,2) measure of fraud or chargeback risk for this buyer (e.g., 82.50).
+    - name: mktref
+      description: FK referencing Markets(MktRegistry), linking buyer to its main or home market.
+    - name: vendref
+      description: FK referencing Vendors(VendRegistry), if the buyer is directly associated with a vendor.
+  - name: cybermarket.communication
+    source: communication
+    description: null
+    fields:
+    - name: commregistry
+      description: Primary key (VARCHAR(30)) for a communication/log record (e.g., 'COMM-98765').
+    - name: iptally
+      description: A SMALLINT counting distinct IP addresses involved (e.g., 5).
+    - name: tornodecount
+      description: A SMALLINT counting how many TOR nodes/relays were detected (e.g., 2).
+    - name: vpnflag
+      description: An enum (VpnFlag_enum) indicating VPN usage (Yes, No, Suspected).
+    - name: brwsrunique
+      description: A NUMERIC(6,3) measuring browser fingerprint uniqueness (e.g., 592.223).
+    - name: devfpscore
+      description: A NUMERIC(6,3) device fingerprint score (e.g., 310.502).
+    - name: connpatscore
+      description: A NUMERIC(5,2) rating suspicious connection patterns (e.g., 75.50).
+    - name: encryptmethod
+      description: An enum (EncryptMethod_enum) for encryption use (Custom, Standard, Enhanced).
+    - name: commchannel
+      description: An enum (CommChannel_enum) describing the channel (Mixed, External, Internal).
+    - name: msgtally
+      description: A SMALLINT total messages in the session (e.g., 45).
+    - name: commfreq
+      description: An enum (CommFreq_enum) describing communication frequency (Low, Medium, High).
+    - name: langpattern
+      description: An enum (LangPattern_enum) describing language usage (Variable, Suspicious, Consistent).
+    - name: sentiscore
+      description: A NUMERIC(5,3) sentiment score (e.g., 37.125).
+    - name: keymatchcount
+      description: A SMALLINT counting cryptographic or keyword matches (e.g., 3).
+    - name: susppatscore
+      description: A NUMERIC(5,2) suspicious pattern rating (e.g., 82.50).
+    - name: riskindiccount
+      description: A SMALLINT tally of identified risk indicators or flags (e.g., 5).
+    - name: txref
+      description: FK referencing Transactions(TxRegistry) if communication is tied to a transaction.
+    - name: prodref
+      description: FK referencing Products(ProdRegistry) if communication pertains to a product listing.
+  - name: cybermarket.investigation
+    source: investigation
+    description: null
+    fields:
+    - name: investregistry
+      description: Primary key (VARCHAR(30)) for an investigation record (e.g., 'INV-abc123').
+    - name: investstat
+      description: An enum (InvestStat_enum) for investigation status (Monitoring, Closed, Active).
+    - name: lawinterest
+      description: An enum (RiskLevel_enum) for law enforcement interest (Low, Medium, High, Unknown).
+    - name: regrisklvl
+      description: An enum (RiskLevel_enum) describing regulatory risk (Low, Medium, High, Unknown).
+    - name: compliancescore
+      description: A NUMERIC(4,2) (0–99.99) measuring how compliant the subject is (e.g., 75.50).
+    - name: investpriority
+      description: An enum (InvestPriority_enum) for priority (Low, Medium, High).
+    - name: resptimemins
+      description: An INT for average response time in minutes (e.g., 45).
+    - name: escalationlevel
+      description: An enum (EscalationLevel_enum) describing how far it's escalated (Level1, Level2, Level3).
+    - name: casestatus
+      description: An enum (CaseStatus_enum) describing the case state (New, In Progress, Resolved, Closed).
+    - name: resolutiontimehours
+      description: A SMALLINT for hours from case open to resolution (e.g., 72).
+    - name: actiontaken
+      description: An enum (ActionTaken_enum) describing final actions (Termination, Warning, Restriction).
+    - name: followuprequired
+      description: An enum (FollowupRequired_enum) (Yes, No) for follow-up necessity.
+    - name: reviewfrequency
+      description: An enum (ReviewFrequency_enum) for re-check intervals (Weekly, Monthly, Daily).
+    - name: nextreviewdate
+      description: A DATE specifying the next scheduled review (e.g., '2025-06-01').
+    - name: notescount
+      description: A SMALLINT tally of internal notes on the case (e.g., 4).
+    - name: dataretentionstatus
+      description: An enum (DataRetentionStatus_enum) describing how data is stored (Deleted, Active, Archived).
+    - name: lastupdated
+      description: A TIMESTAMP capturing last update time (e.g., '2025-03-30 14:00:00').
+    - name: updatefrequencyhours
+      description: An INT for how often the case is updated or reviewed automatically (e.g., 24).
+    - name: secref
+      description: FK referencing SecurityMonitoring(SecMonRegistry). Ties the investigation to security data.
+    - name: riskref
+      description: FK referencing RiskAnalysis(RiskRegistry). Associates the investigation with a risk record.
+  - name: cybermarket.markets
+    source: markets
+    description: null
+    fields:
+    - name: mktregistry
+      description: Primary key (VARCHAR(30)) uniquely identifying a specific market entry (e.g., 'MKT-AlphaBay').
+    - name: mktdenom
+      description: A descriptive name or label for the dark market (e.g., 'AlphaBay', 'DreamMarket').
+    - name: mktclass
+      description: An enum (MktClass_enum) denoting the market's general class (Forum, Service, Marketplace, Exchange).
+    - name: mktspan
+      description: An INT representing how many days this market has been active (e.g., 345).
+    - name: sizecluster
+      description: An enum (SizeCluster_enum) labeling market size (Mega, Medium, Large, Small).
+    - name: dlyflow
+      description: A BIGINT indicating daily transaction volume (e.g., 123456).
+    - name: mthactive
+      description: A BIGINT counting monthly active users on the market (e.g., 500000).
+    - name: vendcount
+      description: An INT tally of how many vendors operate in this market (e.g., 15000).
+    - name: buycount
+      description: An INT count of buyer accounts on this market (e.g., 100000).
+    - name: listtotal
+      description: A BIGINT total number of product or service listings (e.g., 250000).
+    - name: interscore
+      description: A NUMERIC(6,3) (0–999.999) scoring the market's interaction or activity level (e.g., 458.234).
+    - name: esccomprate
+      description: A NUMERIC(5,3) (0–999.999) measuring escrow completion rate (e.g., 95.745).
+    - name: market_status_reputation
+      description: '{"column_meaning": "JSONB column. Consolidated information regarding the market''s operational status,
+        community reputation, trust level, and compliance/enforcement metrics.", "fields_meaning": {"community_trust_score":
+        "A NUMERIC(4,2) (0–99.99) representing community trust (e.g., 85.40).", "compliance_metrics": {"penalty_count": "A
+        SMALLINT for how many penalties or bans were enforced (e.g., 10).", "restriction_level": "An enum (AccountRestrictionLevel_enum)
+        stating the restriction extent (Full, Partial).", "rule_break_count": "A SMALLINT counting known rule or TOS violations
+        (e.g., 27).", "warning_count": "A SMALLINT tallying warnings issued to market participants (e.g., 53)."}, "dispute_resolution_score":
+        "A NUMERIC(4,1) (0–99.9) describing effectiveness of dispute resolution (e.g., 8.7).", "reputation_score": "A NUMERIC(6,3)
+        reputation or community rating (0.000–999.999).", "status": "An enum (MarketStatus_enum) capturing the market''s status
+        (Active, Under Investigation, Suspended, Closed).", "trust_level": "An enum (RiskLevel_enum) describing overall trust/risk
+        level (Low, Medium, High, Unknown)."}}'
+  - name: cybermarket.products
+    source: products
+    description: null
+    fields:
+    - name: prodregistry
+      description: Primary key (VARCHAR(30)) for each product listing (e.g., 'PROD-12345').
+    - name: prodtheme
+      description: An enum (ProdTheme_enum) for the product's main category (Digital, Data, Service, Physical).
+    - name: prodsubcat
+      description: An enum (ProdSubcat_enum) specifying the product subcategory (Type_A, Type_B, Type_C, Type_D).
+    - name: prodlistdays
+      description: An INT showing how many days the listing has been on the market (e.g., 14).
+    - name: prodpriceusd
+      description: A NUMERIC(10,2) price of the product in USD (e.g., 199.99).
+    - name: prodqty
+      description: An INT specifying available quantity (e.g., 500).
+    - name: vendref
+      description: FK referencing Vendors(VendRegistry) indicating which vendor offers this product.
+    - name: buyref
+      description: FK referencing Buyers(BuyRegistry), if reserved or linked to a specific buyer.
+  - name: cybermarket.riskanalysis
+    source: riskanalysis
+    description: null
+    fields:
+    - name: riskregistry
+      description: Primary key (VARCHAR(30)) for a risk analysis record (e.g., 'RA-abc123').
+    - name: fraudprob
+      description: A NUMERIC(5,3) fraud probability (0.000–99.999) (e.g., 45.210).
+    - name: moneyrisk
+      description: An enum (RiskLevel_enum) for money laundering risk (Low, Medium, High, Unknown).
+    - name: linkedtxcount
+      description: A SMALLINT counting related or linked transactions (e.g., 7).
+    - name: txchainlen
+      description: A SMALLINT measuring transaction chain length (e.g., 4).
+    - name: wallrisksc
+      description: A NUMERIC(5,2) wallet risk score (e.g., 88.50).
+    - name: wallage
+      description: An INT indicating wallet age in days (e.g., 200).
+    - name: wallbalusd
+      description: A NUMERIC(15,2) approximate wallet balance in USD (e.g., 12500.00).
+    - name: wallturnrt
+      description: A NUMERIC(5,3) wallet turnover rate (e.g., 5.234).
+    - name: txvel
+      description: A NUMERIC(6,2) transaction velocity (e.g., 245.67).
+    - name: profilecomplete
+      description: A NUMERIC(4,1) (0–99.9) indicating completeness of associated profile data (e.g., 85.7).
+    - name: idverifyscore
+      description: A NUMERIC(4,1) (0–99.9) for identity verification confidence (e.g., 40.2).
+    - name: feedbackauthscore
+      description: A NUMERIC(4,1) (0–99.9) rating authenticity of feedback (e.g., 92.3).
+    - name: commref
+      description: FK referencing Communication(CommRegistry). Links risk analysis to communication logs.
+    - name: txref
+      description: FK referencing Transactions(TxRegistry). Ties the analysis to a transaction chain or record.
+    - name: network_behavior_analytics
+      description: '{"column_meaning": "JSONB column. Stores scores derived from analyzing network structure, transaction
+        patterns, temporal activity, geographic distribution, and behavioral consistency associated with the risk profile.",
+        "fields_meaning": {"behavioral_analysis": {"behavior_consistency_score": "A NUMERIC(5,2) consistency of behavior across
+        time (e.g., 70.90).", "geo_distribution_score": "A NUMERIC(5,1) geolocation distribution score (e.g., 45.3).", "temporal_pattern_score":
+        "A NUMERIC(5,2) analyzing temporal patterns (e.g., 60.25)."}, "network_analysis": {"centrality_score": "A NUMERIC(6,3)
+        (0–999.999) network centrality measure (e.g., 452.110).", "cluster_coefficient": "A NUMERIC(5,4) graph clustering
+        coefficient (0.0000–0.9999) (e.g., 0.3421).", "connection_diversity": "A NUMERIC(6,2) measuring diversity of connections
+        (e.g., 78.45)."}, "transaction_pattern_category": "An enum (TxPatternCat_enum) describing transaction patterns (High-risk,
+        Suspicious, Normal)."}}'
+  - name: cybermarket.securitymonitoring
+    source: securitymonitoring
+    description: null
+    fields:
+    - name: secmonregistry
+      description: Primary key (VARCHAR(30)) for a security monitoring record (e.g., 'SM-xyz123').
+    - name: securityauditstatus
+      description: An enum (SecurityAuditStatus_enum) describing the system's last security audit result (Warning, Pass, Fail).
+    - name: vulntally
+      description: A SMALLINT counting discovered vulnerabilities (e.g., 5).
+    - name: inctally
+      description: A SMALLINT counting security incidents (e.g., 2).
+    - name: securitymeasurecount
+      description: An INT listing how many security measures are in place (e.g., 8).
+    - name: encryptionstrength
+      description: An enum (EncryptionStrength_enum) describing encryption (Strong, Military-grade, Standard).
+    - name: authenticationmethod
+      description: An enum (AuthenticationMethod_enum) used for system auth (Basic, 2FA, Multi-factor).
+    - name: sessionsecurityscore
+      description: A NUMERIC(5,2) (0–99.99) measuring session protection (e.g., 78.50).
+    - name: dataprotectionlevel
+      description: An enum (DataProtectionLevel_enum) reflecting data handling (Maximum, Enhanced, Basic).
+    - name: privprotscore
+      description: A NUMERIC(5,2) rating privacy protections (e.g., 90.75).
+    - name: operationalsecurityscore
+      description: A NUMERIC(5,2) rating OPSEC (e.g., 70.40).
+    - name: fpprob
+      description: A NUMERIC(5,4) false-positive probability (0–0.9999) (e.g., 0.0345).
+    - name: alertsev
+      description: An enum (AlertSev_enum) for alert severity (Low, Medium, High, Critical).
+    - name: alertcategory
+      description: An enum (AlertCategory_enum) describing alert focus (Pattern, Transaction, Behavior, Security).
+    - name: alertconfidencescore
+      description: A NUMERIC(4,2) (0–99.99) for confidence in each alert (e.g., 85.20).
+    - name: riskref
+      description: FK referencing RiskAnalysis(RiskRegistry). Links monitoring data to a risk profile.
+    - name: commref
+      description: FK referencing Communication(CommRegistry) if relevant security logs exist.
+    - name: threat_analysis_metrics
+      description: '{"column_meaning": "JSONB column. A collection of scores related to threat intelligence integration, detection
+        capabilities, anonymity assessment, and analytical pattern matching from security monitoring.", "fields_meaning":
+        {"anomaly_detection_score": "A NUMERIC(5,3) anomaly detection rating (e.g., 423.101).", "anonymity_level": "An enum
+        (AnonLevel_enum) describing anonymity (Low, Medium, High).", "behavioral_analysis_score": "A NUMERIC(5,2) rating behavior-based
+        threat detection (e.g., 88.25).", "detection_evasion_score": "A NUMERIC(5,2) for how well the system evades detection
+        (e.g., 60.15).", "event_correlation_strength": "A NUMERIC(5,3) measuring cross-event correlation (e.g., 123.456).",
+        "ml_confidence_score": "A NUMERIC(5,3) ML detection confidence (0–999.999) (e.g., 567.842).", "pattern_matching_score":
+        "A NUMERIC(4,2) (0–99.99) for pattern-matching adequacy (e.g., 75.30).", "threat_intelligence_score": "A NUMERIC(5,2)
+        measuring usage of threat intel (e.g., 85.20).", "traceability_score": "A NUMERIC(5,3) (0–999.999) rating how traceable
+        user actions are (e.g., 245.671)."}}'
+  - name: cybermarket.transactions
+    source: transactions
+    description: null
+    fields:
+    - name: txregistry
+      description: Primary key (VARCHAR(30)) for each transaction (e.g., 'TX-abc123').
+    - name: rectag
+      description: A unique VARCHAR(30) record ID for external references (e.g., 'Record-90876').
+    - name: eventstamp
+      description: A TIMESTAMP capturing the transaction creation or logging time (e.g., '2025-03-01 12:00:00').
+    - name: paymethod
+      description: An enum (PayMethod_enum) naming the payment type (Crypto_A, Crypto_B, Crypto_C, Token).
+    - name: payamtusd
+      description: A NUMERIC(14,2) capturing the transaction’s total payment amount in USD (e.g., 10000.00).
+    - name: txfeeusd
+      description: A NUMERIC(10,2) for fees in USD (e.g., 15.50).
+    - name: escrowused
+      description: An enum (EscrowUsed_enum) indicating if escrow was used (Yes, No).
+    - name: escrowhrs
+      description: A SMALLINT for how many hours funds remain in escrow (e.g., 72).
+    - name: multisigflag
+      description: An enum (MultiSigFlag_enum) capturing whether multi-signature was enabled (Yes, No).
+    - name: txstatus
+      description: An enum (TxStatus_enum) showing transaction status (Pending, Cancelled, Completed, Disputed).
+    - name: txfinishhrs
+      description: A NUMERIC(5,2) measuring how many hours until completion (e.g., 48.75).
+    - name: shipmethod
+      description: An enum (ShipMethod_enum) describing delivery approach (Express, Standard, Custom, Digital).
+    - name: shipregionsrc
+      description: An enum (ShipRegionSrc_enum) for the source region (Region_A, Region_B, Region_C, Unknown).
+    - name: shipregiondst
+      description: An enum (ShipRegionDst_enum) for the destination region (Region_X, Region_Y, Region_Z, Unknown).
+    - name: crossborderflag
+      description: An enum (CrossBorderFlag_enum) stating if it's an international transaction (Yes, No).
+    - name: routecomplexity
+      description: An enum (RouteComplexity_enum) describing shipping route complexity (Complex, Medium, Simple).
+    - name: mktref
+      description: FK referencing Markets(MktRegistry). Identifies which market the transaction occurred on.
+    - name: prodref
+      description: FK referencing Products(ProdRegistry). Ties transaction to a product listing.
+    - name: buyref
+      description: FK referencing Buyers(BuyRegistry). Specifies the buyer who initiated the transaction.
+  - name: cybermarket.vendors
+    source: vendors
+    description: null
+    fields:
+    - name: vendregistry
+      description: Primary key (VARCHAR(30)) uniquely identifying a vendor (e.g., 'VEND-Abc123').
+    - name: vendspan
+      description: An INT indicating how many days the vendor has been active (e.g., 120).
+    - name: vendrate
+      description: A NUMERIC(4,2) (0–99.99) rating for the vendor based on reviews (e.g., 92.75).
+    - name: vendtxcount
+      description: An INT total number of completed transactions for the vendor (e.g., 3500).
+    - name: vendsucccount
+      description: An INT number of undisputed or successful transactions (e.g., 3400).
+    - name: venddisputecount
+      description: An INT number of disputed transactions (e.g., 100).
+    - name: vendplacecount
+      description: A SMALLINT representing how many listings the vendor has created (e.g., 45).
+    - name: vendpaymethods
+      description: A SMALLINT showing how many payment methods the vendor accepts (e.g., 3).
+    - name: vendchecklvl
+      description: An enum (VendCheckLvl_enum) describing the vendor’s verification tier (Basic, Advanced, Premium).
+    - name: vendlastmoment
+      description: A DATE recording the vendor's last activity (e.g., '2025-03-15').
+    - name: mktref
+      description: FK referencing Markets(MktRegistry) linking this vendor to a specific market.
+  metrics:
+  - name: market_risk_score
+    description: Calculates overall risk level of a market based on multiple factors
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MRS = \frac{dlyflow}{1000} + (esccomprate \times 0.2) + (interscore \times 0.3) + (vendcount \times 0.1)
+          - \frac{mktspan}{100}, \text{where higher scores indicate greater risk exposure requiring enhanced monitoring.}
+    ai_context:
+      synonyms:
+      - Market Risk Score
+      - MRS
+    x_sla:
+      kb_id: 10
+      depends_on: []
+      depends_on_concepts: []
+  - name: vendor_trust_index
+    description: Measures vendor reliability based on transaction history
+    expression:
+      dialects:
+      - dialect: latex
+        expression: VTI = \frac{vendsucccount}{vendtxcount} \times 100 - \frac{venddisputecount}{vendtxcount} \times 50 +
+          (vendrate \times 5), \text{where higher scores indicate more trustworthy vendors.}
+    ai_context:
+      synonyms:
+      - Vendor Trust Index
+      - VTI
+    x_sla:
+      kb_id: 11
+      depends_on: []
+      depends_on_concepts: []
+  - name: transaction_anomaly_score
+    description: Detects unusual transactions based on multiple variables
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TAS = \frac{payamtusd}{1000} \times \frac{txfinishhrs}{24} \times \left(1 + \frac{escrowhrs}{100}\right)
+          \times \left(1 - \frac{esccomprate}{100}\right), \text{where esccomprate is from the associated market, and higher
+          scores indicate more suspicious transactions.}
+    ai_context:
+      synonyms:
+      - Transaction Anomaly Score
+      - TAS
+    x_sla:
+      kb_id: 12
+      depends_on: []
+      depends_on_concepts: []
+  - name: communication_security_risk
+    description: Evaluates the security risk of a communication channel
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CSR = (iptally \times 5) + (tornodecount \times 2) + (vpnflag\_numeric \times 30) + \frac{brwsrunique}{10}
+          + (susppatscore \times 3) + (riskindiccount \times 4), \text{where vpnflag\_numeric maps Yes=1, Suspected=0.5, No=0,
+          and higher scores indicate greater security concerns.}
+    ai_context:
+      synonyms:
+      - Communication Security Risk
+      - CSR
+    x_sla:
+      kb_id: 13
+      depends_on: []
+      depends_on_concepts: []
+  - name: wallet_risk_index
+    description: Assesses the risk level of cryptocurrency wallets
+    expression:
+      dialects:
+      - dialect: latex
+        expression: WRI = (fraudprob \times 100) + (wallrisksc \times 0.5) - \frac{wallage}{30} + (wallturnrt \times 10) +
+          \frac{txvel}{10}, \text{where higher scores indicate potentially suspicious wallet activity.}
+    ai_context:
+      synonyms:
+      - Wallet Risk Index
+      - WRI
+    x_sla:
+      kb_id: 14
+      depends_on: []
+      depends_on_concepts: []
+  - name: market_stability_index
+    description: Measures the operational stability of a market
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MSI = \frac{mktspan}{365} \times \frac{esccomprate}{100} \times \left(1 - \frac{\sum venddisputecount}{\sum
+          vendtxcount} \right) \times 100, \text{where higher scores indicate more stable markets less likely to disappear
+          suddenly.}
+    ai_context:
+      synonyms:
+      - Market Stability Index
+      - MSI
+    x_sla:
+      kb_id: 15
+      depends_on: []
+      depends_on_concepts: []
+  - name: transaction_chain_risk
+    description: Evaluates the risk level of a transaction chain
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TCR = (txchainlen \times 10) + (linkedtxcount \times 5) + (fraudprob \times 100) - (profilecomplete \times
+          0.5) - (idverifyscore \times 0.5), \text{where higher scores indicate higher risk transaction chains.}
+    ai_context:
+      synonyms:
+      - Transaction Chain Risk
+      - TCR
+    x_sla:
+      kb_id: 16
+      depends_on: []
+      depends_on_concepts: []
+  - name: security_posture_score
+    description: Evaluates the overall security posture of an entity
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SPS = (100 - (vulntally \times 5)) + (securitymeasurecount \times 2) + (sessionsecurityscore \times 0.5)
+          + (privprotscore \times 0.3) - (fpprob \times 100), \text{where higher scores indicate stronger security postures.}
+    ai_context:
+      synonyms:
+      - Security Posture Score
+      - SPS
+    x_sla:
+      kb_id: 17
+      depends_on: []
+      depends_on_concepts: []
+  - name: investigation_priority_score
+    description: Determines how urgently an investigation should be handled
+    expression:
+      dialects:
+      - dialect: latex
+        expression: IPS = (lawinterest\_numeric \times 30) + (regrisklvl\_numeric \times 20) + (fraudprob \times 100) - (compliancescore
+          \times 0.5) + (notescount \times 2), \text{where lawinterest\_numeric and regrisklvl\_numeric map Low=1, Medium=2,
+          High=3, Unknown=2, and higher scores indicate higher priority.}
+    ai_context:
+      synonyms:
+      - Investigation Priority Score
+      - IPS
+    x_sla:
+      kb_id: 18
+      depends_on: []
+      depends_on_concepts: []
+  - name: anonymity_protection_level
+    description: Measures how well a user's identity is protected
+    expression:
+      dialects:
+      - dialect: latex
+        expression: APL = (vpnflag\_numeric \times 30) + (tornodecount \times 2) + (encryptmethod\_numeric \times 15) + (connpatscore
+          \times 0.2) + \frac{brwsrunique}{20}, \text{where vpnflag\_numeric maps Yes=1, Suspected=0.5, No=0, encryptmethod\_numeric
+          maps Standard=1, Enhanced=2, Custom=3, else=0 and higher scores indicate stronger anonymity protections.}
+    ai_context:
+      synonyms:
+      - Anonymity Protection Level
+      - APL
+    x_sla:
+      kb_id: 19
+      depends_on: []
+      depends_on_concepts: []
+  - name: market_vulnerability_index
+    description: Evaluates a market's susceptibility to disruption or shutdown
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MVI = (100 - MSI) + (COUNT(CASE WHEN alertsev IS NOT NULL THEN 1 END) / 10) \times (alertsev_numeric \times
+          2) - (vendcount \times 0.05) + (COUNT(CASE WHEN lawinterest = 'High' THEN 1 END) / 5), \text{where alertsev_numeric
+          maps Low=1, Medium=2, High=3, Critical=4 as defined in the alert severity system, and higher scores indicate greater
+          vulnerability to disruption.}
+    ai_context:
+      synonyms:
+      - Market Vulnerability Index
+      - MVI
+    x_sla:
+      kb_id: 30
+      depends_on:
+      - cybermarket.market_stability_index
+      depends_on_concepts:
+      - cybermarket|securitymonitoring|alertsev
+  - name: vendor_network_centrality
+    description: Measures a vendor's connectedness within the market ecosystem
+    expression:
+      dialects:
+      - dialect: latex
+        expression: VNC = (COUNT(DISTINCT mktref) \times 5) + \frac{vendtxcount}{50} + (VTI \times 0.1) - (1 - sizecluster_numeric)
+          \times 10, \text{where sizecluster_numeric maps Small=1, Medium=2, Large=3, Mega=4 as described in the market size
+          classification, and higher scores indicate more central market positioning.}
+    ai_context:
+      synonyms:
+      - Vendor Network Centrality
+      - VNC
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - cybermarket.vendor_trust_index
+      depends_on_concepts:
+      - cybermarket|markets|sizecluster
+  - name: product_risk_exposure
+    description: Quantifies the regulatory exposure risk associated with product listings
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PRE = prodtheme_weight + (escrowused_numeric \times 10) - \frac{escrowhrs}{24} + \frac{payamtusd}{500},
+          \text{where prodtheme_weight assigns Digital=10, Data=20, Service=30, Physical=50 based on the product theme classification,
+          and escrowused_numeric is 0 if escrow is used and 1 if not.}
+    ai_context:
+      synonyms:
+      - Product Risk Exposure
+      - PRE
+    x_sla:
+      kb_id: 32
+      depends_on: []
+      depends_on_concepts:
+      - cybermarket|products|prodtheme
+  - name: communication_pattern_risk
+    description: Evaluates how suspicious a communication pattern is based on multiple factors
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CPR = (langpattern_numeric \times 15) + (CSR \times 0.2) + (msgtally \times 0.5) - (1 - vpnflag_numeric)
+          \times 20, \text{where langpattern_numeric maps Consistent=1, Variable=2, Suspicious=3 as explained in the language
+          pattern classification, and higher scores represent more suspicious communication behavior.}
+    ai_context:
+      synonyms:
+      - Communication Pattern Risk
+      - CPR
+    x_sla:
+      kb_id: 33
+      depends_on:
+      - cybermarket.communication_security_risk
+      depends_on_concepts:
+      - cybermarket|communication|langpattern
+  - name: transaction_velocity_metric
+    description: Measures the rapidity and volume of transactions from a single source
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TVM = \frac{COUNT(txregistry)}{(MAX(eventstamp) - MIN(eventstamp))} \times \frac{payamtusd}{500} \times
+          (1 + (paymethod\_weight \times 0.1)), \text{where paymethod\_weight assigns Crypto\_A=1, Crypto\_B=3, Crypto\_C=2,
+          Token=2 based on the payment method classifications defined in cybermarket|transactions|paymethod, and higher values
+          indicate potentially suspicious transaction velocity.}
+    ai_context:
+      synonyms:
+      - Transaction Velocity Metric
+      - TVM
+    x_sla:
+      kb_id: 34
+      depends_on: []
+      depends_on_concepts:
+      - cybermarket|transactions|paymethod
+  - name: market_diversification_score
+    description: Evaluates the diversity of products and vendors within a market
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MDS = \frac{COUNT(DISTINCT prodsubcat)}{5} + \frac{vendcount}{50} + \frac{COUNT(txregistry)}{vendcount}
+          \times 0.5 - \frac{mktclass\_weight}{10}, \text{where mktclass\_weight assigns Forum=1, Service=2, Marketplace=4,
+          Exchange=3 as per the market classification system defined in cybermarket|markets|mktclass, and higher scores represent
+          greater market diversification.}
+    ai_context:
+      synonyms:
+      - Market Diversification Score
+      - MDS
+    x_sla:
+      kb_id: 35
+      depends_on: []
+      depends_on_concepts:
+      - cybermarket|markets|mktclass
+  - name: operational_security_index
+    description: Quantifies an entity's operational security practices
+    expression:
+      dialects:
+      - dialect: latex
+        expression: OSI = (APL \times 0.5) + (SPS \times 0.2) + (tornodecount \times 2) + (CASE WHEN encryptmethod = 'Standard'
+          THEN 1 WHEN encryptmethod = 'Enhanced' THEN 2 WHEN encryptmethod = 'Custom' THEN 3 ELSE 0 END \times 5) - (iptally
+          \times 0.5), \text{where APL and SPS are defined by the Anonymity Protection Level and Security Posture Score respectively,
+          and higher scores indicate stronger operational security.}
+    ai_context:
+      synonyms:
+      - Operational Security Index
+      - OSI
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - cybermarket.anonymity_protection_level
+      - cybermarket.security_posture_score
+      depends_on_concepts: []
+  - name: vendor_relationship_strength
+    description: Measures the strength of relationships between a vendor and their customers
+    expression:
+      dialects:
+      - dialect: latex
+        expression: VRS = (vendrate \times 10) + \frac{vendsucccount}{vendtxcount} \times 50 + (vendchecklvl_numeric \times
+          15) - \frac{venddisputecount}{vendtxcount} \times 100, \text{where vendchecklvl_numeric maps Basic=1, Advanced=2,
+          Premium=3, else=0 according to the vendor verification system, and higher scores represent stronger vendor-customer
+          relationships.}
+    ai_context:
+      synonyms:
+      - Vendor Relationship Strength
+      - VRS
+    x_sla:
+      kb_id: 37
+      depends_on: []
+      depends_on_concepts:
+      - cybermarket|vendors|vendchecklvl
+  - name: cross_platform_risk_amplification
+    description: Measures how risk increases when an entity operates across multiple platforms
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CPRA = (keymatchcount \times 3) + (COUNT(DISTINCT mktref) \times 10) + (WRI \times 0.2) + (\frac{mktspan}{365}
+          \times 5) - (\frac{compliancescore}{20}), \text{where WRI is defined by the Wallet Risk Index, platformcount is
+          the count of distinct markets an entity operates on, and higher values indicate greater cross-platform risk.}
+    ai_context:
+      synonyms:
+      - Cross-Platform Risk Amplification
+      - CPRA
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - cybermarket.wallet_risk_index
+      depends_on_concepts: []
+  - name: money_flow_complexity
+    description: Quantifies the complexity of money flows in transaction chains
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MFC = (txchainlen \times 5) + (linkedtxcount \times 3) + (moneyrisk_numeric \times 15) + (TCR \times 0.2)
+          - (profilecomplete \times 10), \text{where moneyrisk_numeric maps Low=1, Medium=2, High=3, Unknown=2 according to
+          the money laundering risk classification, and higher scores indicate more complex money flows.}
+    ai_context:
+      synonyms:
+      - Money Flow Complexity
+      - MFC
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - cybermarket.transaction_chain_risk
+      depends_on_concepts:
+      - cybermarket|riskanalysis|moneyrisk

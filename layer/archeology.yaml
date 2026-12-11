@@ -1,0 +1,978 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: archeology
+  description: LiveSQLBench-Base-Lite database 'archeology' (SQLite).
+  ai_context:
+    concepts: 'High Resolution Scan: A scan with ScanResolMm \leq 1.0 and PointDense \geq 1000, allowing for sub-millimeter
+      precision in archaeological documentation and feature detection.
+
+      Comprehensive Coverage: A scan with CoverPct \geq 95 and LapPct \geq 30, ensuring minimal data gaps and sufficient overlap
+      for accurate registration with 95% confidence interval for spatial measurements.
+
+      Premium Quality Scan: A scan that is both a High Resolution Scan and has Comprehensive Coverage with SQS > 7.5, where
+      SQS is the Scan Quality Score, producing data suitable for detailed analysis and conservation planning.
+
+      High Fidelity Mesh: A mesh with MCR > 5.0, FacetResMm < 1.0, and GeomDeltaMm < 0.5, where MCR is the Mesh Complexity
+      Ratio, capable of representing fine archaeological details and surface morphology.
+
+      Degradation Risk Zone: A site with PresStat containing ''Poor'' or ''Critical'' and StructState not containing ''Stable'',
+      signaling immediate conservation needs due to active deterioration processes.
+
+      Optimal Scanning Conditions: Conditions with ESI > 85, where ESI is the Environmental Suitability Index (knowledge #7),
+      characterized by moderate temperature, humidity around 50%, and good illumination, minimizing environmental interference
+      with scanning accuracy.
+
+      Digital Conservation Priority: A scoring system where sites in Degradation Risk Zones with GuessDate older than 1000
+      BCE or with TypeSite = ''Rare'' or ''Unique'' receive highest priority for digital preservation through Premium Quality
+      Scans, requiring immediate allocation of scanning resources.
+
+      Processing Bottleneck: A processing record with PER < 0.5, where PER is the Processing Efficiency Ratio, indicating
+      potential hardware limitations affecting processing speed and output quality, requiring workflow optimization.
+
+      Registration Quality Threshold: A registration with LogAccuMm < 1.0 and ErrValMm < 2.0, ensuring sufficient accuracy
+      for reliable spatial analysis with maximum tolerable error below the significant feature size threshold.
+
+      Full Archaeological Digital Twin: A site with Premium Quality Scans, High Fidelity Mesh, Registration Quality Threshold
+      met, and ADC > 85, where ADC is Archaeological Documentation Completeness, representing a complete digital twin suitable
+      for research, conservation, and visualization purposes.
+
+      Spatially Complex Site: A site with AreaM2 > 100 and SDI > 50, where SDI is the Spatial Density Index, requiring strategic
+      planning for comprehensive documentation with multiple scanning stations and methodologies to capture complex spatial
+      relationships.
+
+      Texture-Critical Artifact: Features with TextureStudy containing ''Detailed'' or ''Critical'' and TDI > 8.0, where TDI
+      is the Texture Density Index, requiring specialized imaging techniques such as photometric stereo or multi-spectral
+      imaging for complete surface characterization.
+
+      Conservation Emergency: A site that is in a Degradation Risk Zone with CPI > 75, where CPI is the Conservation Priority
+      Index, requiring immediate protective measures and priority documentation with at least Premium Quality Scans before
+      any intervention to establish baseline condition.
+
+      Processing Optimized Workflow: A processing workflow with PRU < 5.0 while maintaining MFS > 7.0, where PRU is Processing
+      Resource Utilization and MFS is Model Fidelity Score, representing an efficient balance of resource use and output quality
+      through optimized algorithm selection and hardware allocation.
+
+      Registration Confidence Level: A classification where ''High Confidence'' registrations have RAR > 1.5 and LogMethod
+      containing ''Target'', where RAR is Registration Accuracy Ratio, ''Medium Confidence'' have RAR between 1.0-1.5, and
+      ''Low Confidence'' have RAR < 1.0, determining appropriate use cases for spatial analysis and interpretive visualization.
+
+      Environmental Challenge Scan: A scan with EIF > 120, where EIF is Environmental Impact Factor, indicating successful
+      data capture despite suboptimal environmental conditions through adaptive scanning methodologies and operator expertise
+      in field condition compensation.
+
+      High Temporal Value Site: A site with GuessDate containing dates before 500 CE and CPI > 60, where CPI is Conservation
+      Priority Index, representing locations of exceptional chronological significance requiring specialized documentation
+      protocols to capture temporally significant features.
+
+      Resource-Intensive Model: A model with FacetFaces > 2,000,000 and MPR < 15, where MPR is Mesh-to-Point Ratio, requiring
+      specialized hardware for effective interaction and analytical software optimized for large-scale geometric processing
+      with hierarchical level-of-detail implementation.
+
+      Multi-Phase Documentation Project: A project with multiple scans where the total ADC < 70 for individual scans but DPQ
+      > 80 when combined, where ADC is Archaeological Documentation Completeness and DPQ is Digital Preservation Quality,
+      indicating comprehensive documentation achieved through multiple phases with coherent registration strategy for holistic
+      interpretation.
+
+      Equipment Optimization Opportunity: Scanning scenarios where EER < 30 but ESI > 80, where EER is Equipment Effectiveness
+      Ratio and ESI is Environmental Suitability Index, indicating potential for improved equipment utilization in favorable
+      conditions through calibration adjustment and scanning parameter optimization.
+
+      Environmental Condition Classification System (ECCS): A four-tier classification where ''Optimal Scanning Conditions''
+      have ESI > 85, ''Good Scanning Conditions'' have ESI between 70-85, ''Acceptable Scanning Conditions'' have ESI between
+      50-70, and ''Challenging Scanning Conditions'' have ESI < 50. This classification guides scanning schedule planning
+      and equipment selection to maximize data quality.
+
+      Workflow Efficiency Classification: A three-tier classification where ''Optimized'' workflows have PRU < 5.0 (highly
+      efficient resource usage), ''Acceptable'' workflows have PRU between 5.0-10.0 (reasonable efficiency), and ''Needs Optimization''
+      workflows have PRU > 10.0 (inefficient resource usage requiring intervention). This classification guides processing
+      workflow improvements and resource allocation decisions.
+
+      Risk Zone Category: Categorizes archaeological sites into two main groups: ''Degradation Risk Zone'' and ''Not in Risk
+      Zone''. ''Not in Risk Zone'' means that the site is not in a Degradation Risk Zone.
+
+      Mesh Quality Classification: A three-tier classification where ''Has High-Fidelity Meshes'' indicates sites with at
+      least one mesh meeting high-fidelity criteria, ''Standard Mesh Quality'' indicates sites with meshes that don''t meet
+      high-fidelity standards, and ''No Mesh Data'' indicates sites lacking 3D mesh documentation entirely. This classification
+      helps prioritize additional documentation efforts and determines appropriate analytical approaches for different sites.'
+  datasets:
+  - name: archeology.equipment
+    source: equipment
+    description: null
+    fields:
+    - name: equipregistry
+      description: 'Full name: ''Equipment ID''. Explanation: Primary key for equipment. Data type: CHAR(10). Example: ''SN20065''.'
+    - name: equipform
+      description: 'Full name: ''Equipment Type''. Explanation: Type or category of scanning equipment. Data type: VARCHAR(28).
+        Possible categories: LiDAR, Structured Light, Photogrammetry, Laser.'
+    - name: equipdesign
+      description: 'Full name: ''Equipment Model''. Explanation: Model name or identifier. Data type: VARCHAR(14). Example:
+        ''Model-669''.'
+    - name: equiptune
+      description: 'Full name: ''Calibration Date''. Explanation: Date the equipment was last calibrated. Data type: DATE.
+        Example: ''2024-11-01''.'
+    - name: equipstatus
+      description: 'Full name: ''Equipment Condition''. Explanation: Overall condition of the equipment. Data type: VARCHAR(16).
+        Possible categories: Excellent, Good, Fair, Poor.'
+    - name: powerlevel
+      description: 'Full name: ''Battery Level (%)''. Explanation: Battery level as an integer percentage. Data type: SMALLINT.
+        Example: 62.'
+  - name: archeology.personnel
+    source: personnel
+    description: null
+    fields:
+    - name: crewregistry
+      description: 'Full name: ''Operator ID''. Explanation: Primary key for Personnel, representing an operator. Data type:
+        CHAR(8). Example: ''OP4641''.'
+    - name: crewlabel
+      description: 'Full name: ''Operator Name''. Explanation: Name or label for the operator. Data type: VARCHAR(50). Example:
+        ''Joel Wallace''.'
+    - name: leadregistry
+      description: 'Full name: ''Supervisor ID''. Explanation: Identifies a supervisor. Data type: CHAR(8). Example: ''SV7658''.'
+    - name: leadlabel
+      description: 'Full name: ''Supervisor Name''. Explanation: Name of the supervisor. Data type: VARCHAR(40). Example:
+        ''Michael Kaiser''.'
+  - name: archeology.projects
+    source: projects
+    description: null
+    fields:
+    - name: arcregistry
+      description: 'Full name: ''Project ID''. Explanation: Primary key for Projects, a unique project identifier. Data type:
+        VARCHAR(10). Example: ''PR7509''.'
+    - name: vesseltag
+      description: 'Full name: ''Project Name''. Explanation: Label or name for the project. Data type: VARCHAR(60). Example:
+        ''Project Happy''.'
+    - name: fundflux
+      description: 'Full name: ''Funding Source''. Explanation: Source of funds for the project. Data type: TEXT. Example:
+        ''Government''.'
+    - name: authpin
+      description: 'Full name: ''Permit Number''. Explanation: Authorization or permit ID. Data type: CHAR(6). Example: ''PMT4719''.'
+    - name: authhalt
+      description: 'Full name: ''Permit Expiry Date''. Explanation: Date on which the permit expires. Data type: DATE. Example:
+        ''2025-12-05''.'
+  - name: archeology.scanconservation
+    source: scanconservation
+    description: null
+    fields:
+    - name: cureregistry
+      description: 'Full name: ''Conservation Record ID''. Explanation: Primary key for conservation data. Data type: BIGSERIAL.
+        Example: 6001.'
+    - name: arcref
+      description: 'Full name: ''Project Reference''. Explanation: Associates conservation data with a project. Data type:
+        VARCHAR(10). Example: ''PR7509''.'
+    - name: zoneref
+      description: 'Full name: ''Site Reference''. Explanation: Associates conservation data with a site code. Data type:
+        VARCHAR(12). Example: ''SC9016''.'
+    - name: harmassess
+      description: 'Full name: ''Damage Assessment''. Explanation: Indicates severity of damage. Data type: VARCHAR(15). Possible
+        categories: None, Moderate, Severe.'
+    - name: curerank
+      description: 'Full name: ''Conservation Priority''. Explanation: Priority level for conservation efforts. Data type:
+        VARCHAR(15). Possible categories: Critical, Low, High.'
+    - name: structstate
+      description: 'Full name: ''Structural Stability''. Explanation: Stability level of the structure. Data type: VARCHAR(15).
+        Possible categories: Stable, Moderate, Unstable.'
+    - name: intervhistory
+      description: 'Full name: ''Intervention History''. Explanation: Past restoration or intervention records. Data type:
+        TEXT. Possible categories: None, Major, Minor.'
+    - name: priordocs
+      description: 'Full name: ''Previous Documentation''. Explanation: Level of existing documentation. Data type: TEXT.
+        Possible categories: None, Partial, Complete.'
+    ai_context:
+      value_notes: 'StructState (Structural State): A categorical assessment with specific values: ''Stable'' indicates structures
+        that maintain integrity under normal conditions, ''Unstable'' indicates structures showing signs of deterioration
+        requiring intervention, and ''Critical'' indicates structures at imminent risk of collapse requiring emergency stabilization.'
+  - name: archeology.scanenvironment
+    source: scanenvironment
+    description: null
+    fields:
+    - name: airregistry
+      description: 'Full name: ''Environment Record ID''. Explanation: Primary key for environment data. Data type: BIGSERIAL.
+        Example: 1001.'
+    - name: zoneref
+      description: 'Full name: ''Site Reference''. Explanation: Links environment conditions to a specific site code. Data
+        type: VARCHAR(12). Example: ''SC9016''.'
+    - name: equipref
+      description: 'Full name: ''Equipment Reference''. Explanation: Identifies which equipment these environment data refer
+        to. Data type: CHAR(10). Example: ''SN20065''.'
+    - name: ambictemp
+      description: 'Full name: ''Ambient Temperature (C)''. Explanation: Air temperature in Celsius. Data type: NUMERIC(5,2).
+        Example: 25.3.'
+    - name: humepct
+      description: 'Full name: ''Relative Humidity (%)''. Explanation: Humidity as a percentage. Data type: NUMERIC(5,2).
+        Example: 60.4.'
+    - name: illumelux
+      description: 'Full name: ''Light Conditions (lux)''. Explanation: Measured illumination in lux. Data type: INTEGER.
+        Example: 86054.'
+    - name: geosignal
+      description: 'Full name: ''GPS Signal Quality''. Explanation: Quality rating for GPS reception. Data type: VARCHAR(15).
+        Possible categories: None, Poor, Good, Excellent.'
+    - name: trackstatus
+      description: 'Full name: ''RTK Status''. Explanation: Real-Time Kinematic correction state. Data type: VARCHAR(12).
+        Possible categories: None, Fixed.'
+    - name: linkstatus
+      description: 'Full name: ''Network Status''. Explanation: Status of network connectivity. Data type: VARCHAR(12). Possible
+        categories: Disconnected, Connected.'
+    - name: photomap
+      description: 'Full name: ''Photogrammetry Overlap''. Explanation: Percentage overlap for photogrammetry images. Data
+        type: CHAR(4). Possible categories: 80%, 60%, 90%.'
+    - name: imgcount
+      description: 'Full name: ''Number of Images''. Explanation: How many images were taken for photogrammetry. Data type:
+        SMALLINT. Example: 248.'
+  - name: archeology.scanfeatures
+    source: scanfeatures
+    description: null
+    fields:
+    - name: traitregistry
+      description: 'Full name: ''Feature Record ID''. Explanation: Primary key for feature data. Data type: BIGSERIAL. Example:
+        5001.'
+    - name: zoneref
+      description: 'Full name: ''Site Reference''. Explanation: Site code tied to these features. Data type: VARCHAR(12).
+        Example: ''SC9016''.'
+    - name: equipref
+      description: 'Full name: ''Equipment Reference''. Explanation: Equipment ID used to detect these features. Data type:
+        CHAR(10). Example: ''SN20065''.'
+    - name: traitextract
+      description: 'Full name: ''Feature Extraction Method''. Explanation: Method used to extract features (manual or automated).
+        Data type: VARCHAR(25). Possible categories: Manual, Semi-automatic, Automatic.'
+    - name: traitcount
+      description: 'Full name: ''Number of Detected Features''. Explanation: How many features were identified. Data type:
+        INTEGER. Example: 516.'
+    - name: articount
+      description: 'Full name: ''Artifact Count''. Explanation: Number of artifacts recognized. Data type: INTEGER. Example:
+        71.'
+    - name: structkind
+      description: 'Full name: ''Structure Type''. Explanation: Type of structural element. Data type: VARCHAR(15). Possible
+        categories: Artifact, Complex, Wall, Foundation.'
+    - name: matkind
+      description: 'Full name: ''Material Type''. Explanation: Primary composition or material. Data type: VARCHAR(15). Possible
+        categories: Organic, Metal, Mixed, Ceramic, Stone.'
+    - name: huestudy
+      description: 'Full name: ''Color Analysis''. Explanation: Status of color analysis (done or pending). Data type: VARCHAR(15).
+        Possible categories: Partial, Completed, Not Required.'
+    - name: texturestudy
+      description: 'Full name: ''Texture Analysis''. Explanation: Status of texture analysis. Data type: VARCHAR(15). Possible
+        categories: Partial, Completed, Not Required.'
+    - name: patternnote
+      description: 'Full name: ''Pattern Recognition''. Explanation: Notes regarding detected patterns. Data type: TEXT. Possible
+        categories: Not Required, None, Partial.'
+  - name: archeology.scanmesh
+    source: scanmesh
+    description: null
+    fields:
+    - name: facetregistry
+      description: 'Full name: ''Mesh Record ID''. Explanation: Primary key for mesh data. Data type: BIGSERIAL. Example:
+        3001.'
+    - name: zoneref
+      description: 'Full name: ''Site Reference''. Explanation: Associates mesh data with a site code. Data type: VARCHAR(12).
+        Example: ''SC9016''.'
+    - name: equipref
+      description: 'Full name: ''Equipment Reference''. Explanation: Identifies which equipment was used to generate the mesh.
+        Data type: CHAR(10). Example: ''SN20065''.'
+    - name: facetverts
+      description: 'Full name: ''Mesh Vertices''. Explanation: Count of mesh vertices. Data type: BIGINT. Example: 7234721.'
+    - name: facetfaces
+      description: 'Full name: ''Mesh Faces''. Explanation: Count of triangular or polygonal faces. Data type: BIGINT. Example:
+        5997318.'
+    - name: facetresmm
+      description: 'Full name: ''Mesh Resolution (mm)''. Explanation: Mesh vertex spacing in mm. Data type: NUMERIC(5,2).
+        Example: 3.2.'
+    - name: texdist
+      description: 'Full name: ''Texture Resolution Setting''. Explanation: Preset texture resolution. Data type: VARCHAR(5).
+        Possible categories: 2K, 1K, 4K.'
+    - name: texpix
+      description: 'Full name: ''Texture Size (px)''. Explanation: Texture image dimension in pixels. Data type: INTEGER.
+        Example: 2048.'
+    - name: uvmapqual
+      description: 'Full name: ''UV Mapping Quality''. Explanation: Quality of the UV mapping process. Data type: VARCHAR(10).
+        Possible categories: Medium, High, Low.'
+    - name: geomdeltamm
+      description: 'Full name: ''Geometric Accuracy (mm)''. Explanation: Estimated geometric deviation in millimeters. Data
+        type: NUMERIC(6,3). Example: 2.74.'
+    ai_context:
+      value_notes: 'GeomDeltaMm (Geometric Accuracy): Measured in millimeters, representing the average deviation between
+        the scan data and final 3D model. Values below 0.1mm indicate museum-quality accuracy, while values around 1.0mm are
+        suitable for general documentation but introduce uncertainty in fine feature analysis.'
+  - name: archeology.scanpointcloud
+    source: scanpointcloud
+    description: null
+    fields:
+    - name: cloudregistry
+      description: 'Full name: ''Point Cloud Record ID''. Explanation: Primary key for point cloud data. Data type: BIGSERIAL.
+        Example: 2001.'
+    - name: crewref
+      description: 'Full name: ''Operator Reference''. Explanation: Which operator is linked to this point cloud. Data type:
+        CHAR(8). Example: ''OP4641''.'
+    - name: arcref
+      description: 'Full name: ''Project Reference''. Explanation: Project ID associated with this point cloud. Data type:
+        VARCHAR(10). Example: ''PR7509''.'
+    - name: scanresolmm
+      description: 'Full name: ''Scan Resolution (mm)''. Explanation: Resolution of points in millimeters. Data type: NUMERIC(5,2).
+        Example: 2.4.'
+    - name: pointdense
+      description: 'Full name: ''Point Density (points/m²)''. Explanation: Density of points per square meter. Data type:
+        INTEGER. Example: 42812.'
+    - name: coverpct
+      description: 'Full name: ''Coverage (%)''. Explanation: Surface coverage percentage. Data type: NUMERIC(4,1). Example:
+        91.2.'
+    - name: totalpts
+      description: 'Full name: ''Total Points''. Explanation: Overall number of points in the cloud. Data type: BIGINT. Example:
+        46562436.'
+    - name: clouddense
+      description: 'Full name: ''Point-Cloud Density Code''. Explanation: A numeric code classifying point density. Data type:
+        INTEGER. Possible categories: 9449, 431, 7553, 1746.'
+    - name: lappct
+      description: 'Full name: ''Overlap (%)''. Explanation: Overlap percentage among multiple scans. Data type: NUMERIC(4,1).
+        Example: 31.3.'
+    - name: noisedb
+      description: 'Full name: ''Noise Level (dB)''. Explanation: Measured noise in decibels. Data type: NUMERIC(6,3). Example:
+        1.318.'
+    - name: refpct
+      description: 'Full name: ''Surface Reflectivity (%)''. Explanation: Reflectivity percentage of scanned surfaces. Data
+        type: NUMERIC(4,1). Example: 65.4.'
+    ai_context:
+      value_notes: 'ScanResolMm (Scan Resolution): Measured in millimeters, representing the smallest feature that can be
+        distinguished in the scan. Values like 0.5mm enable documentation of fine tool marks on artifacts, while 2.0mm might
+        only capture general shape and macroscopic features.
+
+        PointDense (Point Density): Measured as points per square meter. Values around 100 capture basic site topography,
+        1,000 can document structural details, while 10,000+ enables analysis of surface textures and fine engravings across
+        multiple scales of inquiry.
+
+        NoiseDb (Noise Level): Measured in decibels, representing signal-to-noise ratio in scan data. Values below 1.0 indicate
+        clean data suitable for detailed analysis, while values above 3.0 suggest significant noise that may obscure small
+        features and introduce measurement uncertainty.
+
+        CoverPct (Coverage Percentage): Percentage of target area successfully captured in scan data. Values above 95% indicate
+        near-complete documentation, while 80% might have significant gaps requiring additional scanning or interpolation
+        methods for comprehensive site analysis.'
+  - name: archeology.scanprocessing
+    source: scanprocessing
+    description: null
+    fields:
+    - name: flowregistry
+      description: 'Full name: ''Processing Record ID''. Explanation: Primary key for processing workflow. Data type: BIGSERIAL.
+        Example: 8001.'
+    - name: equipref
+      description: 'Full name: ''Equipment Reference''. Explanation: Equipment ID used for processing. Data type: CHAR(10).
+        Example: ''SN20065''.'
+    - name: zoneref
+      description: 'Full name: ''Site Reference''. Explanation: Site code for which processing applies. Data type: VARCHAR(12).
+        Example: ''SC9016''.'
+    - name: flowsoft
+      description: 'Full name: ''Processing Software''. Explanation: Name of the software used. Data type: VARCHAR(25). Possible
+        categories: RealityCapture, CloudCompare, Agisoft.'
+    - name: flowhrs
+      description: 'Full name: ''Processing Time (hours)''. Explanation: Time spent on processing. Data type: NUMERIC(5,2).
+        Example: 21.9.'
+    - name: proccpu
+      description: 'Full name: ''CPU Usage (%)''. Explanation: CPU usage as an integer percentage. Data type: SMALLINT. Example:
+        81.'
+    - name: memusagegb
+      description: 'Full name: ''Memory Usage (GB)''. Explanation: RAM usage during processing. Data type: NUMERIC(6,2). Example:
+        70.3.'
+    - name: procgpu
+      description: 'Full name: ''GPU Usage (%)''. Explanation: GPU usage as an integer percentage. Data type: SMALLINT. Example:
+        56.'
+    - name: stashloc
+      description: 'Full name: ''Storage Location''. Explanation: Where processed data is stored. Data type: VARCHAR(12).
+        Possible categories: Local, Network, Cloud.'
+    - name: safebak
+      description: 'Full name: ''Backup Status''. Explanation: Indicates progress of data backup. Data type: CHAR(8). Possible
+        categories: In Progress, Completed, Pending.'
+    - name: datalevel
+      description: 'Full name: ''Data Access Level''. Explanation: Access restrictions or sharing level. Data type: TEXT.
+        Possible categories: Confidential, Public, Restricted.'
+    - name: metabench
+      description: 'Full name: ''Metadata Standard''. Explanation: Which metadata framework is applied. Data type: VARCHAR(10).
+        Possible categories: Dublin Core, CIDOC CRM, Custom.'
+    - name: coordframe
+      description: 'Full name: ''Coordinate System''. Explanation: Defines spatial reference frame. Data type: VARCHAR(12).
+        Possible categories: Local, WGS84, Custom.'
+    - name: elevref
+      description: 'Full name: ''Elevation Reference''. Explanation: Reference for altitude or elevation. Data type: VARCHAR(16).
+        Possible categories: Arbitrary, Sea Level, Local.'
+    - name: remaingb
+      description: 'Full name: ''Remaining Storage (GB)''. Explanation: Remaining disk or cloud space. Data type: NUMERIC(7,2).
+        Example: 983.5.'
+    - name: stationlink
+      description: 'Full name: ''Total Station Integration''. Explanation: Indicates if total station integration is used.
+        Data type: CHAR(6). Example: ''Yes''.'
+    - name: camcal
+      description: 'Full name: ''Camera Calibration Status''. Explanation: Whether camera calibration is completed or pending.
+        Data type: TEXT. Example: ''Required''.'
+    - name: lensdist
+      description: 'Full name: ''Lens Distortion Status''. Explanation: Whether lens distortion is corrected or unknown. Data
+        type: VARCHAR(14). Possible categories: Corrected, Unknown.'
+    - name: colortune
+      description: 'Full name: ''Color Balance Status''. Explanation: Indicates color adjustment requirement. Data type: CHAR(10).
+        Possible categories: Required, Adjusted.'
+    - name: flowstage
+      description: 'Full name: ''Processing Stage''. Explanation: Current stage of the processing workflow. Data type: VARCHAR(18).
+        Possible categories: Aligned, Meshed, Final.'
+    - name: fmtver
+      description: 'Full name: ''Export Format Version''. Explanation: Version tag for exported files. Data type: CHAR(3).
+        Possible categories: 2.3, 2.7, 4.0, 1.1.'
+    ai_context:
+      value_notes: 'FlowStage (Processing Stage): A sequential classification system with defined stages: ''Raw'' (unprocessed
+        scan data), ''Aligned'' (multiple scans registered together), ''Cleaned'' (noise and artifacts removed), ''Meshed''
+        (point cloud converted to polygon mesh), and ''Textured'' (surface textures applied to mesh). Each stage represents
+        a discrete processing milestone.'
+  - name: archeology.scanqc
+    source: scanqc
+    description: null
+    fields:
+    - name: qualregistry
+      description: 'Full name: ''QC Record ID''. Explanation: Primary key for quality control records. Data type: BIGSERIAL.
+        Example: 9001.'
+    - name: arcref
+      description: 'Full name: ''Project Reference''. Explanation: Points to a project for QC. Data type: VARCHAR(10). Example:
+        ''PR7509''.'
+    - name: crewref
+      description: 'Full name: ''Operator Reference''. Explanation: Identifies the operator associated with QC. Data type:
+        CHAR(8). Example: ''OP4641''.'
+    - name: accucheck
+      description: 'Full name: ''Accuracy Assessment''. Explanation: Indicates if accuracy check was done. Data type: VARCHAR(22).
+        Possible categories: Pending, Completed, Not Required.'
+    - name: ctrlstate
+      description: 'Full name: ''Quality Control Status''. Explanation: State of QC checks. Data type: CHAR(10). Possible
+        categories: Failed, Pending.'
+    - name: valimeth
+      description: 'Full name: ''Validation Method''. Explanation: How the data was validated (automated or manual). Data
+        type: VARCHAR(18). Possible categories: Automated, Visual.'
+    - name: valistate
+      description: 'Full name: ''Validation Status''. Explanation: Final status of validation. Data type: TEXT. Possible categories:
+        Rejected, Approved.'
+    - name: archstat
+      description: 'Full name: ''Archival Status''. Explanation: Indicates if data is archived. Data type: VARCHAR(10). Possible
+        categories: Verified, Pending.'
+    - name: pubstat
+      description: 'Full name: ''Publication Status''. Explanation: Whether data is published, drafted, etc. Data type: VARCHAR(24).
+        Possible categories: Draft, Submitted.'
+    - name: copystat
+      description: 'Full name: ''Copyright Status''. Explanation: Copyright or licensing restriction. Data type: CHAR(10).
+        Possible categories: Reserved, Restricted, Open Access.'
+    - name: refmention
+      description: 'Full name: ''Data Citation''. Explanation: Reference or citation code for the data. Data type: VARCHAR(60).
+        Possible categories: Citation-8447, Citation-6197, Citation-8090, Citation-2238.'
+    - name: remark
+      description: 'Full name: ''Additional Notes''. Explanation: Any free-text remarks or comments. Data type: TEXT. Example:
+        ''Sell shoulder understand serious degree particular game.'''
+  - name: archeology.scanregistration
+    source: scanregistration
+    description: null
+    fields:
+    - name: logregistry
+      description: 'Full name: ''Registration Record ID''. Explanation: Primary key for registration logs. Data type: BIGSERIAL.
+        Example: 7001.'
+    - name: crewref
+      description: 'Full name: ''Operator Reference''. Explanation: Operator ID who performed registration. Data type: CHAR(8).
+        Example: ''OP4641''.'
+    - name: arcref
+      description: 'Full name: ''Project Reference''. Explanation: Project ID linked to registration data. Data type: VARCHAR(10).
+        Example: ''PR7509''.'
+    - name: logaccumm
+      description: 'Full name: ''Registration Accuracy (mm)''. Explanation: Accuracy of the registration in mm. Data type:
+        NUMERIC(5,3). Example: 0.84.'
+    - name: refmark
+      description: 'Full name: ''Reference Markers''. Explanation: Numeric codes for registration targets. Data type: VARCHAR(6).
+        Possible categories: 40, 31, 25, 21.'
+    - name: ctrlpts
+      description: 'Full name: ''Control Points''. Explanation: Numeric codes for control points. Data type: VARCHAR(6). Possible
+        categories: 73, 99, 6, 84.'
+    - name: logmethod
+      description: 'Full name: ''Registration Method''. Explanation: Method for aligning scans. Data type: VARCHAR(15). Possible
+        categories: Target-based, Hybrid, Automatic.'
+    - name: transform
+      description: 'Full name: ''Transformation Matrix''. Explanation: Identifier for the transform matrix used. Data type:
+        VARCHAR(15). Possible categories: Matrix-47, Matrix-113, Matrix-543.'
+    - name: errscale
+      description: 'Full name: ''Error Metrics''. Explanation: Type of error measurement. Data type: VARCHAR(20). Possible
+        categories: Cloud-to-Mesh, Cloud-to-Cloud, RMSE.'
+    - name: errvalmm
+      description: 'Full name: ''Error Value (mm)''. Explanation: Measured error in millimeters. Data type: NUMERIC(6,3).
+        Example: 6.962.'
+    ai_context:
+      value_notes: 'LogMethod (Registration Method): A categorization of alignment techniques with specific methodologies:
+        ''ICP'' (Iterative Closest Point algorithm for point cloud alignment), ''Target-based'' (alignment using physical
+        reference markers), ''Hybrid'' (combination of automatic and manual alignment), and ''SLAM'' (Simultaneous Localization
+        and Mapping for real-time registration). Each method has distinct accuracy characteristics and use cases.'
+  - name: archeology.scans
+    source: scans
+    description: null
+    fields:
+    - name: questregistry
+      description: 'Full name: ''Scan ID''. Explanation: Primary key identifying a particular scan. Data type: VARCHAR(16).
+        Example: ''ASD409481''.'
+    - name: chronotag
+      description: 'Full name: ''Scan Timestamp''. Explanation: Timestamp representing the scan date/time. Data type: TIMESTAMP.
+        If stored as a numeric like 44302.55648, it may be an Excel serial date/time (days since 1900-01-00). Example: 44302.55648.'
+    - name: arcref
+      description: 'Full name: ''Project Reference''. Explanation: Links a scan to a specific project. Data type: VARCHAR(10).
+        Example: ''PR7509''.'
+    - name: crewref
+      description: 'Full name: ''Operator Reference''. Explanation: Records which operator performed the scan. Data type:
+        CHAR(8). Example: ''OP4641''.'
+    - name: zoneref
+      description: 'Full name: ''Site Reference''. Explanation: Associates the scan with a site code. Data type: VARCHAR(12).
+        Example: ''SC9016''.'
+    - name: scancount
+      description: 'Full name: ''Number of Scans''. Explanation: Numeric count of scans in a set. Data type: SMALLINT. Example:
+        5.'
+    - name: climtune
+      description: 'Full name: ''Weather Conditions''. Explanation: Indicates the weather during scanning. Data type: VARCHAR(22).
+        Possible categories: Windy, Rainy, Cloudy, Clear.'
+    - name: huecatch
+      description: 'Full name: ''Color Capture''. Explanation: Mode of color recording. Data type: VARCHAR(10). Possible categories:
+        RGB, Grayscale, None.'
+    - name: fmtfile
+      description: 'Full name: ''File Format''. Explanation: Format in which scan data is saved. Data type: CHAR(4). Possible
+        categories: PTS, PLY, OBJ, LAS, E57.'
+    - name: gbsize
+      description: 'Full name: ''File Size (GB)''. Explanation: Size of the scan file in gigabytes. Data type: NUMERIC(5,2).
+        Example: 24.71.'
+    - name: pressratio
+      description: 'Full name: ''Compression Ratio''. Explanation: Compression level applied to scan data. Data type: NUMERIC(4,2).
+        Example: 3.22.'
+    - name: spanmin
+      description: 'Full name: ''Scan Duration (min)''. Explanation: Duration of the scanning process, in minutes. Data type:
+        NUMERIC(5,2). Example: 63.'
+  - name: archeology.scanspatial
+    source: scanspatial
+    description: null
+    fields:
+    - name: domainregistry
+      description: 'Full name: ''Spatial Record ID''. Explanation: Primary key for spatial data. Data type: BIGSERIAL. Example:
+        4001.'
+    - name: arcref
+      description: 'Full name: ''Project Reference''. Explanation: Project ID linking spatial data. Data type: VARCHAR(10).
+        Example: ''PR7509''.'
+    - name: crewref
+      description: 'Full name: ''Operator Reference''. Explanation: Operator ID for these spatial records. Data type: CHAR(8).
+        Example: ''OP4641''.'
+    - name: aream2
+      description: 'Full name: ''Surface Area (m²)''. Explanation: Calculated area in square meters. Data type: NUMERIC(8,3).
+        Example: 78.01.'
+    - name: volm3
+      description: 'Full name: ''Volume (m³)''. Explanation: Computed volume in cubic meters. Data type: NUMERIC(9,4). Example:
+        76.7.'
+    - name: boxx
+      description: 'Full name: ''Bounding Box X (m)''. Explanation: Size of bounding box along X-axis, in meters. Data type:
+        NUMERIC(8,2). Example: 40.12.'
+    - name: boxy
+      description: 'Full name: ''Bounding Box Y (m)''. Explanation: Size of bounding box along Y-axis, in meters. Data type:
+        NUMERIC(8,3). Example: 1.06.'
+    - name: boxz
+      description: 'Full name: ''Bounding Box Z (m)''. Explanation: Size of bounding box along Z-axis, in meters. Data type:
+        NUMERIC(9,2). Example: 16.41.'
+    - name: angleaz
+      description: 'Full name: ''Orientation (degrees)''. Explanation: Azimuth or rotation angle around vertical axis. Data
+        type: REAL. Example: 342.4.'
+    - name: angletilt
+      description: 'Full name: ''Tilt Angle (degrees)''. Explanation: Inclination angle from horizontal. Data type: DOUBLE
+        PRECISION. Example: 23.9.'
+    - name: groundspan
+      description: 'Full name: ''Ground Sampling Distance (mm)''. Explanation: Effective resolution on the ground, in mm.
+        Data type: NUMERIC(6,3). Example: 4.13.'
+  - name: archeology.sites
+    source: sites
+    description: null
+    fields:
+    - name: zoneregistry
+      description: 'Full name: ''Site Code''. Explanation: Primary key for a site. Data type: VARCHAR(12). Example: ''SC9016''.'
+    - name: zonelabel
+      description: 'Full name: ''Site Name''. Explanation: Descriptive name or label for the site. Data type: TEXT. Example:
+        ''Site-North Alexanderville''.'
+    - name: digunit
+      description: 'Full name: ''Excavation Unit''. Explanation: Designation of a specific trench or unit. Data type: VARCHAR(8).
+        Example: ''Unit-C9''.'
+    - name: gridtrace
+      description: 'Full name: ''Grid Reference''. Explanation: Grid or coordinate notation for the site location. Data type:
+        VARCHAR(12). Example: ''S29-E8''.'
+    - name: geox
+      description: 'Full name: ''Latitude''. Explanation: Geographic latitude in decimal degrees. Data type: NUMERIC(8,5).
+        Example: -9.60213.'
+    - name: geoy
+      description: 'Full name: ''Longitude''. Explanation: Geographic longitude in decimal degrees. Data type: NUMERIC(8,5).
+        Example: -2.75641.'
+    - name: heightm
+      description: 'Full name: ''Altitude (m)''. Explanation: Elevation above sea level, in meters. Data type: NUMERIC(7,1).
+        Example: 4391.4.'
+    - name: depthc
+      description: 'Full name: ''Depth (cm)''. Explanation: Depth measurement in centimeters. Data type: NUMERIC(7,1). Example:
+        329.9.'
+    - name: phasefactor
+      description: 'Full name: ''Cultural/Historical Period''. Explanation: Indicates the archaeological or historical phase.
+        Data type: VARCHAR(25). Possible categories: Iron Age, Medieval, Classical, Bronze Age.'
+    - name: guessdate
+      description: 'Full name: ''Estimated Date''. Explanation: Approximate or labeled date (BCE/CE). Data type: VARCHAR(20).
+        Possible categories: -2929 BCE, 1335 BCE, -4985 BCE, -3387 BCE.'
+    - name: typesite
+      description: 'Full name: ''Site Type''. Explanation: Classification of the site. Data type: VARCHAR(25). Possible categories:
+        Burial, Industrial, Military, Settlement, Religious.'
+    - name: presstat
+      description: 'Full name: ''Preservation Status''. Explanation: Condition of preservation at the site. Data type: VARCHAR(25).
+        Possible categories: Excellent, Fair, Critical, Good, Poor.'
+    - name: guardhint
+      description: 'Full name: ''Weather Protection''. Explanation: Indicates if the site is protected from weather. Data
+        type: CHAR(5). Possible categories: None, Temporary.'
+    - name: entrystat
+      description: 'Full name: ''Site Access Status''. Explanation: Access restrictions or availability of the site. Data
+        type: VARCHAR(8). Possible categories: Closed, Restricted, Open.'
+    - name: saferank
+      description: 'Full name: ''Security Level''. Explanation: Level of security or safety at the site. Data type: VARCHAR(15).
+        Possible categories: Minimal, High, Standard.'
+    - name: insurstat
+      description: 'Full name: ''Insurance Status''. Explanation: Whether the site is insured, pending, or expired. Data type:
+        VARCHAR(15). Possible categories: Expired, Pending.'
+    - name: riskeval
+      description: 'Full name: ''Risk Assessment Status''. Explanation: Status of risk evaluation for the site. Data type:
+        TEXT. Possible categories: Required, Completed, Pending.'
+    - name: healtheval
+      description: 'Full name: ''Health and Safety Status''. Explanation: Indicates health/safety approvals. Data type: VARCHAR(12).
+        Possible categories: Approved, Review, Pending.'
+    - name: envhaz
+      description: 'Full name: ''Environmental Risk''. Explanation: Rating of environmental hazards. Data type: CHAR(6). Possible
+        categories: Low, Medium, High.'
+    ai_context:
+      value_notes: 'PhaseFactor (Cultural Period): Classifies archaeological sites into standardized chronological/cultural
+        periods. Values like ''Neolithic'' (10,000-4,500 BCE), ''Bronze Age'' (3,300-1,200 BCE), ''Roman'' (27 BCE-476 CE),
+        or ''Medieval'' (476-1453 CE) determine applicable research methodologies, conservation approaches, and contextual
+        interpretation frameworks.
+
+        GuessDate (Estimated Dating): Values like ''3500-3000 BCE'', ''1st c. CE'', or ''ca. 1450 CE'' represent estimated
+        chronological placement based on excavation findings. Precision varies from specific years to century-level estimates
+        depending on available evidence and dating methodologies employed.'
+  metrics:
+  - name: scan_resolution_index
+    description: A sophisticated compound index measuring the overall resolution quality of a scan based on resolution and
+      point density.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SRI = \frac{\log_{10}(ScanResolMm \times 10^3)}{\log_{10}(PointDense)} \times 5, \text{ where lower values
+          indicate higher quality resolution and more balanced scanning parameters.}
+    ai_context:
+      synonyms:
+      - Scan Resolution Index
+      - SRI
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: scan_coverage_effectiveness
+    description: Measures how effectively a scan covers its target area considering both coverage percentage and overlap redundancy.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SCE = CoverPct \times \left(1 + \frac{LapPct}{100} \times \left(1 - \frac{CoverPct}{100}\right)\right),
+          \text{ where higher values indicate more effective coverage with appropriate overlap.}
+    ai_context:
+      synonyms:
+      - Scan Coverage Effectiveness
+      - SCE
+    x_sla:
+      kb_id: 1
+      depends_on: []
+      depends_on_concepts: []
+  - name: point_cloud_density_ratio
+    description: Evaluates the relationship between total points and cloud density, used to assess scan efficiency and data
+      distribution.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PCDR = \frac{TotalPts}{CloudDense \times AreaM2}, \text{ where higher values suggest more efficient and
+          spatially consistent scanning techniques.}
+    ai_context:
+      synonyms:
+      - Point Cloud Density Ratio
+      - PCDR
+    x_sla:
+      kb_id: 2
+      depends_on: []
+      depends_on_concepts: []
+  - name: scan_quality_score
+    description: Comprehensive quality metric combining resolution, coverage, and noise factors with weighted importance.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SQS = \left(\frac{10}{SRI}\right)^{1.5} \times \left(\frac{SCE}{100}\right) \times \left(1 - \frac{NoiseDb}{30}\right)^2,
+          \text{ where higher values indicate exponentially better overall scan quality with emphasis on resolution.}
+    ai_context:
+      synonyms:
+      - Scan Quality Score
+      - SQS
+    x_sla:
+      kb_id: 3
+      depends_on:
+      - archeology.scan_coverage_effectiveness
+      - archeology.scan_resolution_index
+      depends_on_concepts: []
+  - name: mesh_complexity_ratio
+    description: Measures the topological complexity of a mesh relative to its resolution, helping identify overly complex
+      or simplified archaeological models.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MCR = \frac{FacetFaces}{FacetVerts \times FacetResMm^2} \times 10^3, \text{ where higher values indicate
+          more complex meshes for a given resolution, capturing finer archaeological details.}
+    ai_context:
+      synonyms:
+      - Mesh Complexity Ratio
+      - MCR
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts: []
+  - name: texture_density_index
+    description: Evaluates the pixel density of textures relative to mesh resolution for assessing surface detail preservation.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TDI = \frac{TexPix}{\sqrt{FacetFaces} \times FacetResMm} \times 10^{-2}, \text{ where higher values indicate
+          more detailed textures relative to geometric complexity.}
+    ai_context:
+      synonyms:
+      - Texture Density Index
+      - TDI
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: model_fidelity_score
+    description: Combines mesh complexity, texture quality, and geometric accuracy to assess overall 3D model fidelity for
+      archaeological analysis.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MFS = MCR \times \left(\frac{TDI}{10}\right) \times \left(1 + \exp\left(-GeomDeltaMm\right)\right), \text{
+          where higher values indicate more accurate and detailed models with appropriate complexity.}
+    ai_context:
+      synonyms:
+      - Model Fidelity Score
+      - MFS
+    x_sla:
+      kb_id: 6
+      depends_on:
+      - archeology.mesh_complexity_ratio
+      - archeology.texture_density_index
+      depends_on_concepts: []
+  - name: environmental_suitability_index
+    description: Evaluates how suitable environmental conditions were for scanning operations using weighted parameters.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ESI = 100 - 2.5 \times \left|AmbicTemp - 20\right| - \left|\frac{HumePct - 50}{2}\right|^{1.5} - \frac{600}{IllumeLux
+          + 100}, \text{ where higher values indicate more ideal scanning conditions adjusted for relative importance.}
+    ai_context:
+      synonyms:
+      - Environmental Suitability Index
+      - ESI
+    x_sla:
+      kb_id: 7
+      depends_on: []
+      depends_on_concepts: []
+  - name: processing_efficiency_ratio
+    description: Measures the efficiency of scan processing by comparing processing time to data complexity and size.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PER = \frac{GBSize \times \log_{10}(TotalPts)}{FlowHrs \times (ProcCPU + ProcGPU)/200}, \text{ where higher
+          values indicate more efficient processing relative to data complexity.}
+    ai_context:
+      synonyms:
+      - Processing Efficiency Ratio
+      - PER
+    x_sla:
+      kb_id: 8
+      depends_on: []
+      depends_on_concepts: []
+  - name: archaeological_documentation_completeness
+    description: Comprehensive score for how completely a site has been documented through scanning with weighted importance
+      factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ADC = \left(SQS \times 0.4\right) + \left(MFS \times 0.4\right) + \left(SCE \times 0.2\right) - 5 \times
+          \sqrt{\frac{NoiseDb}{10}}, \text{ where higher values indicate more complete documentation with multiple quality
+          factors.}
+    ai_context:
+      synonyms:
+      - Archaeological Documentation Completeness
+      - ADC
+    x_sla:
+      kb_id: 9
+      depends_on:
+      - archeology.model_fidelity_score
+      - archeology.scan_coverage_effectiveness
+      - archeology.scan_quality_score
+      depends_on_concepts: []
+  - name: scan_time_efficiency
+    description: Measures how efficiently scanning time was used relative to data quality and completeness metrics.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: STE = \frac{SQS \times \sqrt{CoverPct}}{SpanMin \times \sqrt{ScanCount}}, \text{ where SQS is the Scan
+          Quality Score and higher STE values indicate more efficient use of scanning time relative to coverage achieved.}
+    ai_context:
+      synonyms:
+      - Scan Time Efficiency
+      - STE
+    x_sla:
+      kb_id: 30
+      depends_on:
+      - archeology.scan_quality_score
+      depends_on_concepts: []
+  - name: environmental_impact_factor
+    description: Quantifies how environmental conditions affected scan quality using statistical correlation analysis.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EIF = \frac{SQS}{\text{ESI} + 10} \times 100, \text{ where SQS is the Scan Quality Score and ESI is the
+          Environmental Suitability Index. Values closer to 100 indicate minimal environmental interference with data acquisition.}
+    ai_context:
+      synonyms:
+      - Environmental Impact Factor
+      - EIF
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - archeology.environmental_suitability_index
+      - archeology.scan_quality_score
+      depends_on_concepts: []
+  - name: feature_extraction_efficiency
+    description: Measures the efficiency of feature identification in scan data relative to point cloud density and complexity.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: FEE = \frac{TraitCount + ArtiCount}{PCDR \times \sqrt{CloudDense}} \times 10^3, \text{ where PCDR is the
+          Point Cloud Density Ratio and higher values indicate more effective feature extraction from point cloud data relative
+          to spatial distribution efficiency.}
+    ai_context:
+      synonyms:
+      - Feature Extraction Efficiency
+      - FEE
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - archeology.point_cloud_density_ratio
+      depends_on_concepts: []
+  - name: registration_accuracy_ratio
+    description: Evaluates registration accuracy relative to scan resolution using propagation of uncertainty principles.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RAR = \frac{ScanResolMm}{LogAccuMm \times \sqrt{1 + \frac{ErrValMm}{LogAccuMm}}}, \text{ where values
+          > 1 indicate registration accuracy exceeds scan resolution, a desirable outcome for precise spatial analysis.}
+    ai_context:
+      synonyms:
+      - Registration Accuracy Ratio
+      - RAR
+    x_sla:
+      kb_id: 33
+      depends_on: []
+      depends_on_concepts: []
+  - name: spatial_density_index
+    description: Assesses point cloud density relative to site dimensions for spatial sampling adequacy.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SDI = \frac{TotalPts}{AreaM2 \times 10^4} \times \left(\frac{PointDense}{CloudDense}\right)^{0.5}
+    ai_context:
+      synonyms:
+      - Spatial Density Index
+      - SDI
+    x_sla:
+      kb_id: 34
+      depends_on: []
+      depends_on_concepts: []
+  - name: conservation_priority_index
+    description: Quantifies the urgency of conservation efforts based on site condition, historical significance and structural
+      stability.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CPI = \begin{cases} 100 - PS + AF \times \left(1 + \frac{TS}{10}\right), & \text{if in a Degradation Risk
+          Zone} \\ 50 - PS + AF \times \left(1 + \frac{TS}{20}\right), & \text{otherwise} \end{cases}, \text{ where PS is
+          0-100 based on PresStat condition ('Excellent'=10, 'Good'=30, 'Fair'=50, 'Poor'=70, 'Critical'=90), AF is approximate
+          age in millennia derived from GuessDate, and TS is 0-10 based on TypeSite rarity.}
+    ai_context:
+      synonyms:
+      - Conservation Priority Index
+      - CPI
+    x_sla:
+      kb_id: 35
+      depends_on: []
+      depends_on_concepts:
+      - Degradation Risk Zone
+      - GuessDate (Estimated Dating)
+  - name: mesh_to_point_ratio
+    description: Evaluates the efficiency of mesh generation from point cloud data for optimal decimation determination.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MPR = \frac{FacetVerts}{TotalPts} \times 100 \times \left(\frac{MCR}{10}\right)^{0.3}, \text{ where MCR
+          is the Mesh Complexity Ratio and values around 25-30 indicate optimal decimation for archaeological purposes with
+          appropriate feature preservation.}
+    ai_context:
+      synonyms:
+      - Mesh-to-Point Ratio
+      - MPR
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - archeology.mesh_complexity_ratio
+      depends_on_concepts: []
+  - name: processing_resource_utilization
+    description: Measures the efficiency of computing resource utilization during scan processing relative to data complexity.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PRU = \frac{FlowHrs \times (ProcCPU + ProcGPU) / 2}{GBSize \times 10 \times \log_{10}(FacetVerts + 10^4)},
+          \text{ where lower values indicate more efficient use of computing resources relative to mesh complexity.}
+    ai_context:
+      synonyms:
+      - Processing Resource Utilization
+      - PRU
+    x_sla:
+      kb_id: 37
+      depends_on: []
+      depends_on_concepts: []
+  - name: digital_preservation_quality
+    description: Comprehensive metric for evaluating digital preservation quality for archaeological sites with weighted quality
+      factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: DPQ = (0.3 \times ADC) + (0.3 \times MFS) + (0.2 \times RAR) + (0.2 \times SCE) - 2 \times \sqrt{\frac{ErrValMm}{ScanResolMm}},
+          \text{ where ADC is Archaeological Documentation Completeness, MFS is Model Fidelity Score, RAR is Registration
+          Accuracy Ratio, and SCE is Scan Coverage Effectiveness.}
+    ai_context:
+      synonyms:
+      - Digital Preservation Quality
+      - DPQ
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - archeology.archaeological_documentation_completeness
+      - archeology.model_fidelity_score
+      - archeology.registration_accuracy_ratio
+      - archeology.scan_coverage_effectiveness
+      depends_on_concepts: []
+  - name: equipment_effectiveness_ratio
+    description: Evaluates how effectively equipment was utilized based on power consumption and scan quality relative to
+      equipment capability.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EER = \frac{SQS \times EquipStatus\_value}{PowerLevel \times (101 - EquipAge\_days) / 365} \times 25,
+          \text{ where SQS is the Scan Quality Score, EquipStatus_value is 1.0 for 'Excellent' to 0.2 for 'Poor', and EquipAge_days
+          is days since EquipTune, with higher values indicating more efficient use of equipment relative to condition.}
+    ai_context:
+      synonyms:
+      - Equipment Effectiveness Ratio
+      - EER
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - archeology.scan_quality_score
+      depends_on_concepts: []

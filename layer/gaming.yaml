@@ -1,0 +1,845 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: gaming
+  description: LiveSQLBench-Base-Lite database 'gaming' (SQLite).
+  ai_context:
+    concepts: 'Premium Gaming Mouse: A mouse with SPI > 7.5, DpiRes ≥ 16000, PollRateHz ≥ 1000, and CI > 8.0, offering exceptional
+      precision and comfort for competitive gaming scenarios.
+
+      Tournament-Ready Keyboard: A keyboard with IRS > 8.5, ClkLat < 1.0ms, PollRateHz ≥ 1000, and SPR > 8.0, ensuring minimal
+      input latency and consistent actuation during high-pressure competitive scenarios.
+
+      Audiophile Gaming Headset: A headset with AQI > 8.0, FreqResp covering at least ''10Hz-22kHz'', ThdPct < 0.5%, and NoiseIsoDb
+      > 15, delivering exceptional sound clarity, detail, and isolation for immersive gaming experiences.
+
+      Extended Battery Life Device: A device with BER > 7.5, BattLifeH > 30, QChgFlag = true, and PwrIdleMw < 100, enabling
+      marathon gaming sessions with minimal charging interruptions.
+
+      Professional Esports Controller: A controller with IRS > 8.0, JoyPrec > 9.0, DriftRes > 9.5, TrigRes ≥ 5, and HapStr
+      > 8, offering precise inputs and reliable performance required for competitive play at the highest level.
+
+      Streaming-Optimized Device: A device with MicSenseDb < -45, MicFreqResp covering at least ''50Hz-18kHz'', McRespTime
+      < 1.0, and ProfCount ≥ 5, allowing streamers to capture high-quality audio while maintaining flexible device configurations.
+
+      Competitive-Grade Durability: A device with DS > 8.5, UsbConnDur > 15000, DropHtM > 1.5, and GripDur > 1000, designed
+      to withstand the rigors of frequent transport and intensive use during tournament environments.
+
+      Minimal Input Latency: A device with InpLagMs < 1.0, PollRateHz ≥ 1000, LatMs < 2.0, and ClkLat < 0.8, providing almost
+      instantaneous input recognition critical for competitive FPS and fighting games.
+
+      Premium Wireless Solution: A device with WPR > 9.0, ConnType = ''Wireless 2.4GHz'', LatMs < 2.5, and BattLifeH > 24,
+      eliminating common wireless drawbacks while maintaining the convenience of cable-free operation.
+
+      Full-Featured Gaming Setup: A collection of devices where the average GDVI > 8.5 across at least three different device
+      categories (Mouse, Keyboard, Headset, etc.), providing a complete and cohesive premium gaming experience.
+
+      Tournament Standard Device: A device that meets the CGPI > 8.0, LatMs < 2.0, PollRateHz ≥ 1000, and WlLatVar < 1.0 if
+      wireless, supporting the precision and reliability demands of tournament play with consistent performance across extended
+      match durations.
+
+      Ergonomic Excellence Certification: A device with ESF > 8.5, ErgoRate > 8, CI > 8.5, and at least one specialized ergonomic
+      feature (WristFlag = true or PalmAngle between 10-20°), designed to maintain player comfort and prevent strain during
+      marathon gaming sessions.
+
+      Professional Multi-Genre Setup: A device or device set with GVS > 8.5, ProfCount ≥ 4, and CGPI > 7.5, providing the
+      adaptability and precision required by players who compete across FPS, MOBA, RTS, and other competitive genres.
+
+      Ultra-Responsive Gaming Device: A device with IRS > 9.0, RAI > 8.5, LatMs < 1.0, and ClkLat < 0.5, delivering near-instantaneous
+      input recognition essential for competitive gaming at the highest levels where milliseconds determine outcomes.
+
+      Premium Immersive Experience Device: A device with IEC > 8.0, AQI > 7.5, HFQ > 8.0 if applicable, and RIQ > 7.0 if featuring
+      lighting, designed to maximize player immersion in atmospheric and narrative-driven games.
+
+      Extended Tournament Ready Wireless: A wireless device with WPE > 8.5, BER > 7.0, BattLifeH > 40, and LatMs < 2.5, providing
+      reliable, tournament-grade performance throughout extended competition days without requiring recharging or experiencing
+      degraded responsiveness.
+
+      Professional-Grade Control Consistency: A device with RAI > 8.5, SwtchCons > 9.0, JoyPrec > 9.0 (if applicable), and
+      DriftRes > 9.0 (if featuring analog sticks), delivering the precise, predictable input response professional players
+      rely on for muscle memory development and consistent performance across practice and tournament environments.
+
+      Ultra-Durable Tournament Device: A device with PER > 9.0, DS > 8.5, UsbConnDur > 20000, and at least one premium durability
+      feature (DropHtM > 2.0 or WaterRes containing ''IPX7'' or higher), engineered to maintain performance integrity despite
+      frequent transportation, setup/teardown cycles, and competition intensity.
+
+      Pro-Player Performance Certified: A device with PAR > 8.5, CGPI > 8.0, and specialized features matching competitive
+      requirements for at least two major esports titles, representing equipment that has proven its performance capabilities
+      in professional tournament environments.
+
+      Elite Gaming Ecosystem: A multi-device setup where each component achieves VPI > 8.5, with an average GDVI > 9.0 across
+      at least three different device categories, providing seamless integration and consistent high performance across all
+      player-game interaction points to maximize competitive advantage.
+
+      Battery Efficiency Classification: A classification system that segments wireless gaming devices into four efficiency
+      categories: ''Excellent Efficiency'' (BER > 7.5) indicating marathon gaming capability, ''Good Efficiency'' (BER between
+      5.0 and 7.5) for extended gaming sessions, ''Average Efficiency'' (BER between 2.5 and 4.9) suitable for regular gameplay,
+      and ''Poor Efficiency'' (BER < 2.5) requiring frequent recharging, providing standardized comparison metrics across
+      different gaming peripherals.
+
+      RGB Quality Classification: A classification system that segments gaming devices into four RGB quality categories: ''Premium
+      RGB Implementation'' (RIQ > 8.0) indicating exceptional color accuracy and customization capabilities, ''High-Quality
+      RGB'' (RIQ between 6.0 and 8.0) for advanced lighting effects with good color reproduction, ''Standard RGB'' (RIQ between
+      3.0 and 5.9) suitable for basic customization needs, and ''Basic RGB'' (RIQ < 3.0) offering limited lighting features,
+      providing standardized comparison metrics for RGB lighting quality across gaming peripherals.
+
+      Subpar Audio Device Identification: Audio devices with one or more critical quality deficiencies: AQI score of 8.0 or
+      lower, total harmonic distortion (ThdPct) of 0.5% or higher, noise isolation (NoiseIsoDb) of 15dB or lower, or frequency
+      response not covering the full 10Hz-22kHz range required for immersive gaming audio experiences. These devices are candidates
+      for improvement or reclassification to non-audiophile product categories.'
+  datasets:
+  - name: gaming.audioandmedia
+    source: audioandmedia
+    description: null
+    fields:
+    - name: audregistry
+      description: A VARCHAR(20) primary key uniquely identifying the audio/media properties record.
+    - name: auddevref
+      description: A VARCHAR(20) foreign key referencing DeviceIdentity(DevRegistry), linking these audio/media specs to a
+        device.
+    - name: audperfref
+      description: A VARCHAR(20) foreign key referencing Performance(PerfRegistry), associating audio/media data with performance
+        metrics.
+    - name: sndleveldb
+      description: A NUMERIC(4,1) measuring sound output level in decibels from the device.
+    - name: sndsig
+      description: A VARCHAR(30) describing the sound signature (e.g., Silent, Thocky, Clicky, Linear).
+    - name: noiseisodb
+      description: A SMALLINT for how many dB of noise isolation the device provides.
+    - name: audlatms
+      description: A NUMERIC(4,1) capturing audio latency (in ms) from signal to output.
+    - name: micsensedb
+      description: A NUMERIC(5,2) measuring microphone sensitivity in dB (e.g., dBV).
+    - name: micfreqresp
+      description: A VARCHAR(50) specifying the microphone frequency response range (e.g., 20Hz–20kHz).
+    - name: spkimpohm
+      description: A SMALLINT indicating the speaker or driver impedance in ohms.
+    - name: spksensedb
+      description: A SMALLINT specifying speaker sensitivity in decibels (dB SPL @ 1kHz).
+    - name: thdpct
+      description: A NUMERIC(3,2) for total harmonic distortion (THD) as a percentage.
+    - name: freqresp
+      description: A VARCHAR(50) describing the device’s frequency response specification (e.g., 20Hz–20kHz).
+    - name: drvszmm
+      description: A SMALLINT measuring the diameter (in mm) of the speaker or audio driver.
+    - name: surrsnd
+      description: A VARCHAR(30) naming any surround sound technology (e.g., Stereo, 5.1, 7.1).
+    - name: eqcount
+      description: A SMALLINT counting available EQ profiles or presets.
+    - name: micmon
+      description: A BOOLEAN indicating if mic monitoring (sidetone) is supported.
+    - name: noisecanc
+      description: An enum (NoiseCanc_enum) denoting the noise cancellation type (None, Passive, Active).
+    - name: btversion
+      description: A VARCHAR(35) referencing Bluetooth version (e.g., 4.0, 5.0, 5.1, 5.2) if applicable.
+    - name: btrangem
+      description: A SMALLINT specifying typical Bluetooth range in meters.
+    - name: btlatms
+      description: A NUMERIC(5,2) measuring Bluetooth audio latency (in ms).
+    - name: multidev
+      description: A BOOLEAN stating whether the device can connect to multiple endpoints simultaneously.
+    - name: autoslpmin
+      description: A SMALLINT specifying how many minutes pass before the device goes into auto-sleep mode.
+    - name: wakems
+      description: A NUMERIC(5,1) representing how many milliseconds it takes for the device to wake from sleep.
+    ai_context:
+      value_notes: 'ThdPct (Total Harmonic Distortion): Measured as a percentage, representing audio signal distortion at
+        high volumes. Values below 0.1% indicate audiophile-grade reproduction with imperceptible distortion, 0.1-0.5% represents
+        excellent gaming audio quality, 0.5-1.0% is acceptable for most gaming scenarios, while values above 1.0% may produce
+        noticeable distortion during intense gaming sequences.'
+  - name: gaming.deviceidentity
+    source: deviceidentity
+    description: null
+    fields:
+    - name: devregistry
+      description: A VARCHAR(20) primary key uniquely identifying the device identity record.
+    - name: devsessionref
+      description: A VARCHAR(20) foreign key referencing TestSessions(SessionRegistry), linking the device to its test session.
+    - name: makername
+      description: A VARCHAR(50) naming the manufacturer or brand of the device.
+    - name: modnum
+      description: A VARCHAR(50) specifying the model name or number of the device.
+    - name: fwver
+      description: A VARCHAR(50) denoting the firmware version running on the device.
+    - name: conntype
+      description: A VARCHAR(35) indicating how the device connects (e.g., Wireless 2.4GHz, Wired, Bluetooth, Hybrid).
+    - name: wlrangem
+      description: A NUMERIC(4,1) measuring the device’s wireless range in meters (if applicable).
+    - name: wlinterf
+      description: A VARCHAR(35) describing interference or constraints on the wireless connection (e.g., Low, High, Medium).
+    - name: wlchanhop
+      description: A BOOLEAN stating if the device automatically hops channels to avoid interference.
+    - name: wllatvar
+      description: A NUMERIC(4,2) capturing variation in wireless latency (e.g., standard deviation).
+    - name: pwridlemw
+      description: An INTEGER specifying power consumption (in mW) when the device is idle.
+    - name: pwractmw
+      description: An INTEGER indicating power consumption (in mW) under active usage.
+    - name: pwrrgbmw
+      description: An INTEGER showing additional power draw (in mW) attributed to any RGB lighting.
+    - name: brdmemmb
+      description: A SMALLINT for onboard memory size (in MB) for storing profiles/macros.
+    - name: profcount
+      description: A SMALLINT specifying how many user profiles can be stored on the device.
+    - name: mcresptime
+      description: A NUMERIC(4,2) measuring the microcontroller’s response time (in ms) to inputs.
+    - name: mcexecspeed
+      description: A NUMERIC(4,2) describing microcontroller execution speed or frequency (possibly in MHz).
+    - name: mctimacc
+      description: A NUMERIC(5,2) representing microcontroller timing accuracy (in percent or a relevant unit).
+    - name: dpires
+      description: An INTEGER for the sensor’s primary DPI resolution.
+    - name: dpisteps
+      description: A SMALLINT listing how many DPI step increments the device supports.
+    - name: senstype
+      description: A VARCHAR(50) describing the sensor type (e.g., PMW3389, Optical, Laser, PAW3399).
+    - name: sensres
+      description: An INTEGER indicating a secondary sensor resolution or specification (if distinct from DPI).
+    ai_context:
+      value_notes: 'DpiRes (DPI Resolution): Measured in dots per inch, representing sensor tracking precision. Values around
+        800-1600 are typically used by professional FPS players for precision, while 12000+ allows for extremely fast cursor
+        movement with minimal physical motion, beneficial for MOBAs and strategy games that require covering large screen
+        areas quickly.
+
+        BrdMemMB (Onboard Memory): Measured in megabytes, representing storage for device configurations. Values of 1MB typically
+        store 1-3 basic profiles with limited macros, 4-8MB allows for 5+ detailed profiles with complex macros and lighting
+        effects, while 16MB+ enables tournament players to store numerous game-specific configurations with extensive customization
+        independent of software.'
+  - name: gaming.interactionandcontrol
+    source: interactionandcontrol
+    description: null
+    fields:
+    - name: interactregistry
+      description: A VARCHAR(20) primary key uniquely identifying each interaction/control record.
+    - name: interactphysref
+      description: A VARCHAR(20) foreign key referencing PhysicalDurability(PhysRegistry), linking control features to the
+        physical build.
+    - name: interactdevref
+      description: A VARCHAR(20) foreign key referencing DeviceIdentity(DevRegistry), connecting input/interactivity data
+        to a specific device.
+    - name: amblight
+      description: A BOOLEAN showing whether ambient light sensors are present and used for adaptive brightness.
+    - name: tempsense
+      description: A BOOLEAN indicating if the device has a temperature sensor to track environmental or internal heat.
+    - name: accelsense
+      description: A BOOLEAN stating if accelerometers are included for motion detection.
+    - name: gyrosense
+      description: A BOOLEAN indicating the presence of gyroscopes for orientation or tilt detection.
+    - name: hapfeed
+      description: A VARCHAR(30) describing the haptic feedback system (e.g., Basic, Advanced).
+    - name: hapstr
+      description: A SMALLINT representing the maximum intensity or strength of the haptic feedback.
+    - name: vibmodes
+      description: A SMALLINT counting how many vibration patterns or modes are available.
+    - name: forcefeed
+      description: A VARCHAR(35) naming the force feedback type or system (e.g., Advanced, Basic).
+    - name: trigres
+      description: A SMALLINT for trigger resistance levels or steps (on controllers with adaptive triggers).
+    - name: trigtravmm
+      description: A NUMERIC(3,1) describing trigger travel distance in millimeters.
+    - name: joydead
+      description: A NUMERIC(4,2) specifying the joystick dead zone (as a ratio or percentage).
+    - name: joyprec
+      description: A NUMERIC(4,1) measuring joystick precision or resolution (e.g., in a scale from 0-100).
+    - name: btnspcmm
+      description: A NUMERIC(4,1) indicating spacing (in mm) between buttons (e.g., on a controller face).
+    - name: btnszmm
+      description: A NUMERIC(4,1) describing the physical size (in mm) of face buttons or triggers.
+    - name: dpadvar
+      description: A VARCHAR(30) naming the D-pad style/type (e.g., Hybrid, Standard, Floating).
+    - name: dpadacc
+      description: A NUMERIC(4,1) measuring D-pad accuracy on a scale or in a test metric.
+    - name: astickvar
+      description: A VARCHAR(30) describing the analog stick construction/type (e.g., Standard, Magnetic, Hall Effect).
+    - name: driftres
+      description: A NUMERIC(4,1) reflecting drift resistance or detection in the analog stick, measured on a scale or percentage.
+    ai_context:
+      value_notes: 'DriftRes (Drift Resistance): Rated on a scale of 1-10, where values below 5 indicate susceptibility to
+        developing drift over time, 6-8 represents good resistance to drift under normal use conditions, and 9-10 indicates
+        premium Hall Effect or magnetic sensing technologies specifically designed to eliminate drift entirely throughout
+        the controller''s lifespan.'
+  - name: gaming.mechanical
+    source: mechanical
+    description: null
+    fields:
+    - name: mechregistry
+      description: A VARCHAR(20) primary key uniquely identifying the mechanical properties record.
+    - name: mechperfref
+      description: A VARCHAR(20) foreign key referencing Performance(PerfRegistry), linking mechanical specs to performance
+        metrics.
+    - name: mechdevref
+      description: A VARCHAR(20) foreign key referencing DeviceIdentity(DevRegistry), associating mechanical data with a specific
+        device.
+    - name: keyforceg
+      description: A NUMERIC(5,2) describing actuation force (in grams) for keys or switches.
+    - name: keytravmm
+      description: A NUMERIC(3,1) showing total travel distance (in mm) for keys or buttons.
+    - name: swtchvar
+      description: A VARCHAR(40) naming the specific switch variant (e.g., Membrane, Mechanical, Optical, Magnetic).
+    - name: swtchdur
+      description: A BIGINT indicating the rated switch durability (e.g., total actuations).
+    - name: ghostkeys
+      description: A SMALLINT counting how many keys might exhibit ‘ghosting’ if pressed simultaneously.
+    - name: keyrollo
+      description: A VARCHAR(35) describing the rollover spec (e.g., 2KRO, 6KRO, NKRO).
+    - name: swtchcons
+      description: A NUMERIC(4,1) measuring the consistency in switch actuation force or performance.
+    - name: ghosteff
+      description: A NUMERIC(4,1) quantifying the effective impact of ghosting (on a scale or percentage).
+    - name: keychatter
+      description: A NUMERIC(3,2) indicating key chatter or bounce (in ms or a relative measure).
+    - name: actpointmm
+      description: A NUMERIC(3,1) showing at what point (in mm) the key actuates from the top of its travel.
+    - name: respointmm
+      description: A NUMERIC(3,1) specifying the reset point (in mm) where the switch deactivates on release.
+    - name: tacbumpmm
+      description: A NUMERIC(3,1) measuring the tactile bump position (in mm) in a tactile switch.
+    - name: tottravmm
+      description: A NUMERIC(3,1) for the total travel distance (in mm) if fully bottomed out.
+    - name: stabrattle
+      description: An enum (StabRattle_enum) indicating stabilizer rattle level (None, Minimal, Moderate).
+    - name: stabtype
+      description: A VARCHAR(30) naming the stabilizer type (e.g., PCB Mount, Screw-in, Plate Mount).
+    - name: capthkmm
+      description: A NUMERIC(3,1) for the keycap thickness (in mm).
+    - name: capmat
+      description: A VARCHAR(35) specifying the keycap material (ABS, PBT, etc.).
+    - name: caplegmeth
+      description: A VARCHAR(40) describing how the legends are applied (e.g., Double Shot, Dye Sub, Laser Etched).
+    - name: kbdangle
+      description: A SMALLINT indicating the built-in keyboard angle or tilt (in degrees).
+    - name: wristflag
+      description: A BOOLEAN stating whether a wrist rest is integrated or included.
+    - name: palmangle
+      description: A SMALLINT measuring the palm rest angle (in degrees), if applicable.
+    - name: ergorate
+      description: A SMALLINT providing an ergonomic rating (on a defined scale).
+    ai_context:
+      value_notes: 'SwtchDur (Switch Durability): Measured in actuation cycles before failure. Values around 20 million indicate
+        consumer-grade mechanical switches, 50 million represent premium mechanical switches for enthusiasts, and 100+ million
+        typically denote optical or magnetic switches designed for extended competitive use with minimal degradation over
+        time.
+
+        ErgoRate (Ergonomic Rating): Rated on a scale of 1-10, where 1-3 indicates basic designs prioritizing aesthetics over
+        comfort, 4-6 represents good ergonomics for average gaming sessions, 7-8 denotes devices designed for extended comfort,
+        and 9-10 indicates specialized ergonomic designs preventing repetitive strain injuries during marathon sessions.'
+  - name: gaming.performance
+    source: performance
+    description: null
+    fields:
+    - name: perfregistry
+      description: A VARCHAR(20) primary key uniquely identifying each performance record.
+    - name: perfsessionref
+      description: A VARCHAR(20) foreign key referencing TestSessions(SessionRegistry) to link performance metrics to a specific
+        session.
+    - name: accelmax
+      description: A SMALLINT indicating the maximum acceleration (in G or m/s²) the device sensor can handle.
+    - name: speedips
+      description: A SMALLINT for maximum tracking speed in inches per second (IPS) for pointing devices.
+    - name: liftdistmm
+      description: A NUMERIC(3,1) describing the lift-off distance in millimeters, often relevant for mouse sensors.
+    - name: angsnap
+      description: A BOOLEAN stating whether angle snapping (prediction or correction) is enabled.
+    - name: btntens
+      description: An enum (BtnTens_enum) describing button tension (Light, Medium, or Heavy).
+    - name: clklat
+      description: A NUMERIC(3,2) measuring click latency (in ms) from actuation to system registration.
+    - name: clkdur
+      description: A BIGINT noting the rated click durability (e.g., number of clicks before failure).
+    - name: screnctyp
+      description: An enum (ScrollEncoder_enum) for the scroll wheel mechanism type (Mechanical, Optical, Magnetic).
+    - name: scrsteps
+      description: A SMALLINT for how many discrete 'clicks' or steps a full scroll wheel rotation has.
+    - name: scraccy
+      description: A NUMERIC(4,1) reflecting the scroll wheel’s accuracy or consistency (on a relative scale).
+  - name: gaming.physicaldurability
+    source: physicaldurability
+    description: null
+    fields:
+    - name: physregistry
+      description: A VARCHAR(20) primary key uniquely identifying each physical durability record.
+    - name: physrgbref
+      description: A VARCHAR(20) foreign key referencing RGB(RgbRegistry), linking durability data to RGB hardware (often
+        in keyboards or mice).
+    - name: physperfref
+      description: A VARCHAR(20) foreign key referencing Performance(PerfRegistry), associating physical durability with overall
+        performance metrics.
+    - name: wgtgram
+      description: A SMALLINT specifying the device’s weight in grams.
+    - name: wgtdist
+      description: A VARCHAR(30) describing weight distribution (e.g., 'Front Heavy', 'Back Heavy', 'Balanced').
+    - name: cablegram
+      description: A SMALLINT measuring the cable’s weight in grams (if relevant).
+    - name: cabledrag
+      description: A VARCHAR(25) characterizing the cable’s drag or friction level (e.g., 'Moderate', 'Minimal', 'Significant').
+    - name: feetmat
+      description: A VARCHAR(25) naming the material of the device’s feet/skates (e.g., Glass, Virgin PTFE, PTFE, Ceramic).
+    - name: feetthkmm
+      description: A NUMERIC(3,1) indicating thickness (in mm) of the device’s feet/skates.
+    - name: glidecons
+      description: A NUMERIC(4,1) measuring gliding consistency or friction uniformity (relative scale).
+    - name: fricstatic
+      description: A NUMERIC(3,2) specifying static friction coefficient or rating.
+    - name: frickinetic
+      description: A NUMERIC(3,2) specifying kinetic friction coefficient or rating.
+    - name: surfcompat
+      description: A VARCHAR(25) indicating the recommended or tested surface compatibility (e.g., Cloth Preferred, Hard Pad
+        Preferred, Universal).
+    - name: gripsty
+      description: A VARCHAR(30) describing the handle/grip style (e.g., Palm, Hybrid, Fingertip, Claw).
+    - name: gripcoat
+      description: A VARCHAR(30) naming the grip coating type (must match GripCoat_enum if relevant).
+    - name: gripdur
+      description: A SMALLINT specifying approximate grip durability or rating (e.g., hours or a scale).
+    - name: sweatres
+      description: A VARCHAR(30) detailing sweat resistance or finish claim (e.g., Low, Medium, High).
+    - name: tempres
+      description: An enum (TempRes_enum) describing the temperature resistance level (Standard, Premium, Enhanced).
+    - name: humidres
+      description: An enum (HumidRes_enum) indicating humidity resistance level (Standard, Premium, Enhanced).
+    - name: dustres
+      description: A VARCHAR(30) referencing dust ingress rating or claim (e.g., IPX1, IPX2, IPX3, IPX0).
+    - name: waterres
+      description: A VARCHAR(35) referencing water ingress protection (e.g., IPX1, IPX3, IPX0, IPX2).
+    - name: impres
+      description: A VARCHAR(30) describing impact resistance (e.g., Standard, Military Grade, Enhanced).
+    - name: drophtm
+      description: A NUMERIC(3,1) measuring the tested or guaranteed drop height in meters.
+    - name: bendforce
+      description: A SMALLINT indicating how much force (in N or a relative scale) is needed for noticeable bending.
+    - name: twistdeg
+      description: A SMALLINT specifying the angle (in degrees) at which twisting becomes significant or detrimental.
+    - name: cablebend
+      description: An INTEGER showing the tested cable bend cycles or durability count.
+    - name: usbconndur
+      description: An INTEGER representing how many connect-disconnect cycles the USB port can handle before failure.
+  - name: gaming.rgb
+    source: rgb
+    description: null
+    fields:
+    - name: rgbregistry
+      description: A VARCHAR(20) primary key uniquely identifying each RGB lighting record.
+    - name: rgbmechref
+      description: A VARCHAR(20) foreign key referencing Mechanical(MechRegistry), associating RGB details with a mechanical
+        record (e.g., a keyboard).
+    - name: rgbaudref
+      description: A VARCHAR(20) foreign key referencing AudioAndMedia(AudRegistry), linking RGB details to audio/media data
+        if necessary.
+    - name: rgbbright
+      description: A SMALLINT indicating the RGB brightness level (on a predefined scale or percentage).
+    - name: rgbcoloracc
+      description: A NUMERIC(4,1) measuring color accuracy or uniformity (e.g., Delta E or similar scale).
+    - name: rgbrfrate
+      description: A SMALLINT specifying the refresh rate (in Hz) at which the RGB lighting updates.
+    - name: rgbmodes
+      description: A VARCHAR(25) naming the different RGB lighting modes (e.g., 'Wave', 'Static', 'Breathing').
+    - name: rgbzones
+      description: A SMALLINT counting how many independent zones or sections of RGB control the device has.
+    - name: rgbcolors
+      description: An INTEGER for the total number of distinct colors supported (e.g., 16.8 million).
+    ai_context:
+      value_notes: 'RgbZones (RGB Lighting Zones): Measured as distinct independently controllable lighting areas. Single-zone
+        devices offer basic lighting effects, 3-5 zones allow for moderate customization like directional effects, 10+ zones
+        enable complex patterns and game-reactive lighting, while per-key RGB (often 100+ zones) provides maximum customization
+        with unique effects for individual keys or areas.'
+  - name: gaming.testsessions
+    source: testsessions
+    description: null
+    fields:
+    - name: sessionregistry
+      description: A VARCHAR(20) primary key uniquely identifying each test session record.
+    - name: stampmoment
+      description: A TIMESTAMP(6) capturing the exact date/time when the session was recorded.
+    - name: devscope
+      description: An enum (DevScope_enum) indicating the tested device category (e.g., Keyboard, Headset, Gamepad, Mouse,
+        Controller).
+    - name: cpuusepct
+      description: A NUMERIC(5,2) showing CPU usage percentage during the test session.
+    - name: memusemb
+      description: An INTEGER specifying memory usage in megabytes at the time of the test.
+    - name: driverstatus
+      description: An enum (DriverStability_enum) describing driver stability status (Stable, Beta, or Experimental).
+    - name: fwupdur
+      description: A SMALLINT indicating how many seconds/minutes it takes to complete a firmware update.
+    - name: wlsignal
+      description: A NUMERIC(5,2) representing wireless signal strength (e.g., in dBm or relative scale).
+    - name: battlevel
+      description: A SMALLINT showing current battery percentage (0–100).
+    - name: battcapmah
+      description: An INTEGER specifying battery capacity in milliamp-hours (mAh).
+    - name: battlifeh
+      description: A NUMERIC(4,1) for the device’s remaining or estimated battery life in hours.
+    - name: chgtimemin
+      description: A NUMERIC(5,2) indicating the number of minutes required for a full battery charge.
+    - name: qchgflag
+      description: A BOOLEAN (true/false) stating whether quick charge is supported by the device.
+    - name: usbpwrline
+      description: A VARCHAR(25) field describing the USB power delivery or specification (e.g., 7.5W, 5W, 10W).
+    - name: latms
+      description: A NUMERIC(5,2) measuring overall latency in milliseconds from user input to system response.
+    - name: inplagms
+      description: A NUMERIC(5,2) capturing input lag (in ms) between the device and the system.
+    - name: pollratehz
+      description: A SMALLINT describing the device's polling rate in Hertz (times per second).
+    - name: dbtimems
+      description: A NUMERIC(4,2) specifying the debounce time (in ms) for mechanical or electrical inputs.
+    - name: resptimems
+      description: A NUMERIC(4,2) indicating the device’s response time (in ms) after input is detected.
+    - name: clkregms
+      description: A NUMERIC(4,3) measuring how many milliseconds it takes for a click/button press to register.
+    ai_context:
+      value_notes: 'LatMs (Latency): Measured in milliseconds, representing the delay between user input and system response.
+        Values below 1.0ms enable split-second reactions in fast-paced competitive games, while values above 5.0ms can create
+        noticeable input delay that impacts performance in timing-critical scenarios.
+
+        PollRateHz (Polling Rate): Measured in Hertz (times per second), representing how often the device reports its state
+        to the computer. Values of 125Hz are standard for office peripherals, 500Hz is good for casual gaming, 1000Hz is preferred
+        for competitive play, and 4000Hz+ represents cutting-edge technology offering ultra-responsive input for professional
+        esports.
+
+        WlSignal (Wireless Signal Strength): Typically measured in dBm, with values ranging from -30 (excellent) to -90 (poor).
+        Signal strength above -50dBm indicates optimal performance with minimal interference, -50 to -70dBm represents good
+        connectivity suitable for most gaming, while below -70dBm may experience occasional disconnections or increased latency
+        in challenging environments.'
+  metrics:
+  - name: sensor_performance_index
+    description: A composite metric that evaluates overall sensor quality based on resolution, accuracy, and response time.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SPI = \frac{DpiRes}{1000} \times \left(1 - \frac{McRespTime}{10}\right) \times 10, \text{ where higher
+          values indicate better overall sensor performance with balanced resolution and responsiveness.}
+    ai_context:
+      synonyms:
+      - Sensor Performance Index
+      - SPI
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: battery_efficiency_ratio
+    description: Measures how efficiently a device uses its battery capacity relative to its power draw under active conditions.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: BER = \frac{BattLifeH \times BattCapMah}{PwrActMw \times 10}, \text{ where higher values indicate more
+          efficient power management and battery utilization.}
+    ai_context:
+      synonyms:
+      - Battery Efficiency Ratio
+      - BER
+    x_sla:
+      kb_id: 1
+      depends_on: []
+      depends_on_concepts: []
+  - name: input_responsiveness_score
+    description: Quantifies the overall input responsiveness of a device considering polling rate, latency, and response time.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: IRS = \frac{PollRateHz}{100} \times \left(1 - \frac{InpLagMs + RespTimeMs}{30}\right) \times 10, \text{
+          where higher values indicate more responsive input with minimal lag.}
+    ai_context:
+      synonyms:
+      - Input Responsiveness Score
+      - IRS
+    x_sla:
+      kb_id: 2
+      depends_on: []
+      depends_on_concepts: []
+  - name: comfort_index
+    description: Evaluates the ergonomic comfort of a device based on its physical design factors and ergonomic rating.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: 'CI = \frac{ErgoRate}{10} \times \left(1 + \frac{(WristFlag ? 1 : 0)}{5}\right) \times \left(1 - \frac{|PalmAngle
+          - 15|}{45}\right) \times 10'
+    ai_context:
+      synonyms:
+      - Comfort Index
+      - CI
+    x_sla:
+      kb_id: 3
+      depends_on: []
+      depends_on_concepts: []
+  - name: audio_quality_index
+    description: A comprehensive metric for evaluating audio device quality based on frequency response, distortion, and sensitivity.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: AQI = \left(1 - \frac{ThdPct}{2}\right) \times \frac{SpkSenseDb}{100} \times \left(1 - \frac{AudLatMs}{100}\right)
+          \times 10, \text{ where higher values indicate better overall audio quality with minimal distortion.}
+    ai_context:
+      synonyms:
+      - Audio Quality Index
+      - AQI
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts: []
+  - name: switch_performance_rating
+    description: Rates mechanical switch performance based on durability, consistency, and tactile feedback.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SPR = \frac{\log_{10}(SwtchDur)}{7} \times SwtchCons \times \left(1 - \frac{KeyChatter}{2}\right), \text{
+          where higher values indicate better switch quality with longer lifespan and consistent performance.}
+    ai_context:
+      synonyms:
+      - Switch Performance Rating
+      - SPR
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: rgb_implementation_quality
+    description: Evaluates the quality of RGB implementation based on brightness, color accuracy, and lighting zones.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RIQ = \frac{RgbBright}{100} \times \frac{RgbColorAcc}{10} \times \left(0.5 + \frac{RgbZones}{20}\right),
+          \text{ where higher values indicate premium RGB lighting with accurate colors and extensive customization options.}
+    ai_context:
+      synonyms:
+      - RGB Implementation Quality
+      - RIQ
+    x_sla:
+      kb_id: 6
+      depends_on: []
+      depends_on_concepts: []
+  - name: durability_score
+    description: Quantifies overall device durability based on material quality, environmental resistance, and impact protection.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: DS = \left(\frac{DropHtM}{2} + \frac{BendForce}{100} + \frac{TwistDeg}{90}\right) \times \frac{UsbConnDur}{10000}
+          \times 10, \text{ where higher values indicate more durable devices capable of withstanding physical stress.}
+    ai_context:
+      synonyms:
+      - Durability Score
+      - DS
+    x_sla:
+      kb_id: 7
+      depends_on: []
+      depends_on_concepts: []
+  - name: wireless_performance_rating
+    description: Rates the quality of wireless connectivity based on range, latency, and interference handling.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: WPR = \frac{WlRangeM}{10} \times \left(1 - \frac{WlLatVar}{5}\right) \times \left(1 + \frac{WlChanHop}{2}\right)
+          \times \frac{WlSignal + 100}{100}, \text{ where higher values indicate more reliable wireless performance with better
+          range and stability.}
+    ai_context:
+      synonyms:
+      - Wireless Performance Rating
+      - WPR
+    x_sla:
+      kb_id: 8
+      depends_on: []
+      depends_on_concepts: []
+  - name: gaming_device_value_index
+    description: A comprehensive metric evaluating overall gaming device value considering performance, durability, and comfort.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: GDVI = \left(SPI \times 0.3\right) + \left(IRS \times 0.3\right) + \left(DS \times 0.2\right) + \left(CI
+          \times 0.2\right), \text{ where higher values indicate better overall device quality across multiple dimensions.}
+    ai_context:
+      synonyms:
+      - Gaming Device Value Index
+      - GDVI
+    x_sla:
+      kb_id: 9
+      depends_on:
+      - gaming.comfort_index
+      - gaming.durability_score
+      - gaming.input_responsiveness_score
+      - gaming.sensor_performance_index
+      depends_on_concepts: []
+  - name: competitive_gaming_performance_index
+    description: A comprehensive metric evaluating a device's suitability for competitive gaming based on response time, accuracy,
+      and durability.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CGPI = \left(IRS \times 0.4\right) + \left(SPI \times 0.3\right) + \left(SPR \times 0.2\right) + \left(RAI
+          \times 0.1\right)
+    ai_context:
+      synonyms:
+      - Competitive Gaming Performance Index
+      - CGPI
+    x_sla:
+      kb_id: 30
+      depends_on:
+      - gaming.input_responsiveness_score
+      - gaming.response_accuracy_index
+      - gaming.sensor_performance_index
+      - gaming.switch_performance_rating
+      depends_on_concepts: []
+  - name: response_accuracy_index
+    description: Measures the accuracy and consistency of input response in gaming devices, accounting for both sensor precision
+      and control stability.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RAI = \left(\frac{JoyPrec + DpadAcc}{20}\right) \times \left(1 - \frac{InpLagMs}{10}\right) \times 10
+    ai_context:
+      synonyms:
+      - Response Accuracy Index
+      - RAI
+    x_sla:
+      kb_id: 31
+      depends_on: []
+      depends_on_concepts: []
+  - name: ergonomic_sustainability_factor
+    description: Evaluates how suitable a device is for extended gaming sessions based on ergonomic design and comfort metrics.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ESF = CI \times \left(1 + \frac{ErgoRate - 5}{10}\right) \times \left(1 - \frac{|PalmAngle - 15|}{30}\right)
+          \times \left(1 + \frac{ErgoRate \times WristFlag}{50}\right)
+    ai_context:
+      synonyms:
+      - Ergonomic Sustainability Factor
+      - ESF
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - gaming.comfort_index
+      depends_on_concepts: []
+  - name: immersion_enhancement_coefficient
+    description: Quantifies how well a device contributes to gaming immersion through audio quality, haptic feedback, and
+      visual elements.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: IEC = \left(AQI \times 0.5\right) + \left(HFQ \times 0.3\right) + \left(RIQ \times 0.2\right)
+    ai_context:
+      synonyms:
+      - Immersion Enhancement Coefficient
+      - IEC
+    x_sla:
+      kb_id: 33
+      depends_on:
+      - gaming.audio_quality_index
+      - gaming.haptic_feedback_quality
+      - gaming.rgb_implementation_quality
+      depends_on_concepts: []
+  - name: haptic_feedback_quality
+    description: Measures the quality and effectiveness of haptic feedback systems in gaming controllers and devices.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: HFQ = \left(\frac{HapStr}{10}\right) \times \left(1 + \frac{VibModes}{10}\right) \times \left(1 + \frac{ForceFeed\_length}{20}\right)
+    ai_context:
+      synonyms:
+      - Haptic Feedback Quality
+      - HFQ
+    x_sla:
+      kb_id: 34
+      depends_on: []
+      depends_on_concepts: []
+  - name: wireless_performance_efficiency
+    description: Evaluates the efficiency of wireless performance relative to battery consumption for untethered gaming devices.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: WPE = WPR \times \sqrt{\frac{BER}{5}} \times \left(1 - \frac{WlLatVar}{3}\right) \times 2
+    ai_context:
+      synonyms:
+      - Wireless Performance Efficiency
+      - WPE
+    x_sla:
+      kb_id: 35
+      depends_on:
+      - gaming.battery_efficiency_ratio
+      - gaming.wireless_performance_rating
+      depends_on_concepts: []
+  - name: gaming_versatility_score
+    description: Assesses a device's versatility across different gaming genres and use cases based on adaptability and feature
+      set.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: GVS = \frac{ProfCount + 1}{3} \times \left(CGPI \times 0.6\right) + \left(IEC \times 0.4\right)
+    ai_context:
+      synonyms:
+      - Gaming Versatility Score
+      - GVS
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - gaming.competitive_gaming_performance_index
+      - gaming.immersion_enhancement_coefficient
+      depends_on_concepts: []
+  - name: physical_endurance_rating
+    description: 'Measures the physical endurance of a device under intense gaming conditions, combining durability with effective
+      heat management. '
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PER = DS \times \left(1 + \frac{DustRes score + WaterRes score}{6}\right) \times \left(1 - \frac{100 -
+          BendForce}{200}\right), where DustRes and WaterRes are scored based on IP ratings (IPX0=0, IPX1=1, IPX2=2, IPX3=3).
+    ai_context:
+      synonyms:
+      - Physical Endurance Rating
+      - PER
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - gaming.durability_score
+      depends_on_concepts: []
+  - name: professional_adoption_rating
+    description: Quantifies the level of professional gamer adoption and tournament presence of a device based on performance
+      metrics and pro-level features.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PAR = \frac{CGPI}{10} \times \left(1 + \frac{ProfCount}{5}\right) \times \left(\frac{SPI + IRS}{15}\right)
+    ai_context:
+      synonyms:
+      - Professional Adoption Rating
+      - PAR
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - gaming.competitive_gaming_performance_index
+      - gaming.input_responsiveness_score
+      - gaming.sensor_performance_index
+      depends_on_concepts: []
+  - name: value_proposition_index
+    description: A comprehensive metric evaluating a gaming device's overall value by balancing performance, durability, ergonomics,
+      and professional adoption.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: VPI = \left(GDVI \times 0.4\right) + \left(ESF \times 0.3\right) + \left(PER \times 0.2\right) + \left(PAR
+          \times 0.1\right)
+    ai_context:
+      synonyms:
+      - Value Proposition Index
+      - VPI
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - gaming.ergonomic_sustainability_factor
+      - gaming.gaming_device_value_index
+      - gaming.physical_endurance_rating
+      - gaming.professional_adoption_rating
+      depends_on_concepts: []
+  - name: global_efficiency_percentile
+    description: Ranks a device’s Battery Efficiency Ratio (BER) relative to all other wireless gaming devices.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: GEP = \text{PERCENT\_RANK}()_{BER} \times 100, where PERCENT\_RANK() is computed over all devices sorted
+          by BER; 0\% corresponds to the lowest BER and 100\% to the highest.
+    ai_context:
+      synonyms:
+      - Global Efficiency Percentile
+      - GEP
+    x_sla:
+      kb_id: 53
+      depends_on:
+      - gaming.battery_efficiency_ratio
+      depends_on_concepts: []

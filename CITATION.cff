@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this harness, data or analysis, please cite it as below."
+type: software
+title: "defgate: harness, data and analysis for 'When the Definition Is Missing: Gating and Reconstruction by LLM Data Agents under Partial Semantic-Layer Coverage'"
+version: "1.0.0"
+authors:
+  - given-names: "Duc"
+    family-names: "Nguyen Tien"
+    orcid: "https://orcid.org/0009-0008-7075-4496"
+    affiliation: "Independent Researcher"
+license:
+  - Apache-2.0
+  - CC-BY-SA-4.0
+  - CC-BY-4.0
+keywords:
+  - text-to-SQL
+  - LLM agents
+  - semantic layer
+  - abstention
+  - LiveSQLBench
+  - BIRD-Interact

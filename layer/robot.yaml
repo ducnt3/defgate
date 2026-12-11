@@ -1,0 +1,881 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: robot
+  description: LiveSQLBench-Base-Lite database 'robot' (SQLite).
+  ai_context:
+    concepts: 'Old Robot: A robot is considered old if RAY >= 2.
+
+      High Temperature Joint 1: Joint 1 has high temperature if AJ1T > 50.
+
+      Overheating Risk: There is an overheating risk if MJT > 70.
+
+      Precision Category: If APE < 0.1, ''High Precision''; else if APE < 0.5, ''Medium Precision''; else ''Low Precision''.
+
+      Fast Robot: The robot is fast if ATCS > 1000.
+
+      High Fault Risk: The robot has high fault risk if RFPS > 0.5.
+
+      Urgent Maintenance Needed: Urgent maintenance is needed if MRUL < 100.
+
+      Heavily Used Robot: The robot is heavily used if TOH > 10000.
+
+      Multi-Operation Robot: The robot has performed multiple operations if NO > 1.
+
+      High Cycle Count Robot: The robot has a high cycle count if TPC > 1000000.
+
+      Maintenance Priority Level: For a robot R, the Maintenance Priority Level is:
+
+      - ''CRITICAL'' if WFPS > 0.6 AND MRUL < 500
+
+      - ''WARNING'' if WFPS > 0.4 OR MRUL < 500
+
+      - ''NORMAL'' otherwise
+
+      Energy Inefficient Robot: A robot R is Energy Inefficient if EER > 0.01 and TOH > 1000.
+
+      Joint Health Risk: A robot R has Joint Health Risk if JDI > 1.5 and MJT > 65.
+
+      Cycle Efficiency Category: For a robot R, the Cycle Efficiency Category is:
+
+      - ''Low Efficiency'' if OCE < 100 AND TPC > 500000
+
+      - ''Medium Efficiency'' if OCE < 150 OR TPC > 300000
+
+      - ''High Efficiency'' otherwise
+
+      High Safety Concern: A robot R has High Safety Concern if SIS > 20.
+
+      Escalating Maintenance Costs: A robot R has Escalating Maintenance Costs if MCT > 500 and RAY > 2.
+
+      Controller Overload Risk: A robot R has Controller Overload Risk if CSI > 100 and NO > 2.
+
+      Tool Replacement Status: For a robot R, the Tool Replacement Status is:
+
+      - ''URGENT'' if TWR > 0.001 AND TPC > 10000
+
+      - ''WARNING'' if TWR > 0.0005 OR average tool wear percentage > 75
+
+      - ''NORMAL'' otherwise
+
+      Operational Instability: A robot R has Operational Instability if JTV > 50 and MJT > 60.
+
+      Overloaded Robot: A robot R is Overloaded if PUR > 0.9 and RAY > 1.'
+    value_notes: 'Joint Temperature: Joint temperatures are measured in degrees Celsius. Typical operating temperatures range
+      from 20°C to 60°C. Temperatures above 60°C may indicate potential issues.
+
+      Vibration Level: Vibration levels are measured in units such as mm/s. Higher values may indicate wear or misalignment.
+
+      Position Error: Position error is measured in millimeters. Lower values indicate higher precision.
+
+      TCP Speed: TCP speed is measured in mm/s. Higher speeds may be required for certain applications but can affect precision.
+
+      Fault Prediction Score: The score ranges from 0 to 1, with higher values indicating a higher likelihood of an impending
+      fault.
+
+      Remaining Useful Life (RUL): RUL is measured in hours and indicates the estimated time until the next maintenance is
+      required.
+
+      Safety State: Possible states include ''Normal'', ''Warning'', and ''Emergency'', indicating the current safety condition.
+
+      Emergency Stops: A higher number of emergency stops may indicate operational issues or safety concerns.
+
+      Tool Wear Percentage: Tool wear is expressed as a percentage, with 100% indicating the tool needs replacement.
+
+      Controller Load: Controller load is a measure of CPU or system load, typically ranging from 0 to 100%.'
+  datasets:
+  - name: robot.actuation_data
+    source: actuation_data
+    description: null
+    fields:
+    - name: actreg
+      description: Primary key (VARCHAR(20)) for actuation data records.
+    - name: actoperref
+      description: VARCHAR(20) referencing operation(OperReg). Ties actuation data to a particular operation.
+    - name: actdetref
+      description: VARCHAR(20) referencing robot_details(BotDetReg). Connects to a specific robot’s details.
+    - name: actrecref
+      description: VARCHAR(20) referencing robot_record(RecReg).
+    - name: tcpxval
+      description: NUMERIC(7,2) storing TCP (Tool Center Point) X-coordinate in a relevant unit (mm, cm).
+    - name: tcpyval
+      description: REAL capturing TCP Y-coordinate as a float.
+    - name: tcpzval
+      description: FLOAT(5) approximate float for TCP Z-coordinate.
+    - name: tcp_rxval
+      description: NUMERIC(6,2) rotation around X-axis for the tool center point.
+    - name: tcp_ryval
+      description: FLOAT(6) rotation around Y-axis, approximate float.
+    - name: tcp_rzval
+      description: REAL for rotation around Z-axis.
+    - name: tcpspeedval
+      description: NUMERIC(8,2) capturing linear speed of the TCP (e.g., mm/s).
+    - name: tcpaccelval
+      description: REAL storing acceleration at the tool center point.
+    - name: pathaccmmval
+      description: NUMERIC(6,3) path accuracy in millimeters (difference from taught path).
+    - name: poserrmmval
+      description: FLOAT(5) position error in mm.
+    - name: orienterrdegval
+      description: REAL measuring orientation error in degrees.
+    - name: payloadwval
+      description: NUMERIC(6,2) specifying payload weight in kg if relevant.
+    - name: payloadival
+      description: FLOAT(4) capturing payload inertia or moment, if used.
+    - name: m1currval
+      description: NUMERIC(6,2) motor 1 current draw in amps, for example.
+    - name: m2currval
+      description: REAL storing motor 2 current draw.
+    - name: m3currval
+      description: FLOAT(5) approximate float for motor 3 current.
+    - name: m4currval
+      description: NUMERIC(6,2) decimal for motor 4 current.
+    - name: m5currval
+      description: REAL capturing motor 5 current.
+    - name: m6currval
+      description: FLOAT(4) approximate float for motor 6 current.
+    - name: m1voltval
+      description: NUMERIC(5,2) voltage reading for motor 1.
+    - name: m2voltval
+      description: REAL storing voltage of motor 2.
+    - name: m3voltval
+      description: FLOAT(6) approximate float for motor 3 voltage.
+    - name: m4voltval
+      description: NUMERIC(6,2) decimal for motor 4 voltage.
+    - name: m5voltval
+      description: REAL capturing motor 5 voltage.
+    - name: m6voltval
+      description: FLOAT(5) approximate float for motor 6 voltage.
+  - name: robot.joint_condition
+    source: joint_condition
+    description: null
+    fields:
+    - name: jcondoperref
+      description: VARCHAR(20) referencing operation(OperReg) to link these condition metrics.
+    - name: jcrecref
+      description: VARCHAR(20) referencing robot_record(RecReg).
+    - name: jcdetref
+      description: VARCHAR(20) referencing robot_details(BotDetReg).
+    - name: j1tempval
+      description: NUMERIC(5,2) capturing the temperature of Joint 1’s motor or housing.
+    - name: j2tempval
+      description: REAL storing Joint 2 temperature. May have platform-limited precision.
+    - name: j3tempval
+      description: NUMERIC(6,3) for Joint 3 temperature with 3 decimals.
+    - name: j4tempval
+      description: FLOAT(4) approximate float for Joint 4 temperature.
+    - name: j5tempval
+      description: NUMERIC(7,2) decimal storing Joint 5 temperature.
+    - name: j6tempval
+      description: FLOAT(6) approximate float for Joint 6 temperature.
+    - name: j1vibval
+      description: NUMERIC(5,3) measuring vibration amplitude for Joint 1.
+    - name: j2vibval
+      description: REAL storing Joint 2 vibration reading.
+    - name: j3vibval
+      description: FLOAT(5) approximate float for Joint 3 vibration.
+    - name: j4vibval
+      description: NUMERIC(5,3) decimal for Joint 4 vibration amplitude.
+    - name: j5vibval
+      description: REAL storing Joint 5 vibration.
+    - name: j6vibval
+      description: FLOAT(4) approximate float for Joint 6 vibration measure.
+    - name: j1backval
+      description: NUMERIC(5,4) describing measured backlash in Joint 1.
+    - name: j2backval
+      description: NUMERIC(6,3) backlash for Joint 2 with different precision.
+    - name: j3backval
+      description: REAL capturing Joint 3 backlash measurement.
+    - name: j4backval
+      description: FLOAT(5) approximate float for Joint 4 backlash.
+    - name: j5backval
+      description: NUMERIC(7,4) decimal for Joint 5 backlash.
+    - name: j6backval
+      description: FLOAT(7) approximate float for Joint 6 backlash.
+  - name: robot.joint_performance
+    source: joint_performance
+    description: null
+    fields:
+    - name: jperfoperref
+      description: VARCHAR(20) referencing operation(OperReg). Associates these joint performance metrics with a specific
+        operation.
+    - name: jperfrecref
+      description: VARCHAR(20) referencing robot_record(RecReg).
+    - name: jperfdetref
+      description: VARCHAR(20) referencing robot_details(BotDetReg).
+    - name: joint_metrics
+      description: '{"column_meaning": "JSONB column. Groups performance metrics for each joint, including angle, speed, and
+        torque, organized by joint number for easier access.", "fields_meaning": {"joint1": {"angle": "NUMERIC(6,2) indicating
+        the angle (degrees or radians) of Joint 1 at measurement.", "speed": "NUMERIC(4,1) speed of Joint 1. Possibly in deg/s
+        or rad/s, depends on system config.", "torque": "NUMERIC(5,2) measuring torque for Joint 1. Possibly in Nm."}, "joint2":
+        {"angle": "REAL capturing the angle of Joint 2. Stored as a float with platform-specific precision.", "speed": "NUMERIC(6,3)
+        speed of Joint 2 with up to three decimals.", "torque": "FLOAT(4) approximate float for Joint 2 torque."}, "joint3":
+        {"angle": "FLOAT(5) a float with approx. 5 binary digits precision for Joint 3 angle.", "speed": "REAL for speed of
+        Joint 3.", "torque": "REAL capturing Joint 3 torque."}, "joint4": {"angle": "NUMERIC(7,3) angle of Joint 4. More precise
+        decimal.", "speed": "FLOAT(5) a float for Joint 4’s speed, limited precision.", "torque": "NUMERIC(6,3) decimal for
+        Joint 4 torque."}, "joint5": {"angle": "REAL storing angle of Joint 5.", "speed": "NUMERIC(5,2) speed of Joint 5 (e.g.,
+        deg/s).", "torque": "NUMERIC(7,4) storing Joint 5 torque with four decimal places."}, "joint6": {"angle": "FLOAT(6)
+        a float with approx. 6 binary digits precision for Joint 6 angle.", "speed": "REAL storing speed for Joint 6.", "torque":
+        "FLOAT(6) approximate float for Joint 6 torque value."}}}'
+  - name: robot.maintenance_and_fault
+    source: maintenance_and_fault
+    description: null
+    fields:
+    - name: upkeepactuation
+      description: PRIMARY KEY (VARCHAR(20)) referencing actuation_data(ActReg). Ties maintenance/fault record to actuation
+        data.
+    - name: upkeepoperation
+      description: VARCHAR(20) referencing operation(OperReg).
+    - name: upkeeprobot
+      description: VARCHAR(20) referencing robot_details(BotDetReg).
+    - name: faultcodeval
+      description: VARCHAR(25) storing a code for the specific fault (e.g., 'F1234').
+    - name: issuecategoryval
+      description: VARCHAR(22) labeling the fault or issue category (e.g., 'Communication', 'Electrical', 'Mechanical', 'Software').
+    - name: issuelevelval
+      description: VARCHAR(18) describing severity or priority (e.g., 'Low', 'High', 'Medium', 'Critical').
+    - name: faultpredscore
+      description: FLOAT(5) approximate float rating the probability or severity of fault.
+    - name: faulttypeestimation
+      description: VARCHAR(20) referencing the likely fault type (e.g., 'Motor', 'Joint', 'Gearbox', 'Controller').
+    - name: rulhours
+      description: INT storing Remaining Useful Life in hours if predicted.
+    - name: upkeepduedays
+      description: SMALLINT capturing days until next scheduled maintenance is due.
+    - name: upkeepcostest
+      description: DECIMAL(9,3) estimated cost for upcoming maintenance or repair.
+  - name: robot.mechanical_status
+    source: mechanical_status
+    description: null
+    fields:
+    - name: mechactref
+      description: VARCHAR(20) referencing actuation_data(ActReg). Relates mechanical status to actuation context.
+    - name: mechoperref
+      description: VARCHAR(20) referencing operation(OperReg).
+    - name: mechdetref
+      description: VARCHAR(20) referencing robot_details(BotDetReg).
+    - name: brk1statval
+      description: VARCHAR(20) capturing brake 1 status (e.g., 'Normal', 'Warning', 'Error').
+    - name: brk2statval
+      description: VARCHAR(30) for brake 2 status (e.g., 'Error', 'Warning', 'Normal').
+    - name: brk3statval
+      description: VARCHAR(25) storing brake 3 status (e.g., 'Normal', 'Error', 'Warning').
+    - name: brk4statval
+      description: VARCHAR(25) describing brake 4 status (e.g., 'Warning', 'Normal', 'Error').
+    - name: brk5statval
+      description: VARCHAR(55) capturing brake 5 status (e.g., 'Warning', 'Error', 'Normal').
+    - name: brk6statval
+      description: VARCHAR(25) referencing brake 6 status (e.g., 'Normal', 'Warning', 'Error').
+    - name: enc1statval
+      description: VARCHAR(35) summarizing encoder 1 status (e.g., 'Warning', 'Normal', 'Error').
+    - name: enc2statval
+      description: VARCHAR(20) capturing encoder 2 status (e.g., 'Error', 'Warning', 'Normal').
+    - name: enc3statval
+      description: VARCHAR(40) referencing encoder 3 status string (e.g., 'Normal', 'Error', 'Warning').
+    - name: enc4statval
+      description: VARCHAR(45) describing encoder 4 condition (e.g., 'Normal', 'Error', 'Warning').
+    - name: enc5statval
+      description: VARCHAR(25) for encoder 5 status (e.g., 'Normal', 'Warning', 'Error').
+    - name: enc6statval
+      description: VARCHAR(20) storing encoder 6 status string (e.g., 'Normal', 'Warning', 'Error').
+    - name: gb1tempval
+      description: NUMERIC(6,2) gearbox 1 temperature reading.
+    - name: gb2tempval
+      description: REAL capturing gearbox 2 temperature as a float.
+    - name: gb3tempval
+      description: FLOAT(5) approximate float for gearbox 3 temperature.
+    - name: gb4tempval
+      description: NUMERIC(7,3) gearbox 4 temperature with 3 decimals.
+    - name: gb5tempval
+      description: REAL storing gearbox 5 temperature.
+    - name: gb6tempval
+      description: FLOAT(5) approximate float for gearbox 6 temperature.
+    - name: gb1vibval
+      description: NUMERIC(6,3) gearbox 1 vibration measure.
+    - name: gb2vibval
+      description: REAL capturing gearbox 2 vibration amplitude.
+    - name: gb3vibval
+      description: FLOAT(4) approximate float for gearbox 3 vibration.
+    - name: gb4vibval
+      description: NUMERIC(5,3) gearbox 4 vibration measure.
+    - name: gb5vibval
+      description: REAL storing gearbox 5 vibration level.
+    - name: gb6vibval
+      description: FLOAT(5) approximate float for gearbox 6 vibration.
+  - name: robot.operation
+    source: operation
+    description: null
+    fields:
+    - name: operreg
+      description: Primary key (VARCHAR(20)) for an operation record (previously 'OperationRegistry').
+    - name: operbotdetref
+      description: VARCHAR(20) referencing robot_details(BotDetReg). Links this operation record to a specific robot’s details.
+    - name: operrecref
+      description: VARCHAR(20) referencing robot_record(RecReg), tying the operation to the main robot record.
+    - name: totopshrval
+      description: DECIMAL(9,2) capturing total operating hours for the robot in this operation context.
+    - name: apptypeval
+      description: VARCHAR(40) describing the application type (e.g., 'Assembly', 'Painting', 'Palletizing', 'Material Handling',
+        'Welding').
+    - name: opermodeval
+      description: CHAR(25) indicating the operation mode (e.g., 'Programming', 'Maintenance', 'Auto', 'Manual').
+    - name: currprogval
+      description: VARCHAR(40) naming the current program loaded or running on the robot.
+    - name: progcyclecount
+      description: INT counting how many times the program cycle has executed.
+    - name: cycletimesecval
+      description: DECIMAL(8,3) measuring cycle time in seconds (precision to three decimals).
+    - name: axiscountval
+      description: SMALLINT storing how many axes (joints) the robot uses in this operation environment (e.g., 7, 6, 5, 4).
+  - name: robot.performance_and_safety
+    source: performance_and_safety
+    description: null
+    fields:
+    - name: effectivenessactuation
+      description: PRIMARY KEY (VARCHAR(20)) referencing actuation_data(ActReg).
+    - name: effectivenessoperation
+      description: VARCHAR(20) referencing operation(OperReg).
+    - name: effectivenessrobot
+      description: VARCHAR(20) referencing robot_details(BotDetReg).
+    - name: conditionindexval
+      description: DECIMAL(6,4) summarizing an index of overall robot condition (health).
+    - name: effectivenessindexval
+      description: NUMERIC(4,2) capturing how effectively the robot is performing (could be throughput or success rate).
+    - name: qualitymeasureval
+      description: FLOAT(5) approximate float for quality measurement or pass rate.
+    - name: energyusekwhval
+      description: NUMERIC(7,2) referencing energy used in kWh over a certain period.
+    - name: pwrfactorval
+      description: FLOAT(4) a float for power factor if the robot system uses AC power.
+    - name: airpressval
+      description: DECIMAL(6,3) measuring compressed air pressure if pneumatic components are used.
+    - name: toolchangecount
+      description: INT referencing how many times a tool was changed on the robot.
+    - name: toolwearpct
+      description: REAL storing estimated tool wear percentage.
+    - name: safety_metrics
+      description: '{"column_meaning": "JSONB column. Captures safety-related metrics and events, such as safety state, zone
+        violations, emergency stops, collisions, overloads, speed violations, and calibration status.", "fields_meaning":
+        {"calibration_state": "CHAR(20) summarizing calibration state (e.g., ''Valid'', ''Due'', ''Invalid'').", "collisions":
+        "INT referencing collisions or crash incidents (e.g., 0, 1, 2, 3).", "emergency_stops": "SMALLINT logging how many
+        e-stop (emergency stop) events occurred (e.g., 0, 1, 2, 3, 4, 5).", "overloads": "SMALLINT enumerating overload events
+        (payload, torque) (e.g., 0, 1, 2, 3, 4, 5).", "safety_state": "VARCHAR(25) describing current safety state (e.g.,
+        ''Emergency'', ''Normal'', ''Warning'').", "speed_violations": "INT counting overspeed or velocity-limit violations.",
+        "zone_violations": "SMALLINT counting how many times the robot violated safe zones."}}'
+  - name: robot.robot_details
+    source: robot_details
+    description: null
+    fields:
+    - name: botdetreg
+      description: Primary key (VARCHAR(20)) referencing robot_record(RecReg). Ties detailed specs to an existing robot record.
+    - name: mfgnameval
+      description: VARCHAR(60) describing the manufacturer’s name (was 'Manufacturer') (e.g., 'FANUC', 'Yaskawa', 'KUKA',
+        'ABB', 'Universal Robots').
+    - name: modelseriesval
+      description: VARCHAR(40) capturing the robot’s model series/designation.
+    - name: bottypeval
+      description: CHAR(15) labeling the broad type of robot (e.g., 'Delta', 'Collaborative', 'Cartesian', 'SCARA', 'Articulated').
+    - name: payloadcapkg
+      description: DECIMAL(9,2) specifying the maximum payload the robot can handle in kilograms (e.g., 5, 200, 100, 50, 20,
+        3, 10).
+    - name: reachmmval
+      description: SMALLINT storing the robot’s reach in millimeters (distance from base).
+    - name: instdateval
+      description: DATE indicating when this robot was installed (was 'InstallationDate').
+    - name: fwversionval
+      description: VARCHAR(25) logging the firmware version installed on the robot’s controller.
+    - name: ctrltypeval
+      description: VARCHAR(40) referencing the type or brand of controller used (was 'ControllerType').
+  - name: robot.robot_record
+    source: robot_record
+    description: null
+    fields:
+    - name: recreg
+      description: Primary key (VARCHAR(20)) uniquely identifying this record in the robot database. Was 'RecordRegistry'
+        previously.
+    - name: rects
+      description: TIMESTAMP marking when the record was created or logged. Must be present (NOT NULL).
+    - name: botcode
+      description: VARCHAR(25) referencing or naming the robot code or ID. Required field (NOT NULL).
+  - name: robot.system_controller
+    source: system_controller
+    description: null
+    fields:
+    - name: systemoverseeractuation
+      description: PRIMARY KEY (VARCHAR(20)) referencing actuation_data(ActReg). Identifies this system controller record
+        uniquely.
+    - name: systemoverseeroperation
+      description: VARCHAR(20) referencing operation(OperReg).
+    - name: systemoverseerrobot
+      description: VARCHAR(20) referencing robot_details(BotDetReg).
+    - name: controller_metrics
+      description: '{"column_meaning": "JSONB column. Aggregates performance and environmental metrics of the system controller,
+        including load, memory usage, thermal levels, and cabinet conditions.", "fields_meaning": {"cabinet_humidity": "NUMERIC(5,2)
+        referencing cabinet humidity level as a percentage.", "cabinet_temperature": "DECIMAL(6,3) storing the temperature
+        inside the controller cabinet, if applicable.", "load_value": "NUMERIC(4,2) measuring system or CPU load for the robot’s
+        supervisory controller.", "memory_usage": "REAL capturing memory usage (in MB or as ratio) of the system controller.",
+        "thermal_level": "FLOAT(5) approximate float for the controller’s internal temperature or thermal reading."}}'
+  metrics:
+  - name: robot_age_in_years
+    description: Calculates the age of the robot in years based on installation date and record timestamp.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, let D be the instdateval from robot_details where botdetreg = R, and T be the rects
+          from robot_record where recreg = R. Then, RAY = \frac{(T - D).days}{365.25}
+    ai_context:
+      synonyms:
+      - Robot Age in Years
+      - RAY
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: average_joint_1_temperature
+    description: Calculates the average temperature of Joint 1 across all operations for a specific robot.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, AJ1T = \frac{\sum_{jc \in \text{joint_condition} \mid \text{jcdetref = R}} j1tempval}{|\{jc
+          \in \text{joint_condition} \mid \text{jcdetref = R}\}|}
+    ai_context:
+      synonyms:
+      - Average Joint 1 Temperature
+      - AJ1T
+    x_sla:
+      kb_id: 1
+      depends_on: []
+      depends_on_concepts: []
+  - name: maximum_joint_temperature
+    description: Finds the maximum temperature recorded for any joint across all operations for a specific robot.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, MJT = \max_{jc \in \text{joint_condition} \mid \text{jcdetref = R}} \max(jc.j1tempval,
+          jc.j2tempval, jc.j3tempval, jc.j4tempval, jc.j5tempval, jc.j6tempval)
+    ai_context:
+      synonyms:
+      - Maximum Joint Temperature
+      - MJT
+    x_sla:
+      kb_id: 2
+      depends_on: []
+      depends_on_concepts: []
+  - name: average_position_error
+    description: Calculates the average position error across all actuations for a specific robot.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, APE = \frac{\sum_{ad \in \text{actuation_data} \mid \text{actdetref = R}} poserrmmval}{|\{ad
+          \in \text{actuation_data} \mid \text{actdetref = R}\}|}
+    ai_context:
+      synonyms:
+      - Average Position Error
+      - APE
+    x_sla:
+      kb_id: 3
+      depends_on: []
+      depends_on_concepts: []
+  - name: average_tcp_speed
+    description: Calculates the average speed of the Tool Center Point across all actuations for a specific robot.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, ATCS = \frac{\sum_{ad \in \text{actuation_data} \mid \text{actdetref = R}} tcpspeedval}{|\{ad
+          \in \text{actuation_data} \mid \text{actdetref = R}\}|}
+    ai_context:
+      synonyms:
+      - Average TCP Speed
+      - ATCS
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts: []
+  - name: recent_fault_prediction_score
+    description: The fault prediction score from the most recent maintenance record for a robot.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, \text{faultpredscore}(mf) \text{ where } mf \in \text{maintenance_and_fault}, \text{upkeeprobot}
+          = R, \text{and } \text{upkeepduedays}(mf) = \min_{mf' \in \text{maintenance_and_fault} \mid \text{upkeeprobot} =
+          R} \text{upkeepduedays}(mf').
+    ai_context:
+      synonyms:
+      - Recent Fault Prediction Score
+      - RFPS
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: minimum_remaining_useful_life
+    description: Finds the minimum Remaining Useful Life across all maintenance records for a specific robot.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, MRUL = \min_{mf \in \text{maintenance_and_fault} \mid \text{upkeeprobot = R}} rulhours
+    ai_context:
+      synonyms:
+      - Minimum Remaining Useful Life
+      - MRUL
+    x_sla:
+      kb_id: 6
+      depends_on: []
+      depends_on_concepts: []
+  - name: total_operating_hours
+    description: The maximum total operating hours recorded for the robot across all operations.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, TOH = \max_{o \in \text{operation} \mid \text{operbotdetref = R}} totopshrval
+    ai_context:
+      synonyms:
+      - Total Operating Hours
+      - TOH
+    x_sla:
+      kb_id: 7
+      depends_on: []
+      depends_on_concepts: []
+  - name: number_of_operations
+    description: Counts the number of operation records for a specific robot.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, NO = |\{o \in \text{operation} \mid \text{operbotdetref = R}\}|
+    ai_context:
+      synonyms:
+      - Number of Operations
+      - 'NO'
+    x_sla:
+      kb_id: 8
+      depends_on: []
+      depends_on_concepts: []
+  - name: total_program_cycles
+    description: Sums the program cycle counts across all operations for a specific robot.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, TPC = \sum_{o \in \text{operation} \mid \text{operbotdetref = R}} progcyclecount
+    ai_context:
+      synonyms:
+      - Total Program Cycles
+      - TPC
+    x_sla:
+      kb_id: 9
+      depends_on: []
+      depends_on_concepts: []
+  - name: weighted_fault_prediction_score
+    description: Calculates a weighted average fault prediction score, prioritizing recent records.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, WFPS = \frac{\sum_{mf \in \text{maintenance_and_fault} \mid \text{upkeeprobot = R}}
+          (faultpredscore \cdot w(mf))}{\sum_{mf \in \text{maintenance_and_fault} \mid \text{upkeeprobot = R}} w(mf)}, \text{where
+          } w(mf) = 1 / (1 + \text{upkeepduedays})
+    ai_context:
+      synonyms:
+      - Weighted Fault Prediction Score
+      - WFPS
+    x_sla:
+      kb_id: 30
+      depends_on: []
+      depends_on_concepts: []
+  - name: energy_efficiency_ratio
+    description: Measures energy efficiency by comparing energy usage to operating hours.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, EER = \frac{\sum_{ps \in \text{performance_and_safety} \mid \text{effectivenessrobot
+          = R}} energyusekwhval}{\text{TOH}}, \text{where TOH is used to normalize energy consumption.}
+    ai_context:
+      synonyms:
+      - Energy Efficiency Ratio
+      - EER
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - robot.total_operating_hours
+      depends_on_concepts: []
+  - name: joint_degradation_index
+    description: Computes a composite index of joint health based on temperature and vibration.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, JDI = \frac{\sum_{jc \in \text{joint_condition} \mid \text{jcdetref = R}} \sum_{i=1}^6
+          (jitempval_i / \text{MJT} + jivibval_i)}{\text{|}\{jc \in \text{joint_condition} \mid \text{jcdetref = R}\}| \cdot
+          6}, \text{where MJT normalizes temperatures, and jitempval_i, jivibval_i are joint i's temperature and vibration.}
+    ai_context:
+      synonyms:
+      - Joint Degradation Index
+      - JDI
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - robot.maximum_joint_temperature
+      depends_on_concepts: []
+  - name: operation_cycle_efficiency
+    description: Calculates the efficiency of program cycles relative to cycle time.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, OCE = \frac{\text{TPC}}{\sum_{o \in \text{operation} \mid \text{operbotdetref = R}}
+          cycletimesecval}
+    ai_context:
+      synonyms:
+      - Operation Cycle Efficiency
+      - OCE
+    x_sla:
+      kb_id: 33
+      depends_on:
+      - robot.total_program_cycles
+      depends_on_concepts: []
+  - name: safety_incident_score
+    description: Aggregates safety incidents from JSONB safety_metrics.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, SIS = \sum_{ps \in \text{performance_and_safety} \mid \text{effectivenessrobot =
+          R}} (safety_metrics->>'overloads'::int + safety_metrics->>'collisions'::int + safety_metrics->>'emergency_stops'::int
+          + safety_metrics->>'speed_violations'::int), \text{where JSONB fields are extracted and summed.}
+    ai_context:
+      synonyms:
+      - Safety Incident Score
+      - SIS
+    x_sla:
+      kb_id: 34
+      depends_on: []
+      depends_on_concepts: []
+  - name: maintenance_cost_trend
+    description: Estimates the trend in maintenance costs over time.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, MCT = \frac{\sum_{mf \in \text{maintenance_and_fault} \mid \text{upkeeprobot = R}}
+          \text{upkeepcostest} \cdot w(mf)}{\text{|}\{mf \in \text{maintenance_and_fault} \mid \text{upkeeprobot = R}\}|},
+          \text{where } w(mf) = \frac{1}{1 + \text{upkeepduedays}}
+    ai_context:
+      synonyms:
+      - Maintenance Cost Trend
+      - MCT
+    x_sla:
+      kb_id: 35
+      depends_on: []
+      depends_on_concepts: []
+  - name: controller_stress_index
+    description: Measures controller stress based on load and thermal metrics.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, CSI = \frac{\sum_{sc \in \text{system_controller} \mid \text{systemoverseerrobot
+          = R}} (controller_metrics->>'load_value'::float + controller_metrics->>'thermal_level'::float)}{\text{|}\{sc \in
+          \text{system_controller} \mid \text{systemoverseerrobot = R}\}|}, \text{where JSONB fields load_value and thermal_level
+          are averaged.}
+    ai_context:
+      synonyms:
+      - Controller Stress Index
+      - CSI
+    x_sla:
+      kb_id: 36
+      depends_on: []
+      depends_on_concepts: []
+  - name: tool_wear_rate
+    description: Estimates the rate of tool wear relative to program cycles.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, TWR = \frac{\sum_{ps \in \text{performance_and_safety} \mid \text{effectivenessrobot
+          = R}} toolwearpct}{\text{TPC}}, \text{where TPC normalizes tool wear percentage.}
+    ai_context:
+      synonyms:
+      - Tool Wear Rate
+      - TWR
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - robot.total_program_cycles
+      depends_on_concepts: []
+  - name: joint_torque_variance
+    description: Calculates the variance of joint torques to assess operational stability.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, JTV = \frac{\sum_{jp \in \text{joint_performance} \mid \text{jperfdetref = R}} \sum_{i=1}^6
+          ((joint_metrics->>'jointi'->>'torque'::float - \mu_i)^2)}{\text{|}\{jp \in \text{joint_performance} \mid \text{jperfdetref
+          = R}\}| \cdot 6}, \text{where } \mu_i = \frac{\sum_{jp} joint_metrics->>'jointi'->>'torque'::float}{\text{|}\{jp\}|},
+          \text{and jointi is joint i's metrics.}
+    ai_context:
+      synonyms:
+      - Joint Torque Variance
+      - JTV
+    x_sla:
+      kb_id: 38
+      depends_on: []
+      depends_on_concepts: []
+  - name: payload_utilization_ratio
+    description: Measures how close the robot operates to its payload capacity.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, PUR = \frac{\sum_{ad \in \text{actuation_data} \mid \text{actdetref = R}} payloadwval}{\text{(robot_details.payloadcapkg
+          where botdetref = R)} \cdot \text{|}\{ad \in \text{actuation_data} \mid \text{actdetref = R}\}|}, \text{where RAY
+          adjusts for age-related capacity changes if applicable.}
+    ai_context:
+      synonyms:
+      - Payload Utilization Ratio
+      - PUR
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - robot.robot_age_in_years
+      depends_on_concepts: []
+  - name: jdi_toh_regression_slope
+    description: Measures the linear relationship between Joint Degradation Index and Total Operating Hours using regression.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a set of robots meeting JDI > 1.5, MJT > 65, and TOH > 5000, the JDI-TOH Regression Slope is given
+          by \[ \text{slope} = \frac{n \sum (x_i y_i) - \sum x_i \sum y_i}{n \sum x_i^2 - (\sum x_i)^2} \] where \( y_i =
+          \text{JDI} \) (Joint Degradation Index for robot \( i \)), \( x_i = \text{TOH} \) (Total Operating Hours for robot
+          \( i \)), \( n \) is the number of qualifying robots, and sums are over all qualifying robots.
+    ai_context:
+      synonyms:
+      - JDI-TOH Regression Slope
+    x_sla:
+      kb_id: 50
+      depends_on:
+      - robot.joint_degradation_index
+      - robot.total_operating_hours
+      depends_on_concepts: []
+  - name: average_cycle_time
+    description: Calculates the average time in seconds for completing one program cycle
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, Average Cycle Time = \frac{\sum_{o \in \text{operation} \mid \text{operbotdetref
+          = R}} \text{cycletimesecval}}{|\{o \in \text{operation} \mid \text{operbotdetref = R}\}|}
+    ai_context:
+      synonyms:
+      - Average Cycle Time
+    x_sla:
+      kb_id: 51
+      depends_on: []
+      depends_on_concepts: []
+  - name: eer_rank
+    description: Ranks the Energy Efficiency Ratio within each application type to assess relative efficiency.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EER Rank = \text{PERCENT_RANK}() \text{ OVER } (\text{PARTITION BY } apptypeval \text{ ORDER BY } EER
+          \text{ DESC})}
+    ai_context:
+      synonyms:
+      - EER Rank
+    x_sla:
+      kb_id: 52
+      depends_on:
+      - robot.energy_efficiency_ratio
+      depends_on_concepts: []
+  - name: ape_rank
+    description: Ranks the Average Position Error within each controller type to assess relative precision.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a given robot R, APE Rank = \text{PERCENT_RANK}() \text{ OVER } (\text{PARTITION BY } ctrltypeval
+          \text{ ORDER BY } APE \text{ DESC})
+    ai_context:
+      synonyms:
+      - APE Rank
+    x_sla:
+      kb_id: 53
+      depends_on:
+      - robot.average_position_error
+      depends_on_concepts: []
+  - name: program_efficiency_rank
+    description: Ranks programs based on their average Operation Cycle Efficiency across robots.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a program P, Program Efficiency Rank = \text{DENSE_RANK}() \text{ OVER } (\text{ORDER BY } \text{AVG(program_oce)}
+          \text{ DESC}), \text{where program_oce is the Operation Cycle Efficiency for program P on each robot.}
+    ai_context:
+      synonyms:
+      - Program Efficiency Rank
+    x_sla:
+      kb_id: 54
+      depends_on:
+      - robot.operation_cycle_efficiency
+      depends_on_concepts: []
+  - name: efficiency_metrics
+    description: Aggregates efficiency-related metrics, including the most efficient program and average program Operation
+      Cycle Efficiency.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: For a model series, Efficiency Metrics = \text{jsonb_build_object}('most_efficient_program', \text{currprogval
+          with Program Efficiency Rank = 1}, 'avg_program_efficiency', \text{AVG(avg_program_oce)}), \text{where avg_program_oce
+          is the average Operation Cycle Efficiency per program.}
+    ai_context:
+      synonyms:
+      - Efficiency Metrics
+    x_sla:
+      kb_id: 55
+      depends_on:
+      - robot.operation_cycle_efficiency
+      depends_on_concepts: []
+  - name: robot_count
+    description: The number of distinct robots within a specific group (e.g., model series).
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Let M be the model series, \mathcal{R}_M be the set of unique robot identifiers in M. Then Robot Count
+          = |\mathcal{R}_M|
+    ai_context:
+      synonyms:
+      - Robot Count
+    x_sla:
+      kb_id: 56
+      depends_on: []
+      depends_on_concepts: []
+  - name: model_average_position_error
+    description: The average of the Average Position Error values for all robots within a specific model series.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Let M be the model series, \mathcal{R}_M be the set of unique robot identifiers in M. Then Model Avg Pos
+          Error = \frac{\sum_{R \in \mathcal{R}_M} \text{APE}(R)}{|\mathcal{R}_M|}
+    ai_context:
+      synonyms:
+      - Model Average Position Error
+    x_sla:
+      kb_id: 57
+      depends_on:
+      - robot.average_position_error
+      depends_on_concepts: []
+  - name: model_average_tcp_speed
+    description: The average of the Average TCP Speed values for all robots within a specific model series.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Let M be the model series, \mathcal{R}_M be the set of unique robot identifiers in M. Then Model Avg TCP
+          Speed = \frac{\sum_{R \in \mathcal{R}_M} \text{ATCS}(R)}{|\mathcal{R}_M|}
+    ai_context:
+      synonyms:
+      - Model Average TCP Speed
+    x_sla:
+      kb_id: 58
+      depends_on:
+      - robot.average_tcp_speed
+      depends_on_concepts: []
+  - name: model_average_max_operating_hours
+    description: The average of the maximum Total Operating Hours recorded for each robot within a specific model series.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Let M be the model series, \mathcal{R}_M be the set of unique robot identifiers in M. Then Model Avg Max
+          Ops Hours = \frac{\sum_{R \in \mathcal{R}_M} \text{TOH}(R)}{|\mathcal{R}_M|}
+    ai_context:
+      synonyms:
+      - Model Average Max Operating Hours
+    x_sla:
+      kb_id: 59
+      depends_on:
+      - robot.total_operating_hours
+      depends_on_concepts: []

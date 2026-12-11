@@ -1,0 +1,911 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: museum
+  description: LiveSQLBench-Base-Lite database 'museum' (SQLite).
+  ai_context:
+    concepts: 'High-Value Artifact: An artifact is considered high-value when its InsValueUSD exceeds $1,000,000 OR when both
+      HistSignRating and CultScore are in the top 10% of all artifacts.
+
+      Conservation Emergency: A situation where an artifact has ConserveStatus=''Critical'' AND a TreatPriority=''Urgent''.
+
+      Environmental Instability Event: Occurs when TempVar24h > 1°C OR HumVar24h > 3 within a 24-hour period.
+
+      Accelerated Deterioration Scenario: Occurs when MDR > 5 AND at least two SensitivityData values are ''High''.
+
+      Exhibition Rotation Candidate: An artifact is a rotation candidate when its current display duration exceeds 75% of
+      its DSD OR LER > 7.
+
+      Showcase Failure Risk: Occurs when SESR < 4 OR at least three of the following are true: SealCondition=''Poor'', MaintStatus=''Overdue'',
+      FilterStatus=''Replace Now'', SilicaGelStatus=''Replace Now''.
+
+      Conservation Budget Crisis: Occurs when CBE < 0.5 AND at least one artifact has ConserveStatus=''Critical'' and BudgetAllocStatus=''Insufficient''.
+
+      Dynasty Value Artifact: Artifacts from ''Ming'', ''Han'', or ''Tang'' dynasties that also have ResearchValRating > 8.
+
+      Visitor Crowd Risk: Occurs when VIR > 5 AND SecLevel=''Level 1'' for any artifact in the hall.
+
+      Organic Material Vulnerability: Artifacts with MatType=''Wood'', ''Textile'', or ''Paper'' AND EnvSensitivity=''High''
+      require specialized environmental controls with narrower humidity and temperature ranges than inorganic materials.
+
+      Critical Conservation Alert: An artifact that meets both the Conservation Emergency criteria AND has an AVS > 8.
+
+      High Deterioration Risk Artifact: An artifact that has TETL > 15 AND falls under the Accelerated Deterioration Scenario.
+
+      Exhibition Rotation Urgency: Occurs when an artifact is an Exhibition Rotation Candidate AND has an ERPS < 0.
+
+      Showcase Compatibility Issue: Occurs when SPA < 0 AND the artifact is classified as having High-Value.
+
+      Conservation Resource Crisis: Occurs when CRAE < 0.3 AND there is a Conservation Budget Crisis.
+
+      Dynasty Artifact at Risk: An artifact that qualifies as a Dynasty Value Artifact AND has a MAP > 3.
+
+      Environmental Control Failure: Occurs when ECI < 4 AND there is an Environmental Instability Event.
+
+      High Security Priority Artifact: An artifact that is classified as High-Value AND has an SRE > 5.
+
+      Visitor Traffic Safety Concern: Occurs when VCSF > 2 AND there is a Visitor Crowd Risk situation.
+
+      Organic Material Emergency: Occurs when an artifact falls under the Organic Material Vulnerability classification AND
+      has a TETL > 12.
+
+      High-Value Category: An artifact falls into ''Monetary High-Value'' category when its InsValueUSD exceeds $1,000,000.
+      It qualifies as ''Cultural/Historical High-Value'' when both its HistSignRating and CultScore are in the top 10% of
+      all artifacts (percentile rank = 1). Otherwise ''Other''.
+
+      ERPS Decision Threshold: When ERPS < 0, trigger ''Immediate Rotation''; otherwise ''Monitor''.
+
+      Light Exposure Thresholds: High sensitivity artifacts (textiles, paper) must not exceed 50 lux; Medium sensitivity (paintings,
+      wood) must not exceed 200 lux. Based on conservation research about light-induced deterioration rates.
+
+      Conservation Environment Chronology (CEC): CEC involves grouping readings (e.g., temperature, humidity, air pressure)
+      by fixed time intervals (such as by year) to discern patterns and inform conservation strategies.
+
+      Artifact Rarity & Valuation (ARV): Artifacts are categorized as ARV if their insurance value exceed $1,000,000.
+
+      Conservation Priority Level: ''High Priority'': CPI > 7 (Artifacts requiring immediate conservation attention); ''Medium
+      Priority'': 4 < CPI ≤ 7 (Artifacts needing monitoring and planned conservation); ''Low Priority'': CPI ≤ 4 (Artifacts
+      in stable condition).'
+    value_notes: 'Sensitivity Weight Values: EnvSensitivity: Low=1, Medium=5, High=10; LightSensitivity: Low=1, Medium=5,
+      High=10; TempSensitivity: Low=1, Medium=5, High=10; HumiditySensitivity: Low=1, Medium=5, High=10
+
+      ArtifactsCore.ConserveStatus: Values range from ''Excellent'' (recently conserved, no issues), ''Good'' (stable with
+      minor issues), ''Fair'' (stable but with noticeable issues), ''Poor'' (active deterioration), to ''Critical'' (severe
+      deterioration requiring immediate intervention).
+
+      ArtifactRatings.HistSignRating: A SMALLINT typically ranging from 1-10, where 1-3 indicates minor historical significance,
+      4-7 indicates moderate significance, and 8-10 indicates exceptional historical importance that fundamentally contributes
+      to our understanding of past cultures or events.
+
+      SensitivityData.LightSensitivity: Values include ''Low'' (can tolerate up to 300 lux, like stone artifacts), ''Medium''
+      (should be limited to 150-200 lux, like oil paintings), and ''High'' (restricted to 50 lux or less, like textiles and
+      works on paper).
+
+      SensitivityData.HumiditySensitivity: Values include ''Low'' (can tolerate 30-65% RH, like stone artifacts), ''Medium''
+      (requires 40-60% RH, like wood), and ''High'' (requires 45-55% RH with minimal fluctuation, like lacquer work).
+
+      ExhibitionHalls.CCTVCoverage: ''Full'' indicates 100% exhibition space coverage with overlapping cameras, ''Partial''
+      indicates 60-90% coverage with possible blind spots, and ''Limited'' indicates less than 60% coverage focusing only
+      on high-value areas.
+
+      Showcases.Airtightness: A REAL value typically ranging from 0.01 (extremely airtight, less than 0.01 air changes per
+      day) to 5.0 (poor airtightness, multiple air changes per day). Museum-grade showcases typically maintain values below
+      0.1.
+
+      EnvironmentalReadingsCore.TempC: Values typically range from 15-25°C, with 18-22°C being ideal for most collections.
+      Fluctuations greater than 2°C within 24 hours can stress materials. Values outside 10-30°C indicate environmental control
+      failure requiring immediate attention.
+
+      EnvironmentalReadingsCore.RelHumidity: Values typically range from 30-65%, with 45-55% being ideal for mixed collections.
+      Fluctuations greater than 5% within 24 hours can cause dimensional changes in organic materials. Values below 30% risk
+      embrittlement, while above 65% risk mold growth.
+
+      LightAndRadiationReadings.LightLux: Values in lux range from near-dark (5-10 lux) to typical indoor lighting (300-500
+      lux). Conservation standards recommend 50 lux for highly sensitive materials, 150-200 lux for paintings and wood, and
+      up to 300 lux for stone and metal. Daylight can exceed 10,000 lux and should be filtered.
+
+      AirQualityReadings.PM25Conc: Values represent PM2.5 concentration in µg/m³. Clean museum air should measure below 5
+      µg/m³. Values of 5-15 indicate acceptable conditions, 15-30 indicate potential risk to sensitive materials, and above
+      30 represent hazardous conditions requiring immediate air filtration review.'
+  datasets:
+  - name: museum.airqualityreadings
+    source: airqualityreadings
+    description: null
+    fields:
+    - name: aqrecordregistry
+      description: BIGSERIAL PRIMARY KEY, uniquely identifying each air-quality reading record.
+    - name: envreadref
+      description: BIGINT FOREIGN KEY referencing EnvironmentalReadingsCore(EnvReadRegistry). Links this record to its main
+        environmental reading.
+    - name: co2ppm
+      description: 'SMALLINT measuring CO2 concentration in parts per million (ppm). Typical range: 300–2000.'
+    - name: tvocppb
+      description: INT capturing total volatile organic compounds in parts per billion (ppb).
+    - name: ozoneppb
+      description: INT indicating ozone concentration in ppb.
+    - name: so2ppb
+      description: SMALLINT for sulfur dioxide concentration in ppb.
+    - name: no2ppb
+      description: BIGINT for nitrogen dioxide concentration in ppb.
+    - name: pm25conc
+      description: REAL measuring particulate matter (PM2.5) in µg/m³ or a similar metric.
+    - name: pm10conc
+      description: NUMERIC(5,2) measuring PM10 concentration, possibly µg/m³ as well.
+    - name: hchoconc
+      description: NUMERIC(7,4) for formaldehyde (HCHO) concentration (e.g., mg/m³ or another scale).
+    - name: airexrate
+      description: NUMERIC(4,1) indicating air exchange rate (e.g., air changes per hour).
+    - name: airvelms
+      description: NUMERIC(5,2) capturing air velocity in meters per second (m/s).
+  - name: museum.artifactratings
+    source: artifactratings
+    description: null
+    fields:
+    - name: ratingrecordregistry
+      description: BIGSERIAL PRIMARY KEY, unique ID for each rating record.
+    - name: artref
+      description: CHAR(10) FOREIGN KEY referencing ArtifactsCore(ArtRegistry). Links the record to a specific artifact.
+    - name: histsignrating
+      description: SMALLINT rating for historical significance (scale is flexible).
+    - name: researchvalrating
+      description: INT rating for research value (range is flexible).
+    - name: exhibitvalrating
+      description: INT rating evaluating the artifact’s exhibition value (scale is flexible).
+    - name: cultscore
+      description: SMALLINT measuring the artifact’s cultural importance (common range or flexible scale).
+    - name: publicaccessrating
+      description: SMALLINT rating the artifact’s public accessibility or appeal (scale is flexible).
+    - name: eduvaluerating
+      description: BIGINT rating for how much educational value the artifact provides (scale is flexible).
+    - name: conservediff
+      description: 'VARCHAR(100) describing difficulty in conserving the artifact (possible values: ''Medium'', ''High'',
+        ''Low'').'
+    - name: treatcomplexity
+      description: 'CHAR(10) indicating treatment complexity (possible values: ''Complex'', ''Moderate'', ''Simple'').'
+    - name: matstability
+      description: 'VARCHAR(30) for material stability classification (possible values: ''Unstable'', ''Stable'', ''Moderate'').'
+    - name: deteriorrate
+      description: TEXT field detailing the specific deterioration rate or pattern (e.g., 'Moderate', 'Rapid', 'Slow').
+  - name: museum.artifactscore
+    source: artifactscore
+    description: null
+    fields:
+    - name: artregistry
+      description: CHAR(10) PRIMARY KEY uniquely identifying each artifact record (e.g., 'ART000012').
+    - name: artname
+      description: VARCHAR(100) providing the artifact’s name or label (free text, no strict list).
+    - name: artdynasty
+      description: VARCHAR(50) indicating the historical period/era/dynasty (e.g., 'Ming', 'Song', 'Qing', 'Han', 'Tang',
+        'Yuan'). No strict enumeration.
+    - name: artageyears
+      description: INT denoting the artifact’s approximate age in years (any integer value).
+    - name: mattype
+      description: CHAR(30) showing the artifact’s primary material (e.g., 'Stone', 'Textile', 'Bronze', 'Jade', 'Wood', 'Ceramic',
+        'Paper'). Could be enumerated by your policy but often open-ended.
+    - name: conservestatus
+      description: VARCHAR(150) describing the artifact’s current conservation condition. Possible values might include 'Excellent',
+        'Good', 'Fair', 'Poor', 'Critical'.
+  - name: museum.artifactsecurityaccess
+    source: artifactsecurityaccess
+    description: null
+    fields:
+    - name: secrecordregistry
+      description: A BIGSERIAL primary key uniquely identifying each artifact security/access record.
+    - name: artref
+      description: A CHAR(10) NOT NULL foreign key referencing ArtifactsCore(ArtRegistry). Links this security record to a
+        specific artifact.
+    - name: ratingref
+      description: A BIGINT foreign key referencing ArtifactRatings(RatingRecordRegistry). Associates this security record
+        with a particular artifact rating, if relevant.
+    - name: loanstatus
+      description: 'A CHAR(15) indicating the artifact’s loan status (possible values: ''On Loan'', ''Available'', ''Not Available'').'
+    - name: insvalueusd
+      description: A NUMERIC(15,2) specifying the artifact’s insured value in USD.
+    - name: seclevel
+      description: 'A VARCHAR(50) describing the security level (possible values: ''Level 3'', ''Level 2'', ''Level 1'').'
+    - name: accessrestrictions
+      description: 'A TEXT field detailing constraints on handling/viewing (possible values: ''Public'', ''Restricted'', ''Limited'').'
+    - name: docustatus
+      description: 'A VARCHAR(60) indicating the completeness of documentation (possible values: ''Updating'', ''Partial'',
+        ''Complete'').'
+    - name: photodocu
+      description: 'A VARCHAR(100) noting photographic documentation status (possible values: ''Outdated'', ''Required'',
+        ''Recent'').'
+    - name: condreportstatus
+      description: 'A VARCHAR(80) describing the artifact’s condition report status (possible values: ''Current'', ''Due'',
+        ''Overdue'').'
+    - name: conserverecstatus
+      description: 'A CHAR(20) summarizing conservation record status (possible values: ''Review Required'', ''Pending'',
+        ''Updated'').'
+    - name: researchaccessstatus
+      description: 'A VARCHAR(40) indicating if the artifact is open to researchers (possible values: ''Limited'', ''Available'',
+        ''Restricted'').'
+    - name: digitalrecstatus
+      description: 'A TEXT field specifying any digital records or scans (possible values: ''In Progress'', ''Partial'', ''Complete'').'
+  - name: museum.conditionassessments
+    source: conditionassessments
+    description: null
+    fields:
+    - name: conditionassessregistry
+      description: BIGSERIAL PRIMARY KEY, unique ID for each condition assessment record.
+    - name: artrefexamined
+      description: TEXT NOT NULL FOREIGN KEY referencing ArtifactsCore(ArtRegistry). Links to the artifact under assessment.
+        (In practice, should match CHAR(10) type if needed.)
+    - name: showcaserefexamined
+      description: TEXT FOREIGN KEY referencing Showcases(ShowcaseReg). Ties the record to the showcase if it was part of
+        the assessment.
+    - name: lightreadrefobserved
+      description: BIGINT FOREIGN KEY referencing LightAndRadiationReadings(LightRadRegistry). Associates the assessment with
+        relevant light data.
+    - name: condassessscore
+      description: INT rating or score representing the artifact/showcase condition (scale is flexible).
+    - name: conserveassessdate
+      description: DATE when the conservation assessment took place.
+    - name: nextassessdue
+      description: DATE by which the next condition assessment should occur.
+  - name: museum.conservationandmaintenance
+    source: conservationandmaintenance
+    description: null
+    fields:
+    - name: conservemaintregistry
+      description: A BIGSERIAL primary key uniquely identifying each record of conservation and maintenance.
+    - name: artrefmaintained
+      description: A CHAR(10) NOT NULL foreign key referencing ArtifactsCore(ArtRegistry). Ties this record to the maintained
+        artifact.
+    - name: hallrefmaintained
+      description: A CHAR(8) foreign key referencing ExhibitionHalls(HallRegistry), if the conservation applies to a specific
+        hall area.
+    - name: surfreadrefobserved
+      description: A BIGINT foreign key referencing SurfaceAndPhysicalReadings(SurfPhysRegistry). Links to surface/physical
+        readings used in this maintenance record.
+    - name: conservetreatstatus
+      description: 'A VARCHAR(50) describing the status of conservation treatment (possible values: ''In Progress'', ''Not
+        Required'', ''Scheduled'').'
+    - name: treatpriority
+      description: 'A CHAR(10) indicating the priority of the treatment (possible values: ''High'', ''Medium'', ''Low'', ''Urgent'').'
+    - name: lastcleaningdate
+      description: A DATE specifying the last cleaning date of the artifact/hall/showcase.
+    - name: nextcleaningdue
+      description: A DATE indicating when the next cleaning is scheduled or recommended.
+    - name: cleanintervaldays
+      description: A SMALLINT capturing the recommended cleaning interval in days.
+    - name: maintlog
+      description: 'A TEXT field describing any notes, log details, or issues encountered during maintenance activities (possible
+        values: ''Updated'', ''Pending'', ''Review'').'
+    - name: incidentreportstatus
+      description: 'A VARCHAR(50) summarizing the status of any incident reports (possible values: ''Closed'', ''Open'').'
+    - name: emergencydrillstatus
+      description: A CHAR(15) indicating whether emergency drills are 'Current', 'Overdue', 'Due', etc.
+    - name: stafftrainstatus
+      description: 'A VARCHAR(20) describing staff training status (possible values: ''Current'', ''Overdue'', ''Due'').'
+    - name: budgetallocstatus
+      description: 'A VARCHAR(50) describing budget allocation status (possible values: ''Review Required'', ''Insufficient'',
+        ''Adequate'').'
+    - name: maintbudgetstatus
+      description: A CHAR(15) indicating if the current maintenance budget is 'Limited', 'Depleted', 'Available', etc.
+    - name: conservefreq
+      description: 'A VARCHAR(30) describing the frequency of conservation efforts (possible values: ''Rare'', ''Occasional'',
+        ''Frequent'').'
+    - name: intervhistory
+      description: 'A TEXT field detailing the intervention or treatment history (possible values: ''Extensive'', ''Minimal'',
+        ''Moderate'').'
+    - name: prevtreatments
+      description: A SMALLINT counting how many significant treatments have been done previously on this artifact/hall.
+    - name: treateffectiveness
+      description: 'A VARCHAR(100) summarizing how effective previous treatments were (possible values: ''Low'', ''Medium'',
+        ''High'').'
+    - name: reversibilitypotential
+      description: 'A TEXT field describing if and how treatments can be reversed (possible values: ''Medium'', ''High'',
+        ''Low'').'
+  - name: museum.environmentalreadingscore
+    source: environmentalreadingscore
+    description: null
+    fields:
+    - name: envreadregistry
+      description: BIGSERIAL PRIMARY KEY, uniquely identifying each environmental reading record.
+    - name: monitorcode
+      description: CHAR(10) identifier for the monitoring device or sensor (e.g., 'MON000001').
+    - name: readtimestamp
+      description: TIMESTAMP NOT NULL indicating the date and time the reading was recorded.
+    - name: showcaseref
+      description: CHAR(12) FOREIGN KEY referencing Showcases(ShowcaseReg), linking the reading to a specific showcase being
+        monitored.
+    - name: tempc
+      description: SMALLINT representing the measured temperature in Celsius.
+    - name: tempvar24h
+      description: REAL showing the 24-hour variation in temperature (in °C).
+    - name: relhumidity
+      description: INT capturing the relative humidity percentage (0–100).
+    - name: humvar24h
+      description: SMALLINT indicating the 24-hour variation in humidity (percentage points).
+    - name: airpresshpa
+      description: REAL specifying the measured air pressure in hectopascals (hPa).
+  - name: museum.exhibitionhalls
+    source: exhibitionhalls
+    description: null
+    fields:
+    - name: hallrecord
+      description: null
+    - name: cctvcoverage
+      description: 'VARCHAR(100) describing the CCTV coverage (possible values: ''Partial'', ''Full'', ''Limited'').'
+    - name: motiondetectstatus
+      description: 'VARCHAR(50) summarizing motion detection status (possible values: ''Active'', ''Maintenance'', ''Partial'').'
+    - name: alarmsysstatus
+      description: 'CHAR(15) for alarm system status (possible values: ''Armed'', ''Maintenance'', ''Partial'').'
+    - name: accessctrlstatus
+      description: 'VARCHAR(80) describing the level of access control (possible values: ''Maintenance'', ''Active'', ''Partial'').'
+    - name: visitorcountdaily
+      description: INT representing the typical or observed daily visitor count (unbounded integer).
+    - name: visitorflowrate
+      description: 'SMALLINT indicating how many visitors pass through (possible values: ''Low'', ''Medium'', ''High'').'
+    - name: visitordwellmin
+      description: SMALLINT specifying the average dwell time (in minutes) per visitor.
+    - name: visitorbehaviornotes
+      description: TEXT field for any additional notes on visitor behaviors, traffic patterns, or compliance issues.
+  - name: museum.lightandradiationreadings
+    source: lightandradiationreadings
+    description: null
+    fields:
+    - name: lightradregistry
+      description: BIGSERIAL PRIMARY KEY, uniquely identifying each light/radiation reading.
+    - name: envreadref
+      description: BIGINT FOREIGN KEY referencing EnvironmentalReadingsCore(EnvReadRegistry). Associates light data with an
+        existing environment reading.
+    - name: lightlux
+      description: INT measuring visible light intensity in lux.
+    - name: uvuwcm2
+      description: NUMERIC(6,2) capturing UV radiation in microwatts per cm² (µW/cm²).
+    - name: irwm2
+      description: NUMERIC(6,2) measuring infrared radiation in W/m².
+    - name: visibleexplxh
+      description: INT indicating total visible light exposure over time in lux-hours (Lx·h).
+  - name: museum.riskassessments
+    source: riskassessments
+    description: null
+    fields:
+    - name: riskassessregistry
+      description: A BIGSERIAL primary key uniquely identifying each risk assessment record.
+    - name: artrefconcerned
+      description: A CHAR(10) NOT NULL foreign key referencing ArtifactsCore(ArtRegistry), linking this record to a specific
+        artifact.
+    - name: hallrefconcerned
+      description: A CHAR(8) foreign key referencing ExhibitionHalls(HallRegistry), indicating which hall is involved in this
+        risk assessment (if any).
+    - name: riskassesslevel
+      description: 'A VARCHAR(50) describing the level of risk (possible values: ''Medium'', ''High'', ''Low'').'
+    - name: emergresponseplan
+      description: 'A TEXT field outlining the emergency response procedures if the risk materializes (possible values: ''Review
+        Required'', ''Under Revision'', ''Updated'').'
+    - name: evacpriority
+      description: 'A CHAR(15) indicating the priority for evacuation (possible values: ''Priority 3'', ''Priority 1'', ''Priority
+        2'').'
+    - name: handlerestrictions
+      description: 'A VARCHAR(100) describing any handling restrictions (possible values: ''Minimal'', ''Strict'').'
+    - name: conservepriorityscore
+      description: A SMALLINT rating (e.g., 1–10) indicating the urgency or priority for conservation actions based on identified
+        risks.
+  - name: museum.sensitivitydata
+    source: sensitivitydata
+    description: null
+    fields:
+    - name: sensitivityregistry
+      description: BIGSERIAL PRIMARY KEY, unique ID for each record of sensitivity details.
+    - name: artref
+      description: CHAR(10) FOREIGN KEY referencing ArtifactsCore(ArtRegistry).
+    - name: envsensitivity
+      description: 'CHAR(20) for overall environmental sensitivity (possible values: ''Low'', ''High'', ''Medium'').'
+    - name: lightsensitivity
+      description: 'VARCHAR(80) describing light/UV sensitivity (possible values: ''High'', ''Low'', ''Medium'').'
+    - name: tempsensitivity
+      description: 'VARCHAR(50) summarizing temperature tolerance (possible values: ''High'', ''Low'', ''Medium'').'
+    - name: humiditysensitivity
+      description: 'TEXT detailing humidity requirements or maximum humidity tolerance (possible values: ''Medium'', ''High'',
+        ''Low'').'
+    - name: vibrasensitivity
+      description: 'CHAR(20) describing vibration tolerance (possible values: ''Medium'', ''High'', ''Low'').'
+    - name: pollutantsensitivity
+      description: 'VARCHAR(100) indicating susceptibility to pollutants (possible values: ''High'', ''Medium'', ''Low'').'
+    - name: pestsensitivity
+      description: 'TEXT describing vulnerability to pests (possible values: ''High'', ''Low'', ''Medium'').'
+    - name: handlesensitivity
+      description: 'CHAR(20) for handling sensitivity (possible values: ''Medium'', ''Low'', ''High'').'
+    - name: transportsensitivity
+      description: 'VARCHAR(50) specifying special packaging needs (possible values: ''High'', ''Low'', ''Medium'').'
+    - name: displaysensitivity
+      description: 'VARCHAR(120) noting special display requirements (possible values: ''Low'', ''High'', ''Medium'').'
+    - name: storagesensitivity
+      description: 'TEXT detailing storage conditions (possible values: ''Medium'', ''Low'', ''High'').'
+  - name: museum.showcases
+    source: showcases
+    description: null
+    fields:
+    - name: showcasereg
+      description: CHAR(12) PRIMARY KEY for identifying each showcase (e.g., 'SHOW00000012').
+    - name: hallref
+      description: CHAR(8) FOREIGN KEY referencing ExhibitionHalls(HallRegistry). Connects the showcase to a particular hall.
+    - name: airtightness
+      description: REAL measuring the physical seal quality, often tested as a numeric rating or leakage rate.
+    - name: showcasematerial
+      description: 'VARCHAR(80) describing the material (possible values: ''Tempered Glass'', ''Glass'', ''Acrylic'').'
+    - name: sealcondition
+      description: 'VARCHAR(30) indicating the seal’s condition (possible values: ''Poor'', ''Excellent'', ''Good'', ''Fair'').'
+    - name: maintstatus
+      description: 'CHAR(15) for the showcase’s maintenance status (possible values: ''Overdue'', ''Due'', ''Good'').'
+    - name: filterstatus
+      description: 'TEXT detailing installed filters (possible values: ''Replace Now'', ''Replace Soon'', ''Clean'').'
+    - name: silicagelstatus
+      description: 'CHAR(20) noting the condition of silica gel (possible values: ''Active'', ''Replace Soon'', ''Replace
+        Now'').'
+    - name: silicagelchangedate
+      description: DATE of the last silica gel replacement or recharge.
+    - name: humiditybuffercap
+      description: SMALLINT rating or index of the showcase’s capacity to buffer humidity.
+    - name: pollutantabsorbcap
+      description: NUMERIC(5,2) for the pollutant absorption capacity (quantity or threshold).
+    - name: leakrate
+      description: REAL specifying the rate of air leakage, often tested to ensure stable internal conditions.
+    - name: pressurepa
+      description: BIGINT capturing the internal pressure (in pascals) if pressurization is used.
+    - name: inertgassysstatus
+      description: 'VARCHAR(50) describing any inert gas system status (possible values: ''Active'', ''Standby'', ''Maintenance'').'
+    - name: firesuppresssys
+      description: 'VARCHAR(50) summarizing fire suppression condition (possible values: ''Maintenance'', ''Active'', ''Standby'').'
+    - name: empowerstatus
+      description: 'CHAR(10) indicating emergency power readiness (possible values: ''Testing'', ''Active'', ''Standby'').'
+    - name: backupsysstatus
+      description: 'TEXT describing any backup systems (possible values: ''Ready'', ''Maintenance'', ''Testing'') and their
+        condition.'
+  - name: museum.surfaceandphysicalreadings
+    source: surfaceandphysicalreadings
+    description: null
+    fields:
+    - name: surfphysregistry
+      description: BIGSERIAL PRIMARY KEY, unique ID for each surface/physical reading record.
+    - name: envreadref
+      description: BIGINT FOREIGN KEY referencing EnvironmentalReadingsCore(EnvReadRegistry). Ties surface data to a general
+        environment reading.
+    - name: vibralvlmms2
+      description: REAL measuring vibration level in mm/s² (millimeters per second squared).
+    - name: noisedb
+      description: SMALLINT capturing noise level in decibels (dB).
+    - name: dustaccummgm2
+      description: NUMERIC(5,2) for dust accumulation in milligrams per square meter (mg/m²).
+    - name: microbialcountcfu
+      description: INT counting colony-forming units (CFU) of microbes on surfaces.
+    - name: moldriskidx
+      description: NUMERIC(4,2) representing a calculated mold risk index (e.g., 0–10).
+    - name: pestactivitylvl
+      description: VARCHAR(50) noting observed pest activity (could be enumerations like 'Medium', 'Low', 'High').
+    - name: pesttrapcount
+      description: SMALLINT indicating how many pests were caught in traps (if applicable).
+    - name: pestspeciesdetected
+      description: TEXT listing pest species observed or identified (e.g., 'Beetles', 'Booklice', 'Moths', 'Silverfish').
+    - name: surfaceph
+      description: NUMERIC(3,1) measuring pH on the artifact’s surface.
+    - name: matmoistcontent
+      description: NUMERIC(4,2) for the material’s moisture content in percentage (0–100%).
+    - name: saltcrystalrisk
+      description: 'CHAR(20) describing risk of salt crystallization (possible values: ''High'', ''Low'', ''Medium'').'
+    - name: metalcorroderate
+      description: NUMERIC(4,2) capturing corrosion rate for metal surfaces, e.g., mg/cm² per day.
+    - name: organicdegradidx
+      description: NUMERIC(4,2) measuring potential organic degradation (e.g., 0–10 scale).
+    - name: colorchangedeltae
+      description: REAL indicating color change (Delta E) measurement.
+    - name: surfacetempc
+      description: NUMERIC(5,2) temperature of the surface in Celsius.
+    - name: surfacerh
+      description: NUMERIC(4,1) relative humidity at the surface (percentage).
+    - name: condenserisk
+      description: 'VARCHAR(60) describing condensation risk level (possible values: ''Medium'', ''High'', ''Low'').'
+    - name: thermalimgstatus
+      description: 'CHAR(15) summarizing thermal imaging results (possible values: ''Normal'', ''Critical'', ''Attention Required'').'
+    - name: structstability
+      description: 'VARCHAR(50) describing structural stability (possible values: ''Stable'', ''Minor Issues'', ''Major Issues'').'
+    - name: crackmonitor
+      description: 'TEXT field noting crack monitoring details (possible values: ''Significant Changes'', ''Minor Changes'',
+        ''No Changes'').'
+    - name: deformmm
+      description: NUMERIC(5,2) measuring any deformation in millimeters.
+    - name: wtchangepct
+      description: NUMERIC(6,5) capturing weight change in percentage (e.g., 0.00001–99.99999).
+    - name: surfdustcoverage
+      description: SMALLINT representing the percentage of surface area covered by dust (0–100%).
+    - name: o2concentration
+      description: NUMERIC(4,2) measuring oxygen concentration (e.g., 21.00% for normal air).
+    - name: n2concentration
+      description: NUMERIC(4,2) measuring nitrogen concentration (often ~78.00% in air).
+  - name: museum.usagerecords
+    source: usagerecords
+    description: null
+    fields:
+    - name: usagerecordregistry
+      description: A BIGSERIAL primary key uniquely identifying each usage record.
+    - name: artrefused
+      description: A CHAR(10) NOT NULL foreign key referencing ArtifactsCore(ArtRegistry), indicating which artifact is being
+        used.
+    - name: showcaserefused
+      description: A CHAR(12) foreign key referencing Showcases(ShowcaseReg) if a showcase is involved in the usage.
+    - name: sensdatalink
+      description: A BIGINT foreign key referencing SensitivityData(SensitivityRegistry). Links usage requirements to known
+        sensitivities.
+    - name: displayrotatesched
+      description: 'A CHAR(20) describing how often the artifact is rotated (possible values: ''Permanent'', ''Resting'',
+        ''Active'').'
+    - name: displaydurmonths
+      description: A SMALLINT indicating how many months the artifact is displayed in a single rotation.
+    - name: restperiodmonths
+      description: A SMALLINT for how many months the artifact rests between rotations.
+    - name: displayreqs
+      description: 'A VARCHAR(120) listing any special display requirements (possible values: ''Special'', ''Standard'', ''Custom'').'
+    - name: storagereqs
+      description: 'A VARCHAR(60) describing special storage requirements (possible values: ''Standard'', ''Custom'', ''Special'').'
+    - name: handlingreqs
+      description: 'A VARCHAR(80) specifying guidelines for handling (possible values: ''Custom'', ''Special'', ''Standard'').'
+    - name: transportreqs
+      description: 'A TEXT field detailing transport requirements (possible values: ''Custom'', ''Special'', ''Standard'').'
+    - name: packingreqs
+      description: 'A VARCHAR(90) summarizing packing methods (possible values: ''Custom'', ''Special'', ''Standard'').'
+    - name: resaccessfreq
+      description: 'A CHAR(10) indicating how often the artifact is accessed for research (possible values: ''Frequent'',
+        ''Rare'', ''Occasional'').'
+    - name: publicdispfreq
+      description: 'A CHAR(15) describing how often the artifact goes on public display (possible values: ''Frequent'', ''Occasional'',
+        ''Rare'').'
+    - name: loanfreq
+      description: 'A CHAR(12) specifying how frequently the artifact is loaned out (possible values: ''Occasional'', ''Frequent'',
+        ''Rare'').'
+    - name: handlefreq
+      description: 'A CHAR(10) indicating how frequently the artifact is handled (possible values: ''Rare'', ''Frequent'',
+        ''Occasional'').'
+    - name: docufreq
+      description: 'A VARCHAR(20) describing how often documentation is updated (possible values: ''Frequent'', ''Rare'',
+        ''Occasional'').'
+    - name: monitorfreq
+      description: 'A VARCHAR(35) for how often the artifact is monitored (possible values: ''Monthly'', ''Daily'', ''Weekly'').'
+    - name: assessfreq
+      description: 'A CHAR(15) for the frequency of condition assessments (possible values: ''Monthly'', ''Quarterly'', ''Annually'').'
+    - name: maintfreq
+      description: 'A CHAR(15) indicating the maintenance schedule (possible values: ''Monthly'', ''Weekly'', ''Quarterly'').'
+    - name: inspectfreq
+      description: 'A CHAR(15) describing the routine inspection frequency (possible values: ''Weekly'', ''Monthly'', ''Daily'').'
+    - name: calibfreq
+      description: 'A CHAR(15) stating how often instruments are calibrated (possible values: ''Monthly'', ''Quarterly'',
+        ''Annually'').'
+    - name: certstatus
+      description: 'A VARCHAR(40) noting any certification status (possible values: ''Expired'', ''Current'', ''Pending'').'
+    - name: compliancestatus
+      description: 'A VARCHAR(55) summarizing compliance (possible values: ''Non-compliant'', ''Partial'', ''Compliant'').'
+    - name: auditstatus
+      description: 'A CHAR(10) indicating the result of a related audit (possible values: ''Passed'', ''Pending'', ''Failed'').'
+    - name: qualityctrlstatus
+      description: 'A VARCHAR(70) describing quality control status (possible values: ''Failed'', ''Passed'', ''Review'').'
+  metrics:
+  - name: conservation_priority_index
+    description: Calculates the overall conservation priority for an artifact based on multiple factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: 'CPI = \frac{(HistSignRating + ResearchValRating + CultScore) \times (10 - ConserveStatus)}{30}, \text{where
+          ConserveStatus is numerically mapped: Excellent=1, Good=3, Fair=5, Poor=7, Critical=10}'
+    ai_context:
+      synonyms:
+      - Conservation Priority Index
+      - CPI
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: environmental_risk_factor
+    description: Quantifies the overall environmental risk to an artifact based on its sensitivities.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ERF = \frac{\sum_{i \in sensitivities} SensWeight_i}{|sensitivities|}, \text{where sensitivities includes
+          EnvSensitivity, LightSensitivity, TempSensitivity, etc, with value mapping based on Sensitivity Weight Values.}
+    ai_context:
+      synonyms:
+      - Environmental Risk Factor
+      - ERF
+    x_sla:
+      kb_id: 2
+      depends_on: []
+      depends_on_concepts:
+      - Sensitivity Weight Values
+  - name: artifact_vulnerability_score
+    description: Comprehensive score indicating how vulnerable an artifact is based on its conservation priority and environmental
+      sensitivities.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: AVS = CPI \times ERF, \text{where higher scores indicate artifacts requiring more urgent attention}
+    ai_context:
+      synonyms:
+      - Artifact Vulnerability Score
+      - AVS
+    x_sla:
+      kb_id: 3
+      depends_on:
+      - museum.conservation_priority_index
+      - museum.environmental_risk_factor
+      depends_on_concepts: []
+  - name: display_safety_duration
+    description: Calculates the recommended maximum display duration for an artifact based on its sensitivities.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: DSD = \frac{BaseDuration \times (10 - LightSensWeight) \times (10 - TempSensWeight) \times (10 - HumidSensWeight)}{1000},
+          \text{where BaseDuration=36 months, and SensWeight uses Sensitivity Weight Values.}
+    ai_context:
+      synonyms:
+      - Display Safety Duration
+      - DSD
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts:
+      - Sensitivity Weight Values
+  - name: showcase_environmental_stability_rating
+    description: Measures how well a showcase maintains stable environmental conditions.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SESR = 10 - \frac{(TempVar24h + \frac{HumVar24h}{5} + LeakRate)}{3}, \text{where higher scores indicate
+          more stable showcases}
+    ai_context:
+      synonyms:
+      - Showcase Environmental Stability Rating
+      - SESR
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: artifact_exhibition_compatibility
+    description: Determines how compatible an artifact is with its current showcase environment.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: AEC = 10 - |ERF - SESR|, \text{where a score closer to 10 indicates better compatibility}
+    ai_context:
+      synonyms:
+      - Artifact Exhibition Compatibility
+      - AEC
+    x_sla:
+      kb_id: 6
+      depends_on:
+      - museum.environmental_risk_factor
+      - museum.showcase_environmental_stability_rating
+      depends_on_concepts: []
+  - name: material_deterioration_rate
+    description: Estimates the rate of material deterioration based on environmental factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MDR = \frac{ArtAgeYears \times ERF \times (RelHumidity - 50)^2 \times TempC}{100000}, \text{where higher
+          values indicate faster deterioration}
+    ai_context:
+      synonyms:
+      - Material Deterioration Rate
+      - MDR
+    x_sla:
+      kb_id: 7
+      depends_on:
+      - museum.environmental_risk_factor
+      depends_on_concepts: []
+  - name: light_exposure_risk
+    description: Quantifies the risk from light exposure based on artifact sensitivity and current light levels.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: LER = \frac{LightLux \times LightSensWeight \times VisibleExpLxh}{1000}, \text{where LightSensWeight uses
+          Sensitivity Weight Values}
+    ai_context:
+      synonyms:
+      - Light Exposure Risk
+      - LER
+    x_sla:
+      kb_id: 8
+      depends_on: []
+      depends_on_concepts:
+      - Sensitivity Weight Values
+  - name: conservation_budget_efficiency
+    description: Measures the efficiency of conservation budget allocation relative to artifact importance.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CBE = \frac{\sum_{i \in artifacts} (CPI_i \times BudgetRatio_i)}{|artifacts|}, \text{where BudgetRatio
+          is the proportion of total conservation budget allocated to each artifact}
+    ai_context:
+      synonyms:
+      - Conservation Budget Efficiency
+      - CBE
+    x_sla:
+      kb_id: 9
+      depends_on:
+      - museum.conservation_priority_index
+      depends_on_concepts: []
+  - name: visitor_impact_risk
+    description: Assesses the risk posed by visitor traffic to artifacts in exhibition halls.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: 'VIR = \frac{VisitorCountDaily \times VisitorFlowRate \times VisitorDwellMin}{1000}, \text{where VisitorFlowRate
+          is numerically mapped: Low=1, Medium=3, High=5}'
+    ai_context:
+      synonyms:
+      - Visitor Impact Risk
+      - VIR
+    x_sla:
+      kb_id: 10
+      depends_on: []
+      depends_on_concepts: []
+  - name: total_environmental_threat_level
+    description: Comprehensive measurement of all environmental threats to an artifact based on multiple risk factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TETL = ERF + LER + (MDR × 2), where ERF is the Environmental Risk Factor, LER is the Light Exposure Risk,
+          and MDR is the Material Deterioration Rat.
+    ai_context:
+      synonyms:
+      - Total Environmental Threat Level
+      - TETL
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - museum.environmental_risk_factor
+      - museum.light_exposure_risk
+      - museum.material_deterioration_rate
+      depends_on_concepts: []
+  - name: showcase_protection_adequacy
+    description: Measures how well a showcase protects its artifacts based on its stability and the artifacts' requirements.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SPA = SESR - (ERF × 0.5), where SESR is the Showcase Environmental Stability Rating and ERF is the Environmental
+          Risk Factor. Positive values indicate adequate protection.
+    ai_context:
+      synonyms:
+      - Showcase Protection Adequacy
+      - SPA
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - museum.environmental_risk_factor
+      - museum.showcase_environmental_stability_rating
+      depends_on_concepts: []
+  - name: conservation_backlog_risk
+    description: Quantifies the risk associated with delayed conservation treatments.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CBR = (CPI × (Days since LastCleaningDate - CleanIntervalDays)) ÷ 100, where CPI is the Conservation Priority
+          Index. Higher values indicate higher risk from delayed conservation.
+    ai_context:
+      synonyms:
+      - Conservation Backlog Risk
+      - CBR
+    x_sla:
+      kb_id: 33
+      depends_on:
+      - museum.conservation_priority_index
+      depends_on_concepts: []
+  - name: visitor_capacity_safety_factor
+    description: Determines the safe visitor capacity for exhibition halls containing sensitive artifacts.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: VCSF = VIR ÷ (AVS × 0.1), where VIR is the Visitor Impact Risk and AVS is the Artifact Vulnerability Score.
+          Lower values indicate safer visitor capacities.
+    ai_context:
+      synonyms:
+      - Visitor Capacity Safety Factor
+      - VCSF
+    x_sla:
+      kb_id: 34
+      depends_on:
+      - museum.artifact_vulnerability_score
+      - museum.visitor_impact_risk
+      depends_on_concepts: []
+  - name: exhibition_safety_quotient
+    description: Comprehensive safety rating for an exhibition based on artifacts, showcases, and visitor factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ESQ = ((10 - AVS) + AEC + (10 - VIR)) ÷ 3, where AVS is the Artifact Vulnerability Score, AEC is the Artifact
+          Exhibition Compatibility, and VIR is the Visitor Impact Risk. Higher values indicate safer exhibitions.
+    ai_context:
+      synonyms:
+      - Exhibition Safety Quotient
+      - ESQ
+    x_sla:
+      kb_id: 35
+      depends_on:
+      - museum.artifact_exhibition_compatibility
+      - museum.artifact_vulnerability_score
+      - museum.visitor_impact_risk
+      depends_on_concepts: []
+  - name: conservation_resource_allocation_efficiency
+    description: Measures how efficiently conservation resources are allocated based on priorities and budget.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CRAE = CBE × (1 - (CBR ÷ 10)), where CBE is the Conservation Budget Efficiency and CBR is the Conservation
+          Backlog Risk. Higher values indicate more efficient resource allocation.
+    ai_context:
+      synonyms:
+      - Conservation Resource Allocation Efficiency
+      - CRAE
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - museum.conservation_backlog_risk
+      - museum.conservation_budget_efficiency
+      depends_on_concepts: []
+  - name: material_aging_projection
+    description: Projects the rate of artifact aging based on material type and environmental conditions.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MAP = MDR × (1 + (TETL ÷ 20)), where MDR is the Material Deterioration Rate and TETL is the Total Environmental
+          Threat Level. Higher values indicate faster projected aging.
+    ai_context:
+      synonyms:
+      - Material Aging Projection
+      - MAP
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - museum.material_deterioration_rate
+      - museum.total_environmental_threat_level
+      depends_on_concepts: []
+  - name: exhibition_rotation_priority_score
+    description: Calculates priority for rotating artifacts in and out of exhibition based on multiple factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ERPS = (DSD - DisplayDurMonths) × (LER + 1) × (CPI + 1) ÷ 100, where DSD is the Display Safety Duration,
+          LER is the Light Exposure Risk, and CPI is the Conservation Priority Index. Lower values indicate higher rotation
+          priority.
+    ai_context:
+      synonyms:
+      - Exhibition Rotation Priority Score
+      - ERPS
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - museum.conservation_priority_index
+      - museum.display_safety_duration
+      - museum.light_exposure_risk
+      depends_on_concepts: []
+  - name: environmental_compliance_index
+    description: Measures how well current environmental conditions meet the requirements for an artifact.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ECI = 10 - (|(TempC - IdealTemp)| + |(RelHumidity - IdealHumidity)| ÷ 5 + ERF ÷ 2), where ERF is the Environmental
+          Risk Factor. Higher values indicate better compliance with requirements.
+    ai_context:
+      synonyms:
+      - Environmental Compliance Index
+      - ECI
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - museum.environmental_risk_factor
+      depends_on_concepts: []
+  - name: security_risk_exposure
+    description: Quantifies an artifact's exposure to security risks based on value and security measures.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SRE = (InsValueUSD ÷ 100000) × (10 - VIR) ÷ 10, where VIR is the Visitor Impact Risk. Higher values indicate
+          greater security risk exposure.
+    ai_context:
+      synonyms:
+      - Security Risk Exposure
+      - SRE
+    x_sla:
+      kb_id: 40
+      depends_on:
+      - museum.visitor_impact_risk
+      depends_on_concepts: []

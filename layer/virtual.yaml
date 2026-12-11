@@ -1,0 +1,838 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: virtual
+  description: LiveSQLBench-Base-Lite database 'virtual' (SQLite).
+  ai_context:
+    concepts: 'Superfan: A fan with tierstep ≥ 8, FEI > 0.7, and MV > 200, representing the highest value segment providing
+      substantial financial support while maintaining high engagement.
+
+      Content Creator: A fan with ugcval > 20, contqualrate > 7.0, and at least one of: artsubs > 3, ficsubs > 2, or coverperfcnt
+      > 0. These fans contribute significantly to community content ecosystem.
+
+      Social Amplifier: A fan with follcount > 500, SIM > 2.0, and viralcont ≥ 1, representing users who effectively spread
+      idol content through their substantial social networks.
+
+      Churn Candidate: A fan with RRF > 3.5, lastlogdt more than 20 days in the past, and engrate < 0.2, requiring immediate
+      retention efforts.
+
+      Silent Supporter: A fan with MV > 100, engrate < 0.3, and chatmsg/sesscount ratio < 0.5, representing valuable economic
+      contributors who prefer to observe rather than actively participate in community activities.
+
+      Community Pillar: A fan with CCI > 7, actfreq = ''Daily'', membdays > 180, and community_engagement.group_involvement.grprole
+      = ''Moderator'' or community_engagement.group_involvement.grprole = ''Leader''. These fans play essential roles in maintaining
+      community structure and culture.
+
+      Potential Ambassador: A fan with inflscore > 75, trustval > 8.5, FEI > 0.6, and contqualrate > 8.0, representing candidates
+      for official ambassador programs who can authentically promote the idol.
+
+      Whale: A fan with giftvalusd > 500 or spendusd > 1000 within a 90-day period, regardless of other engagement metrics.
+      These fans form the financial backbone of idol economic ecosystems.
+
+      Event Champion: A fan with participation_summary.event_attendance.evtpart = ''Always'', ERP > 50, and hashuse > 15,
+      representing users who consistently attend events and actively promote them through social channels.
+
+      Multi-Idol Supporter: A fan who has interacted (interactfanpivot appears multiple times with different interactidolpivot
+      values) with at least 2 different idols, with engrate > 0.4 for each. These fans spread their support across the platform
+      ecosystem rather than focusing on a single idol.
+
+      High-Value Content Creator: A fan who produces content with contqualrate > 8.5, has follcount > 1000, and maintains
+      ugcval > 20, representing the elite tier of community content producers.
+
+      Engagement-Deficient Whale: A fan with giftvalusd > 500 or spendusd > 1000, but with FEI < 0.3, indicating significant
+      financial contribution despite limited platform participation.
+
+      Rapidly Ascending Fan: A fan with TAF > 1.5 and LPR > 20, demonstrating exceptional speed in advancing through tier
+      levels and accumulating loyalty points.
+
+      Quality Inconsistent Creator: A fan who has created at least one content piece with contqualrate > 8.5 but maintains
+      an overall CQC < 5, indicating talent but inconsistent output.
+
+      Retention Risk Superfan: A fan with tierstep ≥ 8, FEI > 0.7, and MV > 200, but also showing RRF > 2.0, representing
+      significant value at risk of being lost.
+
+      Loyalty Underperformer: A fan with LVR < 0.5 and MV > 150, indicating a lower than expected loyalty point accumulation
+      compared to their economic contribution.
+
+      Premium Service Candidate: A fan with SEI < 0.8, MV > 300, and supptix > 5, representing users who require substantial
+      support and have demonstrated significant economic value.
+
+      Social Network Underutilizer: A fan with follcount > 1000 but SCR < 0.5%, indicating a substantial but largely untapped
+      potential for platform growth through their social connections.
+
+      Tier-Stuck Veteran: A fan with membdays > 365, engrate > 0.4, but TAF < 0.5, representing users who remain engaged but
+      are advancing through tier levels more slowly than expected.
+
+      Gift-Focused Supporter: A fan with GIQ > 50 but spendusd < 100, showing a preference for gift-based support mechanisms
+      over traditional subscription or purchase options.
+
+      Content Creator Classification: Fans are classified into three categories based on content metrics: ''High-Value Content
+      Creator'' identifies fans with exceptional content quality (contqualrate > 8.5), significant reach (follcount > 1000),
+      and substantial content volume (ugcval > 20); ''Content Creator'' identifies fans who produce good quality content (contqualrate
+      > 7.0) with substantial volume (ugcval > 20); ''Regular Fan'' applies to all others who don''t meet content creator
+      thresholds, representing the standard user base who primarily consume rather than create content.
+
+      Content Preference Classification: Uses the contpref field to classify viewers: contpref = ''Music'' maps to ''Content
+      Consumer (Music)'', contpref = ''Dance'' maps to ''Content Consumer (Dance)'', contpref = ''Gaming'' maps to ''Content
+      Consumer (Gaming)'', and all other values map to ''General Content Consumer''. This classification enables targeted
+      content delivery and personalized marketing.
+
+      Fan Value Segmentation: Segments fans into four distinct value categories using percentile thresholds: ''Top Tier''
+      identifies fans with FLV above the 90th percentile (p90), representing the platform''s most valuable users; ''High Value''
+      identifies fans with FLV between the 75th and 90th percentiles (p75 to p90); ''Medium Value'' identifies fans with FLV
+      between the 50th and 75th percentiles (median to p75); ''Low Value'' applies to all fans with FLV below the median (p50).
+      This segmentation enables targeted retention strategies, premium service offerings, and resource allocation based on
+      projected economic contribution.'
+    value_notes: 'fans.statustag: Fan status typically falls into four categories: ''Active'' indicates normal users with
+      full access to all features; ''VIP'' represents premium users with privileged services; ''Inactive'' refers to dormant
+      accounts with no login for over 30 days, with some features restricted; ''Blocked'' means accounts temporarily or permanently
+      banned due to violations, with no access to platform features.
+
+      fans.tierstep: Fan tiers (tierstep) start at 1 and increase progressively, representing different loyalty levels and
+      privileges: Tiers 1-3 are ''Entry-level'' fans (newly joined), tiers 4-7 represent ''Mid-level'' fans (stable supporters),
+      tiers 8-10 are ''High-level fans (long-term loyal followers), and tiers above 10 are ''Core'' fans (foundational idol
+      supporters). Any accounts with missing or invalid tier values are classified as ''Undefined'' and require administrative
+      review. Each tier level grants new privileges and increases platform visibility.
+
+      virtualidols.kindtag: ''2D'' represents two-dimensional animated characters, suitable for anime-style performances with
+      limited interactivity; ''3D'' refers to three-dimensional modeled characters with more natural movements capable of
+      complex performances; ''AI Generated'' indicates characters created using AI technology with high uniqueness but requiring
+      consistency monitoring; ''Mixed Reality'' describes characters that can interact with real-world elements, requiring
+      the highest technical threshold.
+
+      membershipandspending.membkind: ''Free'' users can access only basic content with approximately 10 hours of viewable
+      content per month; ''Basic'' members (about $5 monthly) receive reduced ads and access to additional content; ''Premium''
+      members (about $10-15 monthly) get ad-free experience, exclusive content, and priority viewing; ''Diamond'' members
+      (above $25 monthly) receive all benefits plus 1-on-1 interaction opportunities and physical merchandise.
+
+      engagement.actfreq: ''Daily'' users log into the platform at least once per day on average; ''Weekly'' users log in
+      3-5 times per week; ''Monthly'' users log in 1-2 times per month; ''Occasional'' users have login intervals exceeding
+      one month. Interaction frequency affects platform push priority, content recommendations, and event invitations, with
+      Daily users considered the platform''s core active group.
+
+      engagement.engrate: Engagement rate (engrate) typically ranges from 0 to 1.000, with higher values indicating more active
+      fans. 0-0.200 represents low engagement (viewing only without participation), 0.201-0.500 indicates moderate engagement
+      (occasional comments and likes), 0.501-0.800 shows high engagement (frequent comments and sharing), and 0.801-1.000
+      represents ultra-high engagement (comprehensive deep participation in content co-creation). Platforms generally consider
+      rates above 0.500 as quality fans.
+
+      socialcommunity.community_engagement.content_creation.contqualrate: Content quality rating (contqualrate) ranges from
+      0-10.0: 0-3.9 points indicate low-quality content (potentially violating rules or poor quality); 4.0-6.9 points represent
+      medium-quality content (meeting basic platform standards); 7.0-8.9 points indicate high-quality content (well-produced
+      and creative); 9.0-10.0 points represent premium content (platform recommendation level). Quality ratings affect content
+      recommendations, exposure, and creator incentives.
+
+      interactions.gifttot_interactions.giftvalusd: gifttot represents the total number of gifts sent by fans, typically classified
+      as: fewer than 10 is considered minimal gifting, 10-50 represents moderate support, and above 50 indicates substantial
+      support; giftvalusd represents the USD value of gifts, generally $1-5 for small support, $5-20 for moderate support,
+      $20-100 for large support, and above $100 for super support. Both metrics combined assess a fan''s economic support
+      level.
+
+      retentionandinfluence.churnflag: ''None'' indicates extremely low churn risk, with users maintaining high-frequency
+      interaction and recent consumption; ''Low'' represents slight churn risk with slightly decreased login frequency; ''Medium''
+      indicates moderate churn risk with significantly decreased interaction and consumption frequency and increased login
+      intervals; ''High'' represents severe churn risk with no logins or interactions in the past 14-30 days, requiring immediate
+      intervention.
+
+      loyaltyandachievements.reward_progress.loyalty.loypts: Loyalty points (loypts) are cumulative rewards for fan activities:
+      0-1000 points is entry-level (redeemable for basic digital items); 1001-5000 points is intermediate level (redeemable
+      for limited-time privileges and mid-level digital items); 5001-20000 points is advanced level (redeemable for limited
+      merchandise and activity priorities); above 20000 points is expert level (invitations to participate in platform decisions
+      and idol development). Points are typically earned through logins, purchases, and activity participation.
+
+      Churn Risk Numeric Mapping: Transforms the churnflag enum values into numeric equivalents for use in calculations and
+      risk models: ''None'' maps to 0 (representing minimal risk), ''Low'' maps to 1 (representing slight risk), ''Medium''
+      maps to 2 (representing moderate risk), and ''High'' maps to 3 (representing severe risk). This numeric mapping enables
+      mathematical operations in retention analysis formulas, especially for the Retention Risk Factor (RRF) calculation.
+
+      Enhanced Churn Risk Severity Classification: Enhances the standard churn risk classification by adding a ''Severe''
+      category for critically at-risk users. The classification uses precise RRF thresholds: ''Severe'' identifies users with
+      RRF > 4.5 requiring immediate intervention and executive attention; ''High'' identifies users with RRF between 3.5-4.5
+      requiring prioritized retention campaigns; ''Medium'' applies to users with RRF between 2.5-3.5 requiring standard monitoring.
+      This refined classification enables more targeted allocation of retention resources based on urgency level and churn
+      probability.'
+  datasets:
+  - name: virtual.additionalnotes
+    source: additionalnotes
+    description: null
+    fields:
+    - name: notesreg
+      description: A VARCHAR(20) primary key for additional notes records (e.g., 'NOTE001').
+    - name: notesretainpivot
+      description: A VARCHAR(20) FK referencing RetentionAndInfluence(RetReg).
+    - name: noteinfo
+      description: A TEXT field storing any free-form notes or remarks about the fan.
+  - name: virtual.commerceandcollection
+    source: commerceandcollection
+    description: null
+    fields:
+    - name: commercereg
+      description: A VARCHAR(20) primary key for commerce/collection records (e.g., 'COM001').
+    - name: commerceengagepivot
+      description: A VARCHAR(20) FK referencing Engagement(EngageReg).
+    - name: commercememberpivot
+      description: A VARCHAR(20) FK referencing MembershipAndSpending(MemberReg).
+    - name: merchbuy
+      description: A SMALLINT tally of merchandise purchases (e.g., 5).
+    - name: merchspendusd
+      description: A DECIMAL(10,2) total spent on merchandise in USD (e.g., 120.00).
+    - name: digown
+      description: An INT indicating how many digital items the fan owns (e.g., 20).
+    - name: physown
+      description: An INT indicating how many physical items the fan owns (e.g., 10).
+    - name: collcomprate
+      description: A DECIMAL(5,1) measuring the fan’s collection completion percentage (e.g., '75.5').
+    - name: tradelevel
+      description: An enum (TradingActivityLevel_enum) describing the fan’s trading or exchange activity (High, Low, Medium).
+  - name: virtual.engagement
+    source: engagement
+    description: null
+    fields:
+    - name: engagereg
+      description: A VARCHAR(20) primary key for engagement records (e.g., 'ENG001').
+    - name: engageactivitypivot
+      description: A VARCHAR(20) FK referencing Interactions(ActivityReg).
+    - name: engagememberpivot
+      description: A VARCHAR(20) FK referencing MembershipAndSpending(MemberReg).
+    - name: socintscore
+      description: A DECIMAL(6,2) rating social interaction (e.g., '85.20').
+    - name: engrate
+      description: A DECIMAL(6,3) indicating engagement rate (e.g., '0.512').
+    - name: actfreq
+      description: An enum (InteractionFrequency_enum) for how often interactions occur (Weekly, Monthly, Occasional, Daily).
+    - name: peaktime
+      description: An enum (PeakActivityTime_enum) describing the highest activity period (Afternoon, Evening, Night, Morning).
+    - name: actdayswk
+      description: A SMALLINT number of days per week the fan is active (e.g., 5).
+    - name: avgsesscount
+      description: A SMALLINT average number of sessions per day/week (e.g., 3).
+    - name: contpref
+      description: An enum (ContentPreference_enum) capturing the fan's preferred content (Music, Dance, Gaming, Chat).
+    - name: langpref
+      description: An enum (ContentLanguagePreference_enum) for content language (Both, Original, Translated).
+    - name: transuse
+      description: An enum (TranslationUsage_enum) describing translation usage (Always, Sometimes, Never).
+  - name: virtual.eventsandclub
+    source: eventsandclub
+    description: null
+    fields:
+    - name: eventsreg
+      description: A VARCHAR(20) primary key for events & club records (e.g., 'EVC001').
+    - name: eventssocialpivot
+      description: A VARCHAR(20) FK referencing SocialCommunity(SocialReg).
+    - name: eventsmemberpivot
+      description: A VARCHAR(20) FK referencing MembershipAndSpending(MemberReg).
+    - name: clubjdate
+      description: A DATE the fan joined the club (if applicable).
+    - name: participation_summary
+      description: '{"column_meaning": "JSONB column. Summarizes fan participation in events and fan club activities, including
+        event attendance, voting participation, and club contribution level.", "fields_meaning": {"club": {"clubcontrib":
+        "An enum (FanClubContribution_enum) capturing the fan’s contribution level (Medium, Outstanding, Low, High).", "clubstat":
+        "An enum (FanClubStatus_enum) describing fan club membership (Non-member, Premium, Elite, Basic)."}, "engagement":
+        {"camppart": "An enum (CampaignParticipation_enum) for participation in idol or brand campaigns (Selective, All, Active).",
+        "votepartrate": "A DECIMAL(4,1) measuring how often the fan participates in voting (e.g., ''75.0'')."}, "event_attendance":
+        {"concatt": "A SMALLINT capturing concert attendance (e.g., 0 for none).", "evtpart": "An enum (EventParticipation_enum)
+        describing event participation (Regular, Rare, Always, Never).", "meetatt": "A SMALLINT counting meet-and-greet or
+        fan meeting attendance (e.g., 1).", "offevtatt": "A SMALLINT capturing how many offline events the fan attended (e.g.,
+        2).", "onevtatt": "A SMALLINT capturing how many online events the fan attended (e.g., 5)."}}}'
+  - name: virtual.fans
+    source: fans
+    description: null
+    fields:
+    - name: userregistry
+      description: A VARCHAR(20) primary key uniquely identifying each fan record (e.g., 'FAN001').
+    - name: nicklabel
+      description: A VARCHAR(100) storing the fan's chosen nickname or handle.
+    - name: regmoment
+      description: A DATE noting when the fan first registered (e.g., '2025-02-15').
+    - name: tierstep
+      description: A SMALLINT that captures the fan's level or tier progression (e.g., 1, 2, 3).
+    - name: ptsval
+      description: An INT holding the fan's accumulated points or score within the system.
+    - name: statustag
+      description: An enum (FanStatus_enum) describing the fan’s current status (Inactive, VIP, Active, Blocked).
+    - name: personal_attributes
+      description: '{"column_meaning": "JSONB column. Groups personal demographic and interest-related attributes of the fan,
+        including age, gender, location, language preference, occupation, and interests.", "fields_meaning": {"demographics":
+        {"agecount": "A SMALLINT representing the fan’s age in years.", "gendertype": "An enum (FanGender_enum) indicating
+        the fan’s gender (Other, Male, Undisclosed, Female).", "locnation": "A VARCHAR(100) for the fan’s country location
+        (e.g., ''USA'', ''Japan'').", "loctown": "A VARCHAR(100) for the fan’s city or town location."}, "preferences": {"interestset":
+        "An enum (FanInterests_enum) indicating the fan''s primary interest area (Technology, Anime, Art, Music, Gaming).",
+        "langpref": "An enum (FanLang_enum) specifying the fan''s main language (Multiple, Korean, English, Japanese, Chinese).",
+        "occupath": "An enum (FanOccupation_enum) describing the fan’s occupation (Professional, Student, Other, Creative)."}}}'
+  - name: virtual.interactions
+    source: interactions
+    description: null
+    fields:
+    - name: activityreg
+      description: A VARCHAR(20) primary key for each interaction record (e.g., 'ACT001').
+    - name: timemark
+      description: A TIMESTAMP indicating when the interaction occurred.
+    - name: interactfanpivot
+      description: A VARCHAR(20) FK referencing Fans(UserRegistry), indicating which fan was involved.
+    - name: interactidolpivot
+      description: A VARCHAR(20) FK referencing VirtualIdols(EntityReg), showing which idol was involved.
+    - name: actkind
+      description: An enum (InteractionType_enum) describing the action (Vote, Comment, Share, Gift, Live Stream).
+    - name: actplat
+      description: An enum (InteractionPlatform_enum) for the platform used (YouTube, Twitter, Official App, TikTok).
+    - name: platused
+      description: An enum (PlatformUsed_enum) describing the device platform (Tablet, Mobile, Console, PC).
+    - name: devtype
+      description: An enum (DeviceType_enum) specifying the device type (Windows, iOS, Android, Mac).
+    - name: appver
+      description: A VARCHAR(20) capturing the version of the app used (e.g., 'v2.3.1').
+    - name: giftfreq
+      description: An enum (GiftSendingFrequency_enum) capturing how often gifts are sent (Often, Rarely, Never, Frequent).
+    - name: gifttot
+      description: An INT total count of gifts sent during this session/interaction (e.g., 3).
+    - name: giftvalusd
+      description: A DECIMAL(10,2) total USD value of gifts (e.g., 15.50).
+    - name: favgifttag
+      description: An enum (FavoriteGiftType_enum) for the fan’s preferred gift type (Limited, Custom, Premium, Standard).
+    - name: engagement_metrics
+      description: '{"column_meaning": "JSONB column. Captures metrics related to fan engagement during interactions, such
+        as session duration, live attendance, watch hours, and chat activity.", "fields_meaning": {"chat_activity": {"chatlang":
+        "An enum (ChatLang_enum) describing chat language usage (Mixed, Translation, English, Native).", "chatmsg": "An INT
+        tally of messages sent in chat (e.g., 30).", "emojicount": "An INT number of emoji used by the fan (e.g., 10).", "msgtone":
+        "An enum (MessageSentiment_enum) indicating the sentiment (Negative, Positive, Neutral).", "stkcount": "An INT number
+        of stickers used (e.g., 2)."}, "session": {"liveatt": "A SMALLINT counting how many live stream attendances happened
+        in this session.", "sessdurmin": "A SMALLINT measuring session duration in minutes (e.g., 45).", "watchhrs": "A DECIMAL(6,1)
+        specifying how many hours of content the fan watched (e.g., 2.5)."}}}'
+  - name: virtual.loyaltyandachievements
+    source: loyaltyandachievements
+    description: null
+    fields:
+    - name: loyaltyreg
+      description: A VARCHAR(20) primary key for loyalty & achievements (e.g., 'LOY001').
+    - name: loyaltyeventspivot
+      description: A VARCHAR(20) FK referencing EventsAndClub(EventsReg).
+    - name: loyaltyengagepivot
+      description: A VARCHAR(20) FK referencing Engagement(EngageReg).
+    - name: rankpos
+      description: An INT rank position among all fans (e.g., 120).
+    - name: inflscore
+      description: A DECIMAL(5,2) measuring influencer or leadership potential (e.g., '85.50').
+    - name: reputelv
+      description: An enum (ReputationLevel_enum) describing the fan’s reputation (Respected, Elite, New, Established).
+    - name: trustval
+      description: A DECIMAL(4,1) representing trust or reliability score (e.g., '9.2').
+    - name: reward_progress
+      description: '{"column_meaning": "JSONB column. Aggregates data related to the fan’s loyalty rewards and achievements,
+        including points, tier, badges, and special titles.", "fields_meaning": {"achievements": {"achcount": "An INT number
+        of achievements unlocked (e.g., 5).", "badgecoll": "An INT count of badges collected by the fan (e.g., 3).", "spectitles":
+        "An INT how many special titles the fan holds (e.g., 1)."}, "loyalty": {"loypts": "An INT storing loyalty points earned
+        (e.g., 2500).", "rewtier": "An enum (RewardTier_enum) for the reward tier (Bronze, Platinum, Gold, Silver)."}}}'
+  - name: virtual.membershipandspending
+    source: membershipandspending
+    description: null
+    fields:
+    - name: memberreg
+      description: A VARCHAR(20) primary key for membership & spending records (e.g., 'MEM001').
+    - name: memberfanpivot
+      description: A VARCHAR(20) FK referencing Fans(UserRegistry).
+    - name: membkind
+      description: An enum (MembershipType_enum) describing membership tier (Free, Basic, Diamond, Premium).
+    - name: membdays
+      description: A SMALLINT capturing how many days the fan has been a member (e.g., 120).
+    - name: spendusd
+      description: A DECIMAL(10,2) total USD spent (e.g., 350.75).
+    - name: spendfreq
+      description: An enum (SpendingFrequency_enum) for spending pattern (Occasional, Weekly, Monthly, Daily).
+    - name: paymethod
+      description: An enum (PaymentMethod_enum) indicating how the fan pays (Credit Card, Mobile Payment, PayPal, Crypto).
+  - name: virtual.moderationandcompliance
+    source: moderationandcompliance
+    description: null
+    fields:
+    - name: modreg
+      description: A VARCHAR(20) primary key for moderation records (e.g., 'MOD001').
+    - name: moderationinteractpivot
+      description: A VARCHAR(20) FK referencing Interactions(ActivityReg).
+    - name: moderationsocialpivot
+      description: A VARCHAR(20) FK referencing SocialCommunity(SocialReg).
+    - name: rptcount
+      description: A SMALLINT count of how many times the fan was reported (e.g., 2).
+    - name: warncount
+      description: A SMALLINT count of how many warnings were issued to the fan (e.g., 1).
+    - name: violhist
+      description: An enum (ViolationHistory_enum) describing any prior infractions (Major, Minor).
+    - name: modstat
+      description: An enum (ModerationStatus_enum) showing moderation status (Warning, Good Standing, Restricted).
+    - name: contcomp
+      description: An enum (ContentCompliance_enum) for compliance with content policy (Warning, Violation, Compliant).
+    - name: ageverif
+      description: An enum (AgeVerification_enum) indicating age verification state (Not Required, Verified, Pending).
+    - name: payverif
+      description: An enum (PaymentVerification_enum) verifying payment info (Pending, Verified).
+    - name: idverif
+      description: A VARCHAR(50) capturing any identity verification code or status (e.g., 'IDCheck#123').
+  - name: virtual.preferencesandsettings
+    source: preferencesandsettings
+    description: null
+    fields:
+    - name: prefreg
+      description: A VARCHAR(20) primary key for preferences/settings (e.g., 'PREF001').
+    - name: preferencesmemberpivot
+      description: A VARCHAR(20) FK referencing MembershipAndSpending(MemberReg).
+    - name: preferencessocialpivot
+      description: A VARCHAR(20) FK referencing SocialCommunity(SocialReg).
+    - name: privset
+      description: An enum (PrivacySettings_enum) for privacy level (Private, Friends Only, Public).
+    - name: dsconsent
+      description: An enum (DataSharingConsent_enum) capturing how much data the fan consents to share (Partial, Minimal,
+        Full).
+    - name: notifpref
+      description: An enum (NotifPref_enum) describing notifications setting (Important, All).
+    - name: commpref
+      description: An enum (CommPref_enum) for communication method (SMS, Email, Push).
+    - name: markpref
+      description: An enum (MarkPref_enum) describing marketing preference (Opted In, Selective, Opted Out).
+    - name: langset
+      description: An enum (LangSet_enum) specifying how language is handled (Translated, Auto, Original).
+    - name: accessset
+      description: An enum (AccessSet_enum) describing access or UI customization (Standard, Custom, Enhanced).
+    - name: devcount
+      description: A SMALLINT number of devices the fan uses with the service (e.g., 2).
+    - name: logfreq
+      description: An enum (LoginFrequency_enum) for login frequency (Rare, Monthly, Weekly, Daily).
+    - name: lastlogdt
+      description: A DATE indicating last login date (e.g., '2025-03-15').
+    - name: sesscount
+      description: An INT counting total sessions (e.g., 150).
+    - name: timehrs
+      description: An INT representing total hours spent online (e.g., 120).
+    - name: avgdailymin
+      description: A SMALLINT average daily minutes used (e.g., 45).
+    - name: peaksess
+      description: A SMALLINT peak number of concurrent sessions (e.g., 3).
+    - name: intconsist
+      description: A DECIMAL(3,2) measuring interaction consistency (0.00–1.00) (e.g., '0.85').
+    - name: platstable
+      description: A DECIMAL(3,2) rating platform stability from the user’s perspective (0.00–1.00) (e.g., '0.90').
+    - name: connqual
+      description: An enum (ConnectionQuality_enum) describing connectivity (Poor, Excellent, Good, Fair).
+  - name: virtual.retentionandinfluence
+    source: retentionandinfluence
+    description: null
+    fields:
+    - name: retreg
+      description: A VARCHAR(20) primary key for retention/influence records (e.g., 'RET001').
+    - name: retainengagepivot
+      description: A VARCHAR(20) FK referencing Engagement(EngageReg).
+    - name: retainloyaltypivot
+      description: A VARCHAR(20) FK referencing LoyaltyAndAchievements(LoyaltyReg).
+    - name: churnflag
+      description: An enum (ChurnRisk_enum) capturing churn risk (High, Medium, Low, None).
+    - name: reactcount
+      description: A SMALLINT how many times the fan reactivated after inactivity (e.g., 2).
+    - name: refcount
+      description: A SMALLINT number of referrals the fan made (e.g., 3).
+    - name: contreach
+      description: An INT measuring content reach or audience size (e.g., 500).
+    - name: viralcont
+      description: A SMALLINT how many viral posts or content pieces the fan created (e.g., 1).
+    - name: trendpart
+      description: A SMALLINT times the fan participated in trending topics or challenges (e.g., 4).
+    - name: hashuse
+      description: A SMALLINT count of hashtags the fan used (e.g., 10).
+  - name: virtual.socialcommunity
+    source: socialcommunity
+    description: null
+    fields:
+    - name: socialreg
+      description: A VARCHAR(20) primary key for social community records (e.g., 'SOC001').
+    - name: socialengagepivot
+      description: A VARCHAR(20) FK referencing Engagement(EngageReg).
+    - name: socialcommercepivot
+      description: A VARCHAR(20) FK referencing CommerceAndCollection(CommerceReg).
+    - name: collabcount
+      description: A SMALLINT measuring how many collaborations the fan participated in (e.g., 3).
+    - name: community_engagement
+      description: '{"column_meaning": "JSONB column. Groups metrics related to the fan’s social network and community contributions,
+        including network size, roles, and content creation activities.", "fields_meaning": {"content_creation": {"artsubs":
+        "An INT counting art submissions by the fan (e.g., 4).", "commcontrib": "An enum (CommunityContribution_enum) indicating
+        how much the fan contributes (Low, High, Medium).", "contcreatestat": "An enum (ContentCreationStatus_enum) capturing
+        the fan’s creation level (Active, Occasional).", "contqualrate": "A DECIMAL(3,1) rating the overall quality of the
+        fan’s content (e.g., ''8.5'').", "coverperfcnt": "An INT number of cover performances (e.g., 1).", "ficsubs": "An
+        INT counting fan fiction submissions (e.g., 2).", "ugcval": "An INT measuring user-generated content volume (e.g.,
+        30 posts)."}, "group_involvement": {"grpmemb": "A SMALLINT counting group memberships (e.g., 2).", "grprole": "An
+        enum (GroupRole_enum) showing the fan''s role (Member, Leader, Moderator)."}, "network": {"fingcount": "An INT indicating
+        how many accounts the fan follows (e.g., 250).", "follcount": "An INT indicating how many followers the fan has (e.g.,
+        300).", "friendcon": "An INT number of direct friend connections (e.g., 75).", "socnetsz": "An INT capturing the size
+        of the fan''s social network (e.g., 500)."}}}'
+  - name: virtual.supportandfeedback
+    source: supportandfeedback
+    description: null
+    fields:
+    - name: supportreg
+      description: A VARCHAR(20) primary key for support/feedback records (e.g., 'SUP001').
+    - name: supportinteractpivot
+      description: A VARCHAR(20) FK referencing Interactions(ActivityReg).
+    - name: supportprefpivot
+      description: A VARCHAR(20) FK referencing PreferencesAndSettings(PrefReg).
+    - name: techissuerpt
+      description: A SMALLINT number of technical issues reported (e.g., 2).
+    - name: supptix
+      description: A SMALLINT how many support tickets the fan opened (e.g., 1).
+    - name: fbsubs
+      description: A SMALLINT count of feedback submissions (e.g., 3).
+    - name: survpart
+      description: An enum (SurveyParticipation_enum) describing survey participation (Never, Active, Occasional).
+    - name: betapart
+      description: An enum (BetaTestingParticipation_enum) for beta test participation (Former, Yes, No).
+    - name: featreqsubs
+      description: A SMALLINT how many feature requests the fan submitted (e.g., 1).
+    - name: bugsubs
+      description: A SMALLINT how many bug reports the fan submitted (e.g., 0).
+    - name: satrate
+      description: A DECIMAL(3,1) overall satisfaction rating (e.g., '8.5').
+    - name: npsval
+      description: A SMALLINT Net Promoter Score value (e.g., 9).
+  - name: virtual.virtualidols
+    source: virtualidols
+    description: null
+    fields:
+    - name: entityreg
+      description: A VARCHAR(20) primary key uniquely identifying the virtual idol (e.g., 'IDOL001').
+    - name: nametag
+      description: A VARCHAR(100) for the idol’s name or stage name.
+    - name: kindtag
+      description: An enum (IdolType_enum) describing the idol's nature (2D, AI Generated, 3D, Mixed Reality).
+    - name: debdate
+      description: A DATE for the idol's debut (e.g., '2023-06-01').
+    - name: assocgroup
+      description: A VARCHAR(100) naming the idol's company or group affiliation.
+    - name: genretag
+      description: An enum (IdolGenre_enum) indicating the idol’s main genre (Electronic, Dance, Pop, Traditional, Rock).
+    - name: primlang
+      description: A VARCHAR(50) referencing the idol's primary performance language (e.g., 'English').
+  metrics:
+  - name: fan_engagement_index
+    description: A comprehensive metric measuring fan activity level with platform and virtual idols
+    expression:
+      dialects:
+      - dialect: latex
+        expression: FEI = (engrate \times 0.4) + (\frac{socintscore}{100} \times 0.3) + (\frac{actdayswk}{7} \times 0.2) +
+          (\frac{avgsesscount}{10} \times 0.1), \text{ where weights reflect each factor's different contribution to engagement,
+          with results ranging from 0-1. Higher values indicate more engaged fans.}
+    ai_context:
+      synonyms:
+      - Fan Engagement Index
+      - FEI
+    x_sla:
+      kb_id: 10
+      depends_on: []
+      depends_on_concepts: []
+  - name: monetization_value
+    description: Calculates the monetary value a fan brings to the platform over time
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MV = spendusd \times \left(1 + \frac{membdays}{365} \times 0.5\right) \times \left(1 + \frac{gifttot}{10}
+          \times 0.2\right), \text{ where the formula adjusts spending based on membership duration and gift activity to reflect
+          long-term value.}
+    ai_context:
+      synonyms:
+      - Monetization Value
+      - MV
+    x_sla:
+      kb_id: 11
+      depends_on: []
+      depends_on_concepts: []
+  - name: content_creation_impact_score
+    description: Measures the impact of fan-created content on the community
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CCIS = contqualrate \times \left(\frac{ugcval}{10}\right) \times \left(1 + \frac{follcount}{100} \times
+          0.5\right), \text{ where content quality is multiplied by normalized content volume and amplified by follower reach.}
+    ai_context:
+      synonyms:
+      - Content Creation Impact Score
+      - CCIS
+    x_sla:
+      kb_id: 12
+      depends_on: []
+      depends_on_concepts: []
+  - name: retention_risk_factor
+    description: Quantifies the risk of fan churn based on multiple behavioral indicators
+    expression:
+      dialects:
+      - dialect: latex
+        expression: 'RRF = (1 - intconsist) \times 2 + \left(\frac{CURRENT\_DATE - lastlogdt}{30}\right) \times 0.5 + \left(\frac{churnflag\_numeric}{3}\right)
+          \times 2, \text{ where churnflag\_numeric maps churnflag enum: None=0, Low=1, Medium=2, High=3.}'
+    ai_context:
+      synonyms:
+      - Retention Risk Factor
+      - RRF
+    x_sla:
+      kb_id: 13
+      depends_on: []
+      depends_on_concepts:
+      - Churn Risk Numeric Mapping
+  - name: social_influence_multiplier
+    description: Calculates how much a fan amplifies content through their social network
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SIM = \left(\frac{follcount}{100}\right) \times (engrate \times 2) \times (viralcont + 1) \times 0.5,
+          \text{ reflecting the fan's ability to spread content through their network based on their following, engagement
+          level, and history of creating viral content.}
+    ai_context:
+      synonyms:
+      - Social Influence Multiplier
+      - SIM
+    x_sla:
+      kb_id: 14
+      depends_on: []
+      depends_on_concepts: []
+  - name: loyalty_progression_rate
+    description: Measures how quickly a fan is accumulating loyalty within the system
+    expression:
+      dialects:
+      - dialect: latex
+        expression: LPR = \left(\frac{loypts}{membdays}\right) \times (1 + (engrate \times 2)), \text{ showing points earned
+          per day adjusted by engagement level to identify rapidly advancing fans.}
+    ai_context:
+      synonyms:
+      - Loyalty Progression Rate
+      - LPR
+    x_sla:
+      kb_id: 15
+      depends_on: []
+      depends_on_concepts: []
+  - name: fan_lifetime_value
+    description: Projects the total economic value of a fan throughout their relationship with the platform
+    expression:
+      dialects:
+      - dialect: latex
+        expression: FLV = MV \times \left(1 - \frac{RRF}{10}\right) \times (1 + FEI) \times 24, \text{ estimating 24-month
+          value adjusted by retention risk and engagement level.}
+    ai_context:
+      synonyms:
+      - Fan Lifetime Value
+      - FLV
+    x_sla:
+      kb_id: 16
+      depends_on:
+      - virtual.fan_engagement_index
+      - virtual.monetization_value
+      - virtual.retention_risk_factor
+      depends_on_concepts: []
+  - name: community_contribution_index
+    description: Measures a fan's overall contribution to the virtual idol community
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CCI = (CCIS \times 0.4) + (SIM \times 0.3) + (collabcount \times 0.1) + (FEI \times 0.2), \text{ balancing
+          content creation, social influence, collaboration activity, and general engagement.}
+    ai_context:
+      synonyms:
+      - Community Contribution Index
+      - CCI
+    x_sla:
+      kb_id: 17
+      depends_on:
+      - virtual.content_creation_impact_score
+      - virtual.fan_engagement_index
+      - virtual.social_influence_multiplier
+      depends_on_concepts: []
+  - name: event_roi_potential
+    description: Estimates the potential return on investment for inviting a fan to exclusive events
+    expression:
+      dialects:
+      - dialect: latex
+        expression: 'ERP = FLV \times \left(\frac{evtpart\_numeric}{3}\right) \times \left(\frac{tierstep}{5}\right) \times
+          \left(1 + \frac{inflscore}{100}\right), \text{ where evtpart\_numeric maps participation\_summary.event\_attendance.evtpart
+          enum values: Never=0, Rare=1, Regular=2, Always=3. Higher scores indicate fans likely to generate more value when
+          included in events.}'
+    ai_context:
+      synonyms:
+      - Event ROI Potential
+      - ERP
+    x_sla:
+      kb_id: 18
+      depends_on:
+      - virtual.fan_lifetime_value
+      depends_on_concepts: []
+  - name: support_efficiency_index
+    description: Measures the efficiency of platform resources spent on supporting a fan
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SEI = \frac{satrate}{(supptix + 1)} \times \left(1 + \frac{FLV}{100}\right), \text{ where higher values
+          indicate fans who provide good platform ratings with minimal support requirements, adjusted by their lifetime value.}
+    ai_context:
+      synonyms:
+      - Support Efficiency Index
+      - SEI
+    x_sla:
+      kb_id: 19
+      depends_on:
+      - virtual.fan_lifetime_value
+      depends_on_concepts: []
+  - name: premium_engagement_ratio
+    description: Measures the relationship between fan spending and their engagement level
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PER = \frac{MV}{FEI \times 100}, \text{ where higher values indicate fans who spend more relative to their
+          engagement level.}
+    ai_context:
+      synonyms:
+      - Premium Engagement Ratio
+      - PER
+    x_sla:
+      kb_id: 30
+      depends_on:
+      - virtual.fan_engagement_index
+      - virtual.monetization_value
+      depends_on_concepts: []
+  - name: content_quality_to_engagement_ratio
+    description: Measures how a fan's content quality relates to their overall engagement
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CQER = \frac{contqualrate}{engrate \times 10}, \text{ where values above 1.0 indicate fans producing content
+          of quality higher than their general engagement level would predict.}
+    ai_context:
+      synonyms:
+      - Content Quality to Engagement Ratio
+      - CQER
+    x_sla:
+      kb_id: 31
+      depends_on: []
+      depends_on_concepts:
+      - engagement.engrate
+      - socialcommunity.community_engagement.content_creation.contqualrate
+  - name: investment_recovery_period
+    description: Estimates how many months it will take to recover platform investment in a fan
+    expression:
+      dialects:
+      - dialect: latex
+        expression: IRP = \frac{supptix \times 30}{MV \times (1 - \frac{RRF}{10})}, \text{ where supptix represents support
+          tickets as a proxy for platform resources invested in the fan.}
+    ai_context:
+      synonyms:
+      - Investment Recovery Period
+      - IRP
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - virtual.monetization_value
+      - virtual.retention_risk_factor
+      depends_on_concepts: []
+  - name: tier_acceleration_factor
+    description: Measures how quickly a fan is advancing through tier levels relative to platform norms
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TAF = \frac{tierstep}{\sqrt{membdays}} \times \frac{10}{\sqrt{365}}, \text{ normalized to annual scale
+          for consistent comparison across fans with different membership durations.}
+    ai_context:
+      synonyms:
+      - Tier Acceleration Factor
+      - TAF
+    x_sla:
+      kb_id: 33
+      depends_on: []
+      depends_on_concepts:
+      - fans.tierstep
+  - name: gift_impact_quotient
+    description: Evaluates the relative impact of a fan's gifting behavior considering both volume and value
+    expression:
+      dialects:
+      - dialect: latex
+        expression: GIQ = \frac{giftvalusd \times gifttot}{100}, \text{ producing an amplified measure of gifting significance
+          by combining both quantity and monetary value.}
+    ai_context:
+      synonyms:
+      - Gift Impact Quotient
+      - GIQ
+    x_sla:
+      kb_id: 34
+      depends_on: []
+      depends_on_concepts:
+      - interactions.gifttot_interactions.giftvalusd
+  - name: social_conversion_rate
+    description: Measures a fan's ability to convert their social network into active platform participants
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SCR = \frac{refcount}{(socialcommunity.community\_engagement->>'network.follcount')::int} \times 100,
+          \text{ expressed as a percentage of followers successfully converted to platform users.}
+    ai_context:
+      synonyms:
+      - Social Conversion Rate
+      - SCR
+    x_sla:
+      kb_id: 35
+      depends_on:
+      - virtual.social_influence_multiplier
+      depends_on_concepts: []
+  - name: content_quality_consistency
+    description: Measures the consistency of a fan's content quality relative to their engagement consistency
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CQC = contqualrate \times intconsist \times \frac{ugcval}{10}, \text{ where intconsist measures interaction
+          consistency on a scale of 0-1.}
+    ai_context:
+      synonyms:
+      - Content Quality Consistency
+      - CQC
+    x_sla:
+      kb_id: 36
+      depends_on: []
+      depends_on_concepts:
+      - socialcommunity.community_engagement.content_creation.contqualrate
+  - name: loyalty_value_ratio
+    description: Evaluates the relationship between a fan's loyalty points and their economic value
+    expression:
+      dialects:
+      - dialect: latex
+        expression: LVR = \frac{loypts}{MV \times 10}, \text{ where higher values indicate fans accumulating loyalty faster
+          than their spending would predict.}
+    ai_context:
+      synonyms:
+      - Loyalty Value Ratio
+      - LVR
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - virtual.monetization_value
+      depends_on_concepts:
+      - loyaltyandachievements.reward_progress.loyalty.loypts
+  - name: event_response_factor
+    description: Measures a fan's response rate to official events and activities
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ERF = \frac{(eventsandclub.participation\_summary->>'event\_attendance.onevtatt')::int + (eventsandclub.participation\_summary->>'event\_attendance.offevtatt')::int}{10}
+          \times \left(1 + \frac{FEI}{2}\right), \text{ where onevtatt and offevtatt represent online and offline events attended.}
+    ai_context:
+      synonyms:
+      - Event Response Factor
+      - ERF
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - virtual.fan_engagement_index
+      depends_on_concepts: []
+  - name: churn_prevention_investment
+    description: Calculates the optimal investment for preventing churn based on fan value and risk
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CPI = FLV \times \frac{RRF}{5} \times 0.1, \text{ suggesting investing up to 10\% of at-risk value, scaled
+          according to churn risk level.}
+    ai_context:
+      synonyms:
+      - Churn Prevention Investment
+      - CPI
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - virtual.fan_lifetime_value
+      - virtual.retention_risk_factor
+      depends_on_concepts: []

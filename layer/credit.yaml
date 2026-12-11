@@ -1,0 +1,687 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: credit
+  description: LiveSQLBench-Base-Lite database 'credit' (SQLite).
+  ai_context:
+    concepts: 'Prime Customer: A customer with credscore > 720, defhist of ''Excellent'' or ''Good'', and risklev of ''Low''.
+
+      Financially Vulnerable: A customer with debincratio > 0.5, liqassets < mthincome × 3, and at least one of: delinqcount
+      > 0, latepaycount > 1, or ovrfreq of ''Frequent''.
+
+      High-Value Customer: A customer with custlifeval in the top quartile, tenureyrs > 5, and crossratio > 0.5.
+
+      Credit Builder: A customer with credageyrs < 3, credinq > 2 in the past year, and recentbeh of ''Improving''.
+
+      Digital First Customer: A customer with chaninvdatablock.onlineuse of ''High'' or chaninvdatablock.mobileuse of ''High'',
+      and chaninvdatablock.autopay of ''Yes''.
+
+      Investment Focused: A customer with chaninvdatablock.invcluster.investport of ''Moderate'' or ''Aggressive'', chaninvdatablock.invcluster.investexp
+      of ''Extensive'', and investamt > 0.3 × totassets.
+
+      Revolving Credit Dependent: A customer with credutil > 0.7, cardcount > 2, and cardpayhist of ''Fair'' or ''Poor''.
+
+      Property Risk Exposure: A customer with propfinancialdata.propown of ''Own'', LTV > 0.8, and propfinancialdata.mortgagebits.mortpayhist
+      of ''Fair'' or ''Poor''.
+
+      Frequent Credit Seeker: A customer with hardinq > 3 in the past six months, seekbeh of ''High'', and newaccage < 1.
+
+      Over-Extended: A customer with DTI > 0.43, CUR > 0.8, and at least one of: ovrfreq of ''Frequent'', bouncecount > 0
+      in the past three months.
+
+      Mortgage Risk Profile: A customer with high LTV (Loan-to-Value Ratio > 0.9), negative equity risk (LTV > 1.0), or payment
+      stress (propfinancialdata.mortgagebits.mortpayhist of ''Fair'' or ''Poor'').
+
+      Credit Utilization Alert: A customer with CUR (Credit Utilization Ratio) > 0.8, an increasing trend in utilization,
+      and limited available credit (totcredlimit < mthincome × 2).
+
+      Financial Stress Indicator: A customer with FVS (Financial Vulnerability Score) > 0.7, recent payment issues (delinqcount
+      > 0 or latepaycount > 0 in past six months), and negative Net Worth.
+
+      Premium Banking Candidate: A customer with high CQI (Credit Quality Index > 0.8), strong FSI (Financial Stability Index
+      > 0.7), and significant assets (totassets > $250,000).
+
+      Digital Channel Opportunity: A customer with low digital engagement (chaninvdatablock.onlineuse not ''High'' and chaninvdatablock.mobileuse
+      not ''High'') but high BRS (Banking Relationship Strength > 0.7) and multiple products (produsescore > 0.5).
+
+      Credit Building Opportunity: A customer with limited credit history (credageyrs < 2), low CQI (Credit Quality Index
+      < 0.6), but positive banking behavior (bouncecount = 0 and bankrelscore > 0.6).
+
+      Investment Services Target: A customer with high ALR (Asset Liquidity Ratio > 0.3) and strong income (mthincome > $5,000).
+
+      Declining Credit Health: A customer with negative CHM (Credit Health Momentum < 0), increasing CRI (Credit Risk Intensity
+      growing by >10% in 6 months), and rising DTI (Debt-to-Income Ratio increasing by >5% in 6 months).
+
+      Relationship Attrition Risk: A customer with high CRR (Customer Retention Risk > 0.7), declining product usage (decreasing
+      produsescore), and competitive shopping behavior (hardinq > 2 in past 3 months).
+
+      Cross-Sell Priority: A customer with strong CES (Customer Engagement Score > 0.7), positive CQI (Credit Quality Index
+      > 0.7), and unrealized product potential (crossratio > 0.5 but produsescore < 0.5).
+
+      High Engagement Criteria: A Customer Engagement Score (CES) greater than 0.7.
+
+      Cohort Quarter: Quarter of the year when the customer started with the institution (scoring date minus tenure years)'
+    value_notes: 'Credit Score Categories: Credit scores (credscore) typically range from 300-850. 300-579: Poor, 580-669:
+      Fair, 670-739: Good, 740-799: Very Good, 800-850: Excellent, Otherwise: Unknown. Higher scores indicate lower credit
+      risk.
+
+      Income Stability Score: Income stability (incstabscore) ranges from 0-10. Scores below 3 indicate highly variable income,
+      3-6 indicates moderate stability, and above 6 indicates highly stable income sources.
+
+      Debt-to-Income Ratio Interpretation: Debt-to-Income ratio (debincratio) ranges from 0-1 (or above). Below 0.36 is typically
+      considered excellent, 0.36-0.43 is good, 0.43-0.50 is concerning, and above 0.50 is risky for new credit approval.
+
+      Credit Utilization Impact: Credit Utilization (credutil) ranges from 0-1 (or above). Utilization under 0.30 is optimal
+      for credit scores, 0.30-0.50 has moderate negative impact, 0.50-0.70 has significant negative impact, and above 0.70
+      severely impacts credit scores.
+
+      Loan-to-Value Ratio Significance: Loan-to-Value ratio (LTV) typically ranges from 0-1 (or above). Below 0.80 generally
+      avoids private mortgage insurance requirements, 0.80-0.95 typically requires PMI, and above 0.95 indicates high leverage
+      and increased lending risk.
+
+      Risk Level Classifications: Risk level (risklev) values indicate likelihood of default or financial difficulty. ''Low''
+      indicates minimal risk, ''Medium'' indicates moderate risk requiring standard monitoring, ''High'' indicates significant
+      risk requiring enhanced monitoring, and ''Very High'' indicates severe risk requiring active intervention.
+
+      Payment History Quality: Payment history (defhist, mortpayhist, rentpayhist, cardpayhist, loanpayhist) classifications
+      indicate reliability. ''Excellent'' indicates no late payments, ''Good'' indicates minimal late payments, ''Fair'' indicates
+      occasional missed payments, ''Poor'' indicates regular missed payments, ''Current'' indicates being up to date, and
+      ''Past'' indicates historical data.
+
+      Cross-Sell Ratio Meaning: Cross-sell ratio (crossratio) ranges from 0-1. Values below 0.2 indicate minimal product relationships,
+      0.2-0.5 indicates moderate opportunity, and above 0.5 indicates strong existing relationship with high additional sales
+      potential.
+
+      Account Mix Score Interpretation: Account mix score (accmixscore) ranges from 0-1. Higher scores indicate a healthy
+      diversity of account types (revolving, installment, mortgage, etc.), which positively impacts credit scores and indicates
+      financial sophistication.
+
+      Churn Rate Significance: Churn rate (churnrate) ranges from 0-1. Values below 0.1 indicate low attrition risk, 0.1-0.2
+      indicates moderate risk, 0.2-0.3 indicates high risk, and above 0.3 indicates severe risk of customer loss requiring
+      immediate relationship management intervention.'
+  datasets:
+  - name: credit.bank_and_transactions
+    source: bank_and_transactions
+    description: null
+    fields:
+    - name: bankexpref
+      description: A VARCHAR(20) primary key referencing expenses_and_assets(ExpEmplRef).
+    - name: banktxfreq
+      description: An enum (BankTransactionFrequency_enum) describing transaction frequency (Low, Medium, High).
+    - name: banktxamt
+      description: A DECIMAL(14,2) typical monthly transaction amount (e.g., '3000.00').
+    - name: bankrelscore
+      description: A NUMERIC(4,3) measuring the strength of the bank relationship (e.g., '0.850').
+    - name: ovrfreq
+      description: An enum (OverdraftFrequency_enum) capturing overdraft occurrences (Frequent, Occasional, Rare, Never).
+    - name: bouncecount
+      description: A SMALLINT for how many checks or payments have bounced (e.g., '1').
+    - name: inscoverage
+      description: An enum (InsuranceCoverage_enum) for coverage level (Comprehensive, Basic).
+    - name: lifeinsval
+      description: A DECIMAL(14,2) denoting total life insurance value (e.g., '50000.00').
+    - name: hlthinsstat
+      description: An enum (HealthInsuranceStatus_enum) capturing health insurance (Basic, Premium).
+    - name: fraudrisk
+      description: A DECIMAL(5,3) rating potential fraud risk (e.g., '0.120').
+    - name: idverscore
+      description: A DECIMAL(5,3) indicating identity verification confidence (e.g., '0.890').
+    - name: docverstat
+      description: An enum (DocumentVerificationStatus_enum) describing document checks (Pending, Verified, Failed).
+    - name: kycstat
+      description: An enum (KYCStatus_enum) capturing KYC outcome (Pending, Failed, Completed).
+    - name: amlresult
+      description: An enum (AMLScreeningResult_enum) storing AML screening result (Flag, Pass, Fail).
+    - name: chaninvdatablock
+      description: '{"column_meaning": "JSONB column. Packs together digital‑channel habits and investment/trading style flags
+        for engagement and cross‑sell scoring.", "fields_meaning": {"autopay": "An enum (YesNo_enum) indicating if automatic
+        payments are active (Yes, No).", "depostat": "An enum (YesNo_enum) indicating direct deposit usage (Yes, No).", "invcluster":
+        {"investexp": "An enum (InvestmentExperience_enum) capturing investing experience (Extensive, Moderate, Limited).",
+        "investport": "An enum (InvestmentPortfolio_enum) labeling investment portfolio style (Conservative, Moderate, Aggressive).",
+        "tradeact": "An enum (TradingActivity_enum) describing trading activity (High, Medium, Low)."}, "mobileuse": "An enum
+        (MobileBankingUsage_enum) describing mobile banking usage (High, Medium, Low).", "onlineuse": "An enum (OnlineBankingUsage_enum)
+        describing online banking use (High, Medium, Low)."}}'
+  - name: credit.core_record
+    source: core_record
+    description: null
+    fields:
+    - name: coreregistry
+      description: A VARCHAR(20) primary key uniquely identifying each core record (e.g., 'CRD001234').
+    - name: timemark
+      description: A TIMESTAMP(6) indicating when the record was created (e.g., '2025-02-19 14:23:15.123456').
+    - name: clientref
+      description: A VARCHAR(20) referencing the customer ID (e.g., 'CUST00987').
+    - name: appref
+      description: A VARCHAR(20) referencing the application ID (e.g., 'APP001122').
+    - name: modelline
+      description: A VARCHAR(10) storing the model or version reference (e.g., '1.2').
+    - name: scoredate
+      description: A DATE capturing when scoring took place (e.g., '2025-02-19').
+    - name: nextcheck
+      description: A DATE noting the next review date (e.g., '2026-02-19').
+    - name: dataqscore
+      description: A NUMERIC(5,3) tracking data quality (e.g., '0.975').
+    - name: confscore
+      description: A NUMERIC(5,3) indicating confidence in the model’s output (e.g., '0.835').
+    - name: overridestat
+      description: An enum (OverrideStatus_enum) describing override status (Policy, Manual).
+    - name: overridenote
+      description: An enum (OverrideReason_enum) capturing why an override occurred (Policy Exception, Management Decision).
+    - name: decidestat
+      description: An enum (DecisionStatus_enum) storing the final decision (Pending, Rejected, Approved).
+    - name: decidedate
+      description: A DATE recording when the final decision was made (e.g., '2025-02-19').
+    - name: agespan
+      description: A SMALLINT for the customer’s age in years (e.g., '35').
+    - name: gendlabel
+      description: An enum (Gender_enum) for gender (M, F).
+    - name: maritalform
+      description: An enum (MaritalStatus_enum) capturing marital status (Single, Married, Widowed, Divorced).
+    - name: depcount
+      description: A SMALLINT counting how many dependents (e.g., '2').
+    - name: resdform
+      description: An enum (ResidentialStatus_enum) describing residency (Temporary, Permanent, Foreign).
+    - name: addrstab
+      description: A SMALLINT indicating address stability (e.g., '5').
+    - name: phonestab
+      description: A SMALLINT for phone number stability (e.g., '3').
+    - name: emailstab
+      description: A VARCHAR(50) capturing email stability or validation result (e.g., 'Valid12m').
+    - name: clientseg
+      description: An enum (CustomerSegment_enum) labeling the customer segment (Premium, Standard, Basic).
+    - name: tenureyrs
+      description: A SMALLINT for how many years the customer has been with the institution (e.g., '4').
+    - name: crossratio
+      description: A NUMERIC(4,3) ratio measuring cross-sell opportunities (e.g., '0.275').
+    - name: profitscore
+      description: A NUMERIC(4,3) indicating profitability (e.g., '0.765').
+    - name: churnrate
+      description: A NUMERIC(4,3) risk of customer churn (e.g., '0.220').
+  - name: credit.credit_accounts_and_history
+    source: credit_accounts_and_history
+    description: null
+    fields:
+    - name: histcompref
+      description: A VARCHAR(20) primary key referencing credit_and_compliance(CompBankRef).
+    - name: newaccage
+      description: A SMALLINT for the newest account age in years (e.g., '1').
+    - name: avgaccage
+      description: A NUMERIC(4,1) for average account age (e.g., '4.5').
+    - name: accmixscore
+      description: A NUMERIC(4,3) measuring account mix (e.g., '0.765').
+    - name: credlimusage
+      description: A NUMERIC(4,3) ratio of used to available credit limit (e.g., '0.350').
+    - name: payconsist
+      description: A NUMERIC(4,3) capturing how consistent payments are (e.g., '0.900').
+    - name: recentbeh
+      description: An enum (RecentCreditBehavior_enum) describing recent credit behavior (Stable, Improving, Deteriorating).
+    - name: seekbeh
+      description: An enum (CreditSeekingBehavior_enum) for seeking new credit (High, Medium, Low).
+    - name: cardcount
+      description: A SMALLINT counting how many credit cards the user has (e.g., '2').
+    - name: totcredlimit
+      description: A DECIMAL(14,2) indicating total credit limit (e.g., '15000.00').
+    - name: credutil
+      description: A DECIMAL(5,3) capturing overall credit utilization (e.g., '0.350').
+    - name: cardpayhist
+      description: 'An enum (PaymentHistory_enum) describing credit card payment history. Possible values: Poor, Fair, Good,
+        Excellent, Current, Past.'
+    - name: loancount
+      description: A SMALLINT counting how many loan accounts exist (e.g., '2').
+    - name: activeloan
+      description: A SMALLINT indicating how many loans are active (e.g., '1').
+    - name: totloanamt
+      description: A BIGINT for total loan amount (e.g., '80000').
+    - name: loanpayhist
+      description: 'An enum (PaymentHistory_enum) storing loan payment history. Possible values: Poor, Fair, Good, Excellent,
+        Current, Past.'
+    - name: custservint
+      description: A SMALLINT for the number of customer service interactions (e.g., '2').
+    - name: complainthist
+      description: An enum (ComplaintHistory_enum) labeling complaint history (Low, Medium, High).
+    - name: produsescore
+      description: A NUMERIC(5,3) measuring how many financial products are used (e.g., '0.550').
+    - name: chanusescore
+      description: A NUMERIC(5,3) capturing channel usage diversity (e.g., '0.780').
+    - name: custlifeval
+      description: A DECIMAL(14,2) for the customer’s lifetime value (e.g., '12000.00').
+  - name: credit.credit_and_compliance
+    source: credit_and_compliance
+    description: null
+    fields:
+    - name: compbankref
+      description: A VARCHAR(20) primary key referencing bank_and_transactions(BankExpRef).
+    - name: sancresult
+      description: An enum (SanctionsScreeningResult_enum) for sanctions screening (Fail, Flag, Pass).
+    - name: pepresult
+      description: An enum (PEPScreeningResult_enum) for PEP screening (Flag, Pass, Fail).
+    - name: legalstat
+      description: An enum (LegalStatus_enum) describing legal status (Clear, Under Review, Restricted).
+    - name: regcompliance
+      description: An enum (RegulatoryCompliance_enum) capturing compliance (Non-compliant, Compliant).
+    - name: credscore
+      description: A SMALLINT holding the credit score (e.g., '720').
+    - name: risklev
+      description: An enum (RiskLevel_enum) denoting risk level (Low, Medium, High, Very High).
+    - name: defhist
+      description: 'An enum (PaymentHistory_enum) indicating default history. Possible values: Poor, Fair, Good, Excellent,
+        Current, Past.'
+    - name: delinqcount
+      description: A SMALLINT counting delinquencies (e.g., '2').
+    - name: latepaycount
+      description: A SMALLINT counting late payments (e.g., '1').
+    - name: collacc
+      description: An INTEGER representing how many collection accounts (e.g., '0').
+    - name: choffs
+      description: A SMALLINT for number of charge-offs (e.g., '1').
+    - name: bankr
+      description: A SMALLINT indicating how many bankruptcies (e.g., '0').
+    - name: taxlien
+      description: A SMALLINT for any tax liens (e.g., '0').
+    - name: civiljudge
+      description: A SMALLINT counting civil judgments (e.g., '1').
+    - name: credinq
+      description: A SMALLINT for total credit inquiries (e.g., '3').
+    - name: hardinq
+      description: A SMALLINT for hard inquiries (e.g., '2').
+    - name: softinq
+      description: A SMALLINT for soft inquiries (e.g., '1').
+    - name: credrepdisp
+      description: A VARCHAR(50) capturing credit report disputes or notes (e.g., '2 disputes').
+    - name: credageyrs
+      description: A SMALLINT storing how many years of credit history (e.g., '10').
+    - name: oldaccage
+      description: A SMALLINT age in years of the oldest account (e.g., '15').
+  - name: credit.employment_and_income
+    source: employment_and_income
+    description: null
+    fields:
+    - name: emplcoreref
+      description: A VARCHAR(20) primary key referencing core_record(CoreRegistry).
+    - name: emplstat
+      description: An enum (EmploymentStatus_enum) for employment status (Self-employed, Employed, Unemployed, Retired).
+    - name: empllen
+      description: A SMALLINT indicating length of employment in years (e.g., '5').
+    - name: joblabel
+      description: An enum (JobTitle_enum) labeling the job (Manager, Teacher, Doctor, Other, Engineer).
+    - name: indsector
+      description: An enum (IndustrySector_enum) naming the sector (Education, Technology, Healthcare, Finance, Other).
+    - name: employerref
+      description: A TEXT field storing the employer name (e.g., 'ABC Corp').
+    - name: annlincome
+      description: A DECIMAL(12,2) capturing annual income in currency units (e.g., '65000.00').
+    - name: mthincome
+      description: A DECIMAL(12,2) capturing monthly income (e.g., '5400.00').
+    - name: incverify
+      description: An enum (IncomeVerification_enum) describing income verification status (Pending, Verified, Failed).
+    - name: incstabscore
+      description: A REAL score of how stable the income is (e.g., '7.5').
+    - name: addincome
+      description: A DECIMAL(12,2) indicating additional income (e.g., '500.00').
+    - name: addincomesrc
+      description: An enum (AdditionalIncomeSource_enum) for source of additional income (Investment, Rental, Part-time).
+    - name: hshincome
+      description: A DECIMAL(12,2) capturing total household income (e.g., '90000.00').
+    - name: emplstable
+      description: A SMALLINT rating how stable the employment is (e.g., '4').
+    - name: indrisklvl
+      description: An enum (Risk3_enum) indicating industry risk (Low, Medium, High).
+    - name: occrisklvl
+      description: An enum (Risk3_enum) indicating occupation risk (Low, Medium, High).
+    - name: incsrcrisk
+      description: An enum (Risk3_enum) for income source risk (Low, Medium, High).
+    - name: georisk
+      description: An enum (Risk3_enum) for geographic risk (Low, Medium, High).
+    - name: demrisk
+      description: An enum (Risk3_enum) capturing demographic risk (Low, Medium, High).
+    - name: edulevel
+      description: An enum (EducationLevel_enum) labeling education (Doctorate, High School, Master, Bachelor).
+    - name: debincratio
+      description: A DECIMAL(5,3) for debt-to-income ratio (e.g., '0.320').
+  - name: credit.expenses_and_assets
+    source: expenses_and_assets
+    description: null
+    fields:
+    - name: expemplref
+      description: A VARCHAR(20) primary key referencing employment_and_income(EmplCoreRef).
+    - name: mthexp
+      description: A DECIMAL(14,2) storing monthly expenses (e.g., '2000.00').
+    - name: fixexpratio
+      description: A DECIMAL(5,4) ratio for fixed expenses (e.g., '0.3000').
+    - name: discexpratio
+      description: A DECIMAL(5,4) ratio for discretionary expenses (e.g., '0.1500').
+    - name: savamount
+      description: A DECIMAL(14,2) capturing total savings (e.g., '15000.00').
+    - name: investamt
+      description: A DECIMAL(14,2) for total investments (e.g., '8000.00').
+    - name: liqassets
+      description: A DECIMAL(15,2) denoting liquid assets (e.g., '20000.00').
+    - name: totassets
+      description: A DECIMAL(15,2) for overall assets (e.g., '120000.00').
+    - name: totliabs
+      description: A DECIMAL(15,2) total liabilities (e.g., '40000.00').
+    - name: networth
+      description: A DECIMAL(15,2) net worth (assets − liabilities) (e.g., '80000.00').
+    - name: vehown
+      description: An enum (VehicleOwnership_enum) for vehicle ownership (Lease, Own).
+    - name: vehvalue
+      description: A DECIMAL(15,2) capturing vehicle value (e.g., '20000.00').
+    - name: bankacccount
+      description: A SMALLINT storing how many bank accounts are held (e.g., '2').
+    - name: bankaccage
+      description: A SMALLINT showing age in years of the oldest bank account (e.g., '5').
+    - name: bankaccbal
+      description: A DECIMAL(14,2) representing total bank account balances (e.g., '5000.00').
+    - name: propfinancialdata
+      description: '{"column_meaning": "JSONB column. Bundles all housing‑related facts (ownership, value, and pay history)
+        so risk or marketing rules need only one JSONB lookup.", "fields_meaning": {"mortgagebits": {"mortbalance": "A DECIMAL(15,2)
+        storing current mortgage balance (e.g., ''150000.00'').", "mortpayhist": "An enum (PaymentHistory_enum) for mortgage
+        payment history. Possible values: Poor, Fair, Good, Excellent, Current, Past."}, "propown": "An enum (PropertyOwnership_enum)
+        describing property ownership (Rent, Living with Parents, Own).", "proptype": "An enum (PropertyType_enum) for property
+        classification (Apartment, House, Condo).", "propvalue": "A DECIMAL(15,2) property value (e.g., ''250000.00'').",
+        "rentpayhist": "An enum (PaymentHistory_enum) for rent payment history. Possible values: Poor, Fair, Good, Excellent,
+        Current, Past."}}'
+  metrics:
+  - name: debt_to_income_ratio
+    description: Calculates the proportion of a customer's monthly income that goes toward debt payments.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: DTI = \frac{\text{Total Monthly Debt Payments}}{\text{Monthly Income}} = debincratio
+    ai_context:
+      synonyms:
+      - Debt-to-Income Ratio
+      - DTI
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: credit_utilization_ratio
+    description: Measures how much of available credit a customer is currently using.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CUR = \frac{\text{Total Credit Used}}{\text{Total Credit Limit}} = credutil
+    ai_context:
+      synonyms:
+      - Credit Utilization Ratio
+      - CUR
+    x_sla:
+      kb_id: 1
+      depends_on: []
+      depends_on_concepts: []
+  - name: loan_to_value_ratio
+    description: Calculates the ratio of loan amount to the value of the asset securing the loan.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: LTV = \frac{\text{Mortgage Balance}}{\text{Property Value}} = \frac{\text{propfinancialdata.mortgagebits.mortbalance}}{\text{propfinancialdata.propvalue}}
+    ai_context:
+      synonyms:
+      - Loan-to-Value Ratio
+      - LTV
+    x_sla:
+      kb_id: 2
+      depends_on: []
+      depends_on_concepts: []
+  - name: customer_lifetime_value
+    description: Measures the total worth of a customer to the financial institution over the entire relationship.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CLV = custlifeval, which factors in product usage, tenure, profitability, and expected future transactions.
+    ai_context:
+      synonyms:
+      - Customer Lifetime Value
+      - CLV
+    x_sla:
+      kb_id: 3
+      depends_on: []
+      depends_on_concepts: []
+  - name: net_worth
+    description: Calculates the financial value of a customer by subtracting liabilities from assets.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: Net Worth = \text{Total Assets} - \text{Total Liabilities} = totassets - totliabs = networth
+    ai_context:
+      synonyms:
+      - Net Worth
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts: []
+  - name: credit_health_score
+    description: Composite score measuring overall credit wellness based on multiple factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CHS = 0.4 × \frac{credscore}{850} + 0.2 × (1 - credutil) + 0.2 × (1 - debincratio) + 0.1 × \frac{credageyrs}{20}
+          + 0.1 × (1 - \frac{delinqcount + latepaycount + choffs + bankr}{10}), \text{where each component is capped at 1.0}
+    ai_context:
+      synonyms:
+      - Credit Health Score
+      - CHS
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: financial_stability_index
+    description: Measures a customer's overall financial stability combining income, savings, and debt factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: FSI = 0.3 × (1 - debincratio) + 0.3 × \frac{liqassets}{mthincome × 6} + 0.2 × \frac{bankaccbal}{mthincome
+          × 3} + 0.2 × \frac{savamount}{mthincome × 12}, \text{where each component is capped at 1.0}
+    ai_context:
+      synonyms:
+      - Financial Stability Index
+      - FSI
+    x_sla:
+      kb_id: 6
+      depends_on:
+      - credit.debt_to_income_ratio
+      depends_on_concepts: []
+  - name: customer_engagement_score
+    description: Quantifies how actively a customer uses bank products and services.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CES = 0.4 × produsescore + 0.3 × chanusescore + 0.2 × bankrelscore + 0.1 × \frac{custservint}{10}, \text{where
+          each component is capped at 1.0}
+    ai_context:
+      synonyms:
+      - Customer Engagement Score
+      - CES
+    x_sla:
+      kb_id: 7
+      depends_on: []
+      depends_on_concepts: []
+  - name: risk_adjusted_return
+    description: Measures the profitability of a customer relationship adjusted for credit risk.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: 'RAR = profitscore × (1 - \frac{risklev}{4}), \text{where risklev is converted to a numeric scale: Low=1,
+          Medium=2, High=3, Very High=4}'
+    ai_context:
+      synonyms:
+      - Risk-Adjusted Return
+      - RAR
+    x_sla:
+      kb_id: 8
+      depends_on: []
+      depends_on_concepts: []
+  - name: account_health_index
+    description: Composite measure of account quality considering age, mix, and payment history.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: AHI = 0.4 × \frac{avgaccage}{10} + 0.3 × accmixscore + 0.3 × payconsist, \text{where each component is
+          capped at 1.0}
+    ai_context:
+      synonyms:
+      - Account Health Index
+      - AHI
+    x_sla:
+      kb_id: 9
+      depends_on: []
+      depends_on_concepts: []
+  - name: total_debt_service_ratio
+    description: Extended debt ratio that accounts for all financial obligations including housing costs.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TDSR = DTI + \frac{\text{Housing Costs}}{\text{Monthly Income}}, \text{where Housing Costs are determined
+          by propfinancialdata and DTI is the Debt-to-Income Ratio}
+    ai_context:
+      synonyms:
+      - Total Debt Service Ratio
+      - TDSR
+    x_sla:
+      kb_id: 30
+      depends_on:
+      - credit.debt_to_income_ratio
+      depends_on_concepts: []
+  - name: credit_quality_index
+    description: Comprehensive measure of overall credit quality incorporating credit score and utilization.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CQI = 0.6 × \frac{credscore}{850} + 0.4 × (1 - CUR), \text{where CUR is the Credit Utilization Ratio}
+    ai_context:
+      synonyms:
+      - Credit Quality Index
+      - CQI
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - credit.credit_utilization_ratio
+      depends_on_concepts: []
+  - name: housing_affordability_ratio
+    description: Measures the affordability of housing costs relative to income.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: HAR = \frac{\text{Monthly Housing Payment}}{\text{Monthly Income}} × 100\%, \text{where Monthly Housing
+          Payment is derived from propfinancialdata and LTV calculations}
+    ai_context:
+      synonyms:
+      - Housing Affordability Ratio
+      - HAR
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - credit.loan_to_value_ratio
+      depends_on_concepts: []
+  - name: financial_vulnerability_score
+    description: Quantifies financial fragility by combining debt burden and savings adequacy.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: FVS = 0.5 × DTI + 0.5 × (1 - \frac{liqassets}{mthincome × 6}), \text{where DTI is the Debt-to-Income Ratio
+          and the second term measures emergency fund adequacy}
+    ai_context:
+      synonyms:
+      - Financial Vulnerability Score
+      - FVS
+    x_sla:
+      kb_id: 33
+      depends_on:
+      - credit.debt_to_income_ratio
+      depends_on_concepts: []
+  - name: customer_retention_risk
+    description: Calculates risk of customer attrition based on engagement and satisfaction metrics.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CRR = 0.4 × churnrate + 0.3 × (1 - CES) + 0.3 × \frac{complainthist}{3}, \text{where CES is the Customer
+          Engagement Score and complainthist is converted to numeric (Low=1, Medium=2, High=3)}
+    ai_context:
+      synonyms:
+      - Customer Retention Risk
+      - CRR
+    x_sla:
+      kb_id: 34
+      depends_on:
+      - credit.customer_engagement_score
+      depends_on_concepts: []
+  - name: asset_liquidity_ratio
+    description: Measures the proportion of customer assets that can be quickly converted to cash.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ALR = \frac{liqassets}{totassets} = \frac{liqassets}{Net Worth + totliabs}, \text{where Net Worth is the
+          difference between assets and liabilities}
+    ai_context:
+      synonyms:
+      - Asset Liquidity Ratio
+      - ALR
+    x_sla:
+      kb_id: 35
+      depends_on:
+      - credit.net_worth
+      depends_on_concepts: []
+  - name: credit_risk_intensity
+    description: Advanced measure of credit risk that incorporates payment history and account diversity.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CRI = 0.5 × (1 - \frac{credscore}{850}) + 0.3 × \frac{delinqcount + latepaycount + choffs}{10} + 0.2 ×
+          (1 - AHI), \text{where AHI is the Account Health Index}
+    ai_context:
+      synonyms:
+      - Credit Risk Intensity
+      - CRI
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - credit.account_health_index
+      depends_on_concepts: []
+  - name: investment_portfolio_quality
+    description: Evaluates the quality and performance of customer's investment allocations.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: IPQ = 0.4 × RAR + 0.4 × \frac{investamt}{totassets} + 0.2 × \frac{chaninvdatablock.invcluster.investexp}{3},
+          \text{where RAR is the Risk-Adjusted Return and investexp is converted to numeric (Limited=1, Moderate=2, Extensive=3)}
+    ai_context:
+      synonyms:
+      - Investment Portfolio Quality
+      - IPQ
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - credit.risk_adjusted_return
+      depends_on_concepts: []
+  - name: banking_relationship_strength
+    description: Quantifies the depth and quality of a customer's banking relationship.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: BRS = 0.3 × bankrelscore + 0.3 × (1 - churnrate) + 0.4 × CES, \text{where CES is the Customer Engagement
+          Score}
+    ai_context:
+      synonyms:
+      - Banking Relationship Strength
+      - BRS
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - credit.customer_engagement_score
+      depends_on_concepts: []
+  - name: credit_health_momentum
+    description: Measures the trajectory of a customer's credit health over time.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CHM = CHS × (1 + \Delta_\text{recentbeh}), \text{where CHS is the Credit Health Score and } \Delta_\text{recentbeh}
+          \text{ is +0.1 for 'Improving', 0 for 'Stable', and -0.1 for 'Deteriorating'}
+    ai_context:
+      synonyms:
+      - Credit Health Momentum
+      - CHM
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - credit.credit_health_score
+      depends_on_concepts: []

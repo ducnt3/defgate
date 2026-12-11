@@ -1,0 +1,68 @@
+{
+ "sonnet": {
+  "episodes": 4680,
+  "unique_keys": 4680,
+  "backend_errors": 0,
+  "regrade_mismatches": 0,
+  "run_to_run": {
+   "cells": 2340,
+   "agreement": 0.935,
+   "by_condition": {
+    "C0": 0.957,
+    "C1": 0.936,
+    "C3": 0.919,
+    "C4": 0.932,
+    "C5-25": 0.91,
+    "C5-50": 0.927,
+    "C5-75": 0.94,
+    "C5np-50": 0.923,
+    "C6-50": 0.944,
+    "C7-50": 0.966
+   }
+  }
+ },
+ "qwen": {
+  "episodes": 4680,
+  "unique_keys": 4680,
+  "backend_errors": 0,
+  "regrade_mismatches": 0,
+  "run_to_run": {
+   "cells": 2340,
+   "agreement": 0.839,
+   "by_condition": {
+    "C0": 0.744,
+    "C1": 0.88,
+    "C3": 0.872,
+    "C4": 0.808,
+    "C5-25": 0.829,
+    "C5-50": 0.842,
+    "C5-75": 0.803,
+    "C5np-50": 0.868,
+    "C6-50": 0.885,
+    "C7-50": 0.863
+   }
+  }
+ },
+ "gptoss": {
+  "episodes": 4680,
+  "unique_keys": 4680,
+  "backend_errors": 0,
+  "regrade_mismatches": 0,
+  "run_to_run": {
+   "cells": 2340,
+   "agreement": 0.774,
+   "by_condition": {
+    "C0": 0.735,
+    "C1": 0.782,
+    "C3": 0.735,
+    "C4": 0.714,
+    "C5-25": 0.774,
+    "C5-50": 0.808,
+    "C5-75": 0.825,
+    "C5np-50": 0.765,
+    "C6-50": 0.791,
+    "C7-50": 0.816
+   }
+  }
+ }
+}

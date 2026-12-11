@@ -1,0 +1,8 @@
+{
+ "dataset_revision": "0664a2f28555faa0dd2947c8c23288df79bcc06b",
+ "deletion_seed": 20261126,
+ "deletion_rule": "sort all metric ids, shuffle once with random.Random(deletion_seed), delete the first round(n * k / 100); k = 25, 50, 75 are therefore nested",
+ "item_seed": 20261126,
+ "bootstrap_seed": 20261126,
+ "bootstrap_resamples": 10000
+}

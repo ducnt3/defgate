@@ -1,0 +1,673 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: solar
+  description: LiveSQLBench-Base-Lite database 'solar' (SQLite).
+  ai_context:
+    concepts: 'Critical Performance Threshold: A solar panel is considered below critical performance threshold when its Panel
+      Performance Ratio (PPR) falls below 80% of the expected value for its age, accounting for normal degradation.
+
+      Hot Spot Risk: A panel is at risk for hot spots when it shows irregular electrical parameters (Voc or Isc deviations
+      >5% compared to other panels in the same string) combined with cell temperatures exceeding 20°C above ambient temperature.
+
+      Soiling Cleaning Threshold: Cleaning should be performed when Soiling Loss Percentage exceeds 5% or when Dust Density
+      exceeds 0.15 g/m², whichever occurs first.
+
+      End-of-Life Indicator: A panel has reached effective end-of-life when its cumulative degradation exceeds 20% or when
+      maintenance costs in a 12-month period exceed 30% of replacement value.
+
+      Optimal Performance Window: The optimal performance window occurs when cell temperature is between 25-45°C, POA irradiance
+      exceeds 800 W/m², and soiling loss is less than 2%.
+
+      Panel String Mismatch: A string has significant mismatch when the standard deviation of current measurements (Imp or
+      Isc) across panels exceeds 3% of the mean value under the same irradiance conditions.
+
+      Warranty Claim Threshold: A warranty claim should be considered when a panel''s Energy Production Efficiency falls more
+      than 10% below the manufacturer''s warranty curve for its age, with at least three consecutive measurements confirming
+      the underperformance.
+
+      Weather Severity Index: A composite index calculated from extreme values of temperature, humidity, wind speed, and precipitation,
+      where higher values indicate more severe operating conditions and increased risk of performance issues.
+
+      Grid Stability Factor: A metric determined by the combination of Power Quality Index, Harmonic Distortion Percentage,
+      and Power Factor, where values closer to 1.0 indicate better contribution to grid stability.
+
+      Advanced Performance Degradation Alert: A panel requires urgent attention when its Normalized Degradation Index exceeds
+      1.5 and its TAPR is below the Critical Performance Threshold.
+
+      Premium Maintenance Candidate: A panel is considered a premium maintenance candidate when its Maintenance Return on
+      Investment exceeds 2.0 and its Energy Production Efficiency is below 90% but above 75%.
+
+      Optimal Cleaning Schedule: Cleaning should be scheduled when SIF × DustDensityGM2 exceeds the Soiling Cleaning Threshold
+      or when Expected Energy Yield is reduced by more than 3% due to soiling.
+
+      High-Risk Weather Condition: Weather conditions are considered high-risk when the Weather Severity Index exceeds 7.0
+      and Cell Temperature exceeds the upper limit of the Optimal Performance Window.
+
+      End-of-Warranty Optimization: Panels should be evaluated for warranty claims when approaching warranty expiration if
+      their Normalized Degradation Index exceeds 0.9 or if they fail to meet the Warranty Claim Threshold criteria.
+
+      Grid Export Quality Classification: Power export quality is classified as ''Premium'' when Grid Integration Quality
+      exceeds 0.95, ''Standard'' when between 0.90 and 0.95, and ''Substandard'' when below 0.90, with substandard exports
+      potentially subject to utility penalties.
+
+      System Upgrade Candidate: A plant qualifies as an upgrade candidate when the Financial Impact of Degradation exceeds
+      10% of replacement cost and Effective Performance Index is below 0.85 for three consecutive months.
+
+      Inverter-Panel Compatibility Index: An inverter-panel combination is considered optimally compatible when the panel''s
+      Weather Corrected Efficiency stays within 5% of the manufacturer''s specifications and the inverter''s Inverter Efficiency
+      Percentage exceeds 97%.
+
+      Environmental Stress Classification: Environmental stress is classified based on combining Weather Severity Index and
+      exposure time outside the Optimal Performance Window, with high stress potentially accelerating the Panel Efficiency
+      Loss Rate.
+
+      Total Economic Performance: A comprehensive economic evaluation combining Maintenance Return on Investment, Financial
+      Impact of Degradation, and revenue generation adjusted by the Effective Performance Index, providing a single metric
+      for financial performance.
+
+      Maintenance Urgency Classification: URGENT: Having critical alerts AND MROI>2.0; HIGH: Having critical alerts; MEDIUM:
+      MROI>2.0; LOW: All other cases
+
+      Cleaning Triggers: A panel cleaning should be triggered when either: (1) meet Soiling Cleaning Threshold (2) >30 days
+      since last cleaning—whichever occurs first.
+
+      Degradation Severity Classification: Panels are classified as ''High Degradation'' if NDI exceeds 1.5, ''Moderate Degradation''
+      if NDI is between 1.0 and 1.5, and ''Normal Degradation'' if below 1.0.
+
+      Alert Specification Protocol: Mandates that critical alerts must: (1) Reference the plant ID, panel ID and performance
+      record; (2) Set status to ''Critical''; (3) Assign ''High'' maintenance priority; (4) Set replacement priority to ''High''
+      if performance <60% of expected, otherwise ''Medium''; (5) Mark optimization potential as ''High''; (6) Use ''ALERT_''
+      prefix with random hash for IDs; (7) Update existing alerts within 30-day window rather than creating duplicates'
+    value_notes: 'PowerRatedW (Panel Rated Power): Measured in watts (W), representing the maximum power output a panel can
+      produce under Standard Test Conditions (STC). Values typically range from 250W for older models to 650W for newer high-efficiency
+      panels.
+
+      FillFactor (Fill Factor): A dimensionless value between 0 and 1 representing the ratio of maximum power point (Vmp ×
+      Imp) to open-circuit voltage times short-circuit current (Voc × Isc). High-quality commercial panels typically have
+      fill factors between 0.75 and 0.85.
+
+      SoilingLossPct (Soiling Loss Percentage): Expressed as a percentage of power output lost due to soiling. Clean panels
+      have values near 0%, while heavily soiled panels in dusty environments may experience losses exceeding 15%. Typical
+      values in maintained systems range from 2% to 5%.
+
+      AnnDegRate (Annual Degradation Rate): Expressed as a percentage, representing how much a panel''s output decreases per
+      year. Quality silicon panels typically degrade at 0.5% to 0.7% annually, while lower quality or certain thin-film technologies
+      may degrade at rates above 1% annually.
+
+      CumDegPct (Cumulative Degradation Percentage): Expressed as a percentage, representing total performance degradation
+      since installation. New panels start at 0%, while panels approaching end-of-life may have values of 15-20% or higher,
+      with manufacturer warranties typically covering degradation up to 20% over 25 years.
+
+      POAIrradianceWM2 (Plane-of-Array Irradiance): Measured in watts per square meter (W/m²), representing the solar energy
+      reaching the panel surface. Typical daytime values range from 200 W/m² on heavily overcast days to 1000+ W/m² under
+      clear sky conditions at solar noon.
+
+      InvertEffPct (Inverter Efficiency Percentage): Expressed as a percentage, representing how much DC power from panels
+      is successfully converted to AC power. Modern string inverters typically operate at 96-98% efficiency, while microinverters
+      may range from 94-97% efficiency.'
+  datasets:
+  - name: solar.alerts
+    source: alerts
+    description: null
+    fields:
+    - name: alertreg
+      description: VARCHAR(50) PRIMARY KEY uniquely identifying each alert record.
+    - name: compreg
+      description: UUID REFERENCES Plant(GrowRegistry), referencing which plant component triggered the alert.
+    - name: deviceref
+      description: VARCHAR(50) REFERENCES Panel(PaneMark), linking alert to a specific panel if needed.
+    - name: incidentref
+      description: VARCHAR(50) REFERENCES Performance(PerfRegistry), linking alert to performance data if relevant.
+    - name: alertmoment
+      description: TIMESTAMP logging when the alert was generated (e.g., '2023-07-20 14:05:00').
+    - name: alertstat
+      description: 'VARCHAR(50) summarizing the alert’s status or severity (was ''AlertStatus''). Possible enumerations: ''Warning'',
+        ''Critical''.'
+    - name: alertcnt
+      description: SMALLINT counting how many times this alert occurred (was 'AlertCount') (e.g., 3).
+    - name: maintprior
+      description: 'VARCHAR(50) describing the maintenance priority (was ''MaintenancePriority''). Possible enumerations:
+        ''High'', ''Medium'', ''Low''.'
+    - name: replaceprior
+      description: 'VARCHAR(50) indicating the replacement priority (was ''ReplacementPriority''). Possible enumerations:
+        ''High'', ''Medium'', ''Low''.'
+    - name: optpotential
+      description: 'VARCHAR(100) reflecting any optimization potential (was ''OptimizationPotential''). Possible enumerations:
+        ''Medium'', ''High'', ''Low''.'
+  - name: solar.electrical
+    source: electrical
+    description: null
+    fields:
+    - name: elecregistry
+      description: VARCHAR(50) PRIMARY KEY uniquely identifying each electrical record.
+    - name: engyunitref
+      description: VARCHAR(50) REFERENCES Panel(PaneMark), tying this electrical record to a panel.
+    - name: efflogref
+      description: VARCHAR(50) REFERENCES Performance(PerfRegistry), linking to a performance record if relevant.
+    - name: iscinita
+      description: DECIMAL(7,3) short-circuit current (Isc) at initial measurement (was 'IscInitialA') (e.g., 9.200).
+    - name: isccurra
+      description: NUMERIC(7,3) current Isc measurement (was 'IscCurrentA') (e.g., 8.950).
+    - name: vocinitv
+      description: NUMERIC(7,3) open-circuit voltage (Voc) initially (was 'VocInitialV') (e.g., 49.000).
+    - name: voccurrv
+      description: DECIMAL(7,3) current Voc measurement (was 'VocCurrentV') (e.g., 48.500).
+    - name: impinita
+      description: DECIMAL(7,3) current at maximum power initially (was 'ImpInitialA') (e.g., 8.700).
+    - name: impcurra
+      description: NUMERIC(7,3) current Imp measurement (was 'ImpCurrentA') (e.g., 8.450).
+    - name: vmpinitv
+      description: DECIMAL(7,3) voltage at maximum power initially (was 'VmpInitialV') (e.g., 46.500).
+    - name: vmpcurrv
+      description: NUMERIC(6,2) current Vmp measurement (was 'VmpCurrentV') (e.g., 46.12).
+    - name: ffactorinit
+      description: DECIMAL(7,3) fill factor initially (was 'FillFactorInitial') (e.g., 0.780).
+    - name: ffactorcurr
+      description: NUMERIC(7,3) current fill factor (was 'FillFactorCurrent') (e.g., 0.765).
+    - name: seriesresohm
+      description: DECIMAL(7,3) series resistance in ohms (was 'SeriesResistanceOhm') (e.g., 0.300).
+    - name: shuntresohm
+      description: DECIMAL(4,1) shunt resistance in ohms (was 'ShuntResistanceOhm') (e.g., 400.0).
+  - name: solar.environment
+    source: environment
+    description: null
+    fields:
+    - name: envregistry
+      description: VARCHAR(50) PRIMARY KEY uniquely identifying each environment record.
+    - name: arearegistry
+      description: UUID REFERENCES Plant(GrowRegistry), referencing which plant area is monitored.
+    - name: envmoment
+      description: TIMESTAMP noting when these environmental readings were taken (e.g., '2023-07-15 10:30:00').
+    - name: celltempc
+      description: DECIMAL(7,3) measuring the cell temperature in °C (was 'CellTemperatureC') (e.g., 55.120).
+    - name: ambtempc
+      description: NUMERIC(7,3) ambient temperature in °C (was 'AmbientTemperatureC') (e.g., 35.600).
+    - name: soillosspct
+      description: NUMERIC(7,3) soiling loss percentage (was 'SoilingLossPercent') (e.g., 2.500).
+    - name: dustdengm2
+      description: DECIMAL(7,3) dust density in g/m² (was 'DustDensityGM2') (e.g., 0.100).
+    - name: cleancycledays
+      description: SMALLINT indicating the scheduled cleaning cycle in days (was 'CleaningCycleDays') (e.g., 30).
+    - name: lastcleandt
+      description: DATE for when the last cleaning happened (was 'LastCleaningDate') (e.g., '2023-06-01').
+    - name: relhumpct
+      description: DECIMAL(7,3) relative humidity percentage (was 'RelativeHumidityPercent') (e.g., 35.500).
+    - name: windspdms
+      description: NUMERIC(7,3) wind speed in m/s (was 'WindSpeedMS') (e.g., 3.200).
+    - name: winddirdeg
+      description: DECIMAL(7,3) wind direction in degrees (was 'WindDirectionDegrees') (e.g., 180.000).
+    - name: preciptmm
+      description: NUMERIC(6,2) precipitation in mm (was 'PrecipitationMM') (e.g., 12.50).
+    - name: airpresshpa
+      description: DECIMAL(6,2) air pressure in hPa (was 'AirPressureHPA') (e.g., 1013.25).
+    - name: uv_idx
+      description: NUMERIC(7,3) UV index reading (was 'UVIndex') (e.g., 7.500).
+    - name: cloudcovpct
+      description: DECIMAL(7,3) cloud coverage percentage (was 'CloudCoveragePercent') (e.g., 20.250).
+    - name: snowcovpct
+      description: NUMERIC(7,3) snow coverage percentage (was 'SnowCoveragePercent') (e.g., 0.000).
+    - name: irradiance_conditions
+      description: '{"column_meaning": "JSONB column. Groups irradiance-related environmental measurements, including global,
+        direct, diffuse, and plane-of-array irradiance, along with spectral mismatch.", "fields_meaning": {"irradiance_types":
+        ["DECIMAL(6,2) global solar irradiance in W/m² (was ''SolarIrradianceWM2'') (e.g., 950.50).", "NUMERIC(5,1) direct
+        normal irradiance in W/m² (was ''DirectIrradianceWM2'') (e.g., 800.2).", "DECIMAL(7,3) diffuse irradiance in W/m²
+        (was ''DiffuseIrradianceWM2'') (e.g., 150.300).", "NUMERIC(7,3) plane-of-array irradiance in W/m² (was ''POAIrradianceWM2'')
+        (e.g., 980.450)."], "specmisfac": "DECIMAL(7,3) spectral mismatch factor (was ''SpectralMismatchFactor'') (e.g., 1.020)."}}'
+    ai_context:
+      value_notes: 'CellTempC (Cell Temperature): Measured in degrees Celsius, representing the actual temperature of the
+        solar cells during operation. Typically ranges from 40°C to 70°C depending on ambient conditions and panel design,
+        with temperatures above 80°C potentially causing accelerated degradation.'
+  - name: solar.inverter
+    source: inverter
+    description: null
+    fields:
+    - name: invertregistry
+      description: VARCHAR(50) PRIMARY KEY uniquely identifying each inverter record.
+    - name: siteref
+      description: UUID REFERENCES Plant(GrowRegistry), indicating which plant’s inverter we are tracking.
+    - name: invertmoment
+      description: TIMESTAMP noting when this inverter reading was taken (e.g., '2023-07-15 10:40:00').
+    - name: inverttempc
+      description: DECIMAL(7,3) inverter operating temperature in °C (was 'InverterOperatingTempC') (e.g., 45.250).
+    - name: gridvolt
+      description: NUMERIC(7,3) the AC grid voltage in volts (was 'GridVoltageV') (e.g., 400.000).
+    - name: gridfreqhz
+      description: DECIMAL(7,3) the AC grid frequency in Hz (was 'GridFrequencyHz') (e.g., 50.050).
+    - name: pwrqualidx
+      description: DECIMAL(7,3) power quality index (was 'PowerQualityIndex') (e.g., 0.980).
+    - name: power_metrics
+      description: '{"column_meaning": "JSONB column. Stores key performance metrics related to the inverter''s power output
+        and quality, including efficiency, power factor, and harmonic distortion.", "fields_meaning": {"harmdistpct": "DECIMAL(7,3)
+        total harmonic distortion in percent (was ''HarmonicDistortionPercent'') (e.g., 3.500).", "inverteffpct": "DECIMAL(7,3)
+        the inverter efficiency percentage (was ''InverterEfficiencyPercent'') (e.g., 98.500).", "invertpowfac": "NUMERIC(7,3)
+        the inverter’s power factor (was ''InverterPowerFactor'') (e.g., 0.990).", "reacpwrkvar": "DECIMAL(7,2) reactive power
+        output in kVAR (was ''ReactivePowerKVAR'') (e.g., 10.00)."}}'
+  - name: solar.maintenance
+    source: maintenance
+    description: null
+    fields:
+    - name: maintregistry
+      description: VARCHAR(50) PRIMARY KEY uniquely identifying each maintenance record.
+    - name: powerref
+      description: UUID REFERENCES Plant(GrowRegistry), referencing which plant is maintained.
+    - name: compref
+      description: VARCHAR(50) REFERENCES Panel(PaneMark), referencing the panel if maintenance is panel-specific.
+    - name: obsref
+      description: VARCHAR(50) REFERENCES Performance(PerfRegistry), linking to performance data if relevant.
+    - name: inspectmeth
+      description: 'VARCHAR(100) describing the inspection method (was ''InspectionMethod''). Possible enumerations: ''Visual'',
+        ''IR Thermal'', ''IV Curve'', ''EL Imaging''.'
+    - name: inspectres
+      description: 'VARCHAR(150) noting the inspection result (was ''InspectionResult''). Possible enumerations: ''Minor Issues'',
+        ''Major Issues'', ''Pass''.'
+    - name: inspectdate
+      description: DATE specifying when inspection took place (was 'InspectionDate') (e.g., '2023-07-01').
+    - name: maintsched
+      description: 'VARCHAR(100) summarizing the maintenance schedule (was ''MaintenanceSchedule''). Possible enumerations:
+        ''Delayed'', ''Overdue'', ''On Schedule''.'
+    - name: wtystatus
+      description: 'VARCHAR(50) describing the warranty status (was ''WarrantyStatus''). Possible enumerations: ''Claimed'',
+        ''Active'', ''Expired''.'
+    - name: wtyclaimcnt
+      description: 'SMALLINT counting how many warranty claims have been filed (was ''WarrantyClaimCount''). Possible enumerations:
+        0, 1, 2, 3, 4, 5.'
+    - name: maintcostusd
+      description: DECIMAL(9,2) cost of maintenance in USD (was 'MaintenanceCostUSD') (e.g., 250.00).
+    - name: cleancostusd
+      description: NUMERIC(8,3) cost of cleaning in USD (was 'CleaningCostUSD') (e.g., 50.125).
+    - name: replacecostusd
+      description: DECIMAL(9,3) cost to replace components in USD (was 'ReplacementCostUSD') (e.g., 1200.500).
+    - name: revlossusd
+      description: NUMERIC(7,2) revenue loss in USD due to downtime (was 'RevenueLossUSD') (e.g., 100.25).
+  - name: solar.panel
+    source: panel
+    description: null
+    fields:
+    - name: panemark
+      description: VARCHAR(50) PRIMARY KEY uniquely identifying each panel record.
+    - name: hubregistry
+      description: UUID REFERENCES Plant(GrowRegistry), linking this panel to a specific plant.
+    - name: panemfr
+      description: 'VARCHAR(100) describing the manufacturer’s name (was ''PanelManufacturer''). Possible enumerations: ''Longi'',
+        ''Canadian Solar'', ''JA Solar'', ''JinkoSolar'', ''Trina''.'
+    - name: paneline
+      description: VARCHAR(100) capturing the panel’s model line or series (was 'PanelModel') (e.g., 'ModelX', 'CS6K-P').
+    - name: panetype
+      description: 'VARCHAR(50) labeling the panel type (was ''PanelType''). Possible enumerations: ''Mono-PERC'', ''HJT'',
+        ''Poly-PERC'', ''Bifacial'', ''TOPCon''.'
+    - name: powratew
+      description: 'SMALLINT specifying the rated power output of the panel in watts (was ''PanelRatedPowerW''). Possible
+        enumerations: 650, 450, 600, 550, 500.'
+    - name: paneeffpct
+      description: DECIMAL(7,3) storing the panel’s nominal efficiency percentage (was 'PanelEfficiencyPercent') (e.g., 21.345).
+    - name: nomtempc
+      description: NUMERIC(7,3) indicating the panel’s nominal operating temperature in °C (was 'NominalOperatingTempC') (e.g.,
+        45.000).
+    - name: tempcoef
+      description: DECIMAL(4,3) capturing the temperature coefficient for panel performance (was 'TemperatureCoefficient')
+        (e.g., -0.350).
+    ai_context:
+      value_notes: 'PaneEffPct (Panel Efficiency Percentage): Expressed as a percentage, representing how much of the sun''s
+        energy hitting the panel is converted to electricity. Modern panels typically range from 15% to 23%, with premium
+        models reaching up to 25%.
+
+        TempCoef (Temperature Coefficient): Expressed as a percentage per degree Celsius (usually negative), indicating how
+        much a panel''s power output decreases for each degree above 25°C. Typical values range from -0.25% to -0.50% per
+        °C, with lower absolute values indicating better high-temperature performance.'
+  - name: solar.performance
+    source: performance
+    description: null
+    fields:
+    - name: perfregistry
+      description: VARCHAR(50) PRIMARY KEY uniquely identifying each performance record.
+    - name: solmodref
+      description: VARCHAR(50) REFERENCES Panel(PaneMark), linking performance data to a panel.
+    - name: perfmoment
+      description: TIMESTAMP noting when these performance metrics were recorded (e.g., '2023-07-15 10:30:00').
+    - name: measpoww
+      description: NUMERIC(9,3) logging the measured power in watts (was 'MeasuredPowerW') (e.g., 595.000).
+    - name: powlossw
+      description: DECIMAL(8,3) detailing power loss in watts (was 'PowerLossW') (e.g., 10.500).
+    - name: efficiency_profile
+      description: '{"column_meaning": "JSONB column. Captures efficiency and degradation metrics for a solar panel, including
+        current efficiency, losses, and degradation rates.", "fields_meaning": {"current_efficiency": {"curreffpct": "NUMERIC(7,3)
+        representing the current measured efficiency percentage (was ''CurrentEfficiencyPercent'') (e.g., 18.750).", "efflosspct":
+        "DECIMAL(7,3) indicating the efficiency loss percentage (was ''EfficiencyLossPercent'') (e.g., 1.250)."}, "degradation":
+        {"anndegrate": "NUMERIC(7,3) capturing annual degradation rate percentage (was ''AnnualDegradationRate'') (e.g., 0.500).",
+        "cumdegpct": "DECIMAL(7,3) storing cumulative degradation percentage (was ''CumulativeDegradationPercent'') (e.g.,
+        2.750)."}}}'
+  - name: solar.plant
+    source: plant
+    description: null
+    fields:
+    - name: growregistry
+      description: UUID PRIMARY KEY uniquely identifying each plant record (was 'RecordID') (e.g., '3fa85f64-5717-4562-b3fc-2c963f66afa6').
+    - name: growalias
+      description: VARCHAR(100) naming or aliasing the plant (was 'PlantName') (e.g., 'DesertSolarOne', 'ValleyGridAlpha').
+    - name: gencapmw
+      description: NUMERIC(7,3) indicating the generation capacity in megawatts (was 'PlantCapacityMW') (e.g., 12.500).
+    - name: initdate
+      description: DATE representing the plant’s installation or commissioning date (was 'InstallationDate') (e.g., '2022-05-10').
+  metrics:
+  - name: panel_performance_ratio
+    description: Measures how well a solar panel is performing relative to its rated power.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PPR = \frac{MeasuredPowerW}{PowerRatedW} \times 100\%, \text{where MeasuredPowerW is the measured power
+          output and PowerRatedW is the rated power of the panel.}
+    ai_context:
+      synonyms:
+      - Panel Performance Ratio
+      - PPR
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: panel_efficiency_loss_rate
+    description: Calculates the percentage of efficiency loss per year for a solar panel.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PELR = \frac{CurrentEfficiencyPercent - InitialEfficiencyPercent}{Years\_Since\_Installation} \times 100\%,
+          \text{where CurrentEfficiencyPercent is obtained from efficiency_profile.current_efficiency.curreffpct.}
+    ai_context:
+      synonyms:
+      - Panel Efficiency Loss Rate
+      - PELR
+    x_sla:
+      kb_id: 1
+      depends_on: []
+      depends_on_concepts: []
+  - name: temperature_performance_coefficient_impact
+    description: Quantifies the impact of temperature on panel performance based on its temperature coefficient.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TPCI = PowerRatedW \times TempCoef \times (CellTempC - 25), \text{where TempCoef is the temperature coefficient
+          and 25°C is the standard test condition temperature.}
+    ai_context:
+      synonyms:
+      - Temperature Performance Coefficient Impact
+      - TPCI
+    x_sla:
+      kb_id: 2
+      depends_on: []
+      depends_on_concepts: []
+  - name: energy_production_efficiency
+    description: Measures the overall energy production efficiency considering all losses.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EPE = PPR \times (1 - SoilingLossPercent/100) \times (1 - CumulativeDegradationPercent/100), \text{where
+          PPR is the Panel Performance Ratio.}
+    ai_context:
+      synonyms:
+      - Energy Production Efficiency
+      - EPE
+    x_sla:
+      kb_id: 3
+      depends_on:
+      - solar.panel_performance_ratio
+      depends_on_concepts: []
+  - name: inverter_efficiency_loss
+    description: Calculates the energy lost due to inverter inefficiency.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: IEL = MeasuredPowerW \times (1 - InverterEfficiencyPercent/100), \text{where InverterEfficiencyPercent
+          is from power_metrics.inverteffpct.}
+    ai_context:
+      synonyms:
+      - Inverter Efficiency Loss
+      - IEL
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts: []
+  - name: fill_factor_degradation_rate
+    description: Calculates the rate at which the fill factor of a panel is degrading over time.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: FFDR = \frac{FillFactorInitial - FillFactorCurrent}{Years\_Since\_Installation} \times 100\%, \text{where
+          FillFactorInitial and FillFactorCurrent are from the electrical table.}
+    ai_context:
+      synonyms:
+      - Fill Factor Degradation Rate
+      - FFDR
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: soiling_impact_factor
+    description: Quantifies the impact of soiling on power production based on dust density.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SIF = SoilingLossPercent / DustDensityGM2, \text{where higher values indicate greater sensitivity to dust
+          accumulation.}
+    ai_context:
+      synonyms:
+      - Soiling Impact Factor
+      - SIF
+    x_sla:
+      kb_id: 6
+      depends_on: []
+      depends_on_concepts: []
+  - name: maintenance_cost_efficiency
+    description: Evaluates the cost-effectiveness of maintenance relative to the plant's capacity.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MCE = \frac{MaintenanceCostUSD + CleaningCostUSD + ReplacementCostUSD}{GenCapMW}, \text{where lower values
+          indicate more cost-effective maintenance.}
+    ai_context:
+      synonyms:
+      - Maintenance Cost Efficiency
+      - MCE
+    x_sla:
+      kb_id: 7
+      depends_on: []
+      depends_on_concepts: []
+  - name: revenue_loss_rate
+    description: Calculates the revenue loss per MW of capacity due to maintenance issues.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RLR = \frac{RevenueLossUSD}{GenCapMW}, \text{where higher values indicate greater financial impact from
+          downtime.}
+    ai_context:
+      synonyms:
+      - Revenue Loss Rate
+      - RLR
+    x_sla:
+      kb_id: 8
+      depends_on: []
+      depends_on_concepts: []
+  - name: irradiance_utilization_ratio
+    description: Measures how effectively the panel converts available solar irradiance to power.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: IUR = \frac{MeasuredPowerW / PanelAreaM2}{POAIrradianceWM2}, \text{where POAIrradianceWM2 is from irradiance_conditions.irradiance_types[3]
+          and PanelAreaM2 is the area of the panel.}
+    ai_context:
+      synonyms:
+      - Irradiance Utilization Ratio
+      - IUR
+    x_sla:
+      kb_id: 9
+      depends_on: []
+      depends_on_concepts: []
+  - name: temperature_adjusted_performance_ratio
+    description: Enhances the Panel Performance Ratio by accounting for temperature effects.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TAPR = PPR + (TPCI / PowerRatedW), where PPR is the Panel Performance Ratio and TPCI is the Temperature
+          Performance Coefficient Impact.
+    ai_context:
+      synonyms:
+      - Temperature Adjusted Performance Ratio
+      - TAPR
+    x_sla:
+      kb_id: 30
+      depends_on:
+      - solar.panel_performance_ratio
+      - solar.temperature_performance_coefficient_impact
+      depends_on_concepts: []
+  - name: total_system_loss
+    description: Calculates the combined power losses from all major sources.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TSL = (PowerRatedW × CumDegPct/100) + (MeasuredPowerW × SoilingLossPct/100) + IEL, where IEL is the Inverter
+          Efficiency Loss and CumDegPct is from efficiency_profile.degradation.cumdegpct.
+    ai_context:
+      synonyms:
+      - Total System Loss
+      - TSL
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - solar.inverter_efficiency_loss
+      depends_on_concepts:
+      - CumDegPct (Cumulative Degradation Percentage)
+  - name: maintenance_return_on_investment
+    description: Evaluates the financial return of maintenance activities.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MROI = RLR / MCE, where RLR is the Revenue Loss Rate and MCE is the Maintenance Cost Efficiency. Higher
+          values indicate better return on maintenance investments.
+    ai_context:
+      synonyms:
+      - Maintenance Return on Investment
+      - MROI
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - solar.maintenance_cost_efficiency
+      - solar.revenue_loss_rate
+      depends_on_concepts: []
+  - name: effective_performance_index
+    description: Comprehensive metric that accounts for all factors affecting panel performance.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EPI = PPR × (1 - TSL/PowerRatedW) × (IUR/PaneEffPct), where PPR is the Panel Performance Ratio, TSL is
+          the Total System Loss, and IUR is the Irradiance Utilization Ratio.
+    ai_context:
+      synonyms:
+      - Effective Performance Index
+      - EPI
+    x_sla:
+      kb_id: 33
+      depends_on:
+      - solar.irradiance_utilization_ratio
+      - solar.panel_performance_ratio
+      - solar.total_system_loss
+      depends_on_concepts: []
+  - name: normalized_degradation_index
+    description: Compares panel degradation to expected rates based on panel type and age.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: NDI = PELR / AnnDegRate, where PELR is the Panel Efficiency Loss Rate and AnnDegRate is from efficiency_profile.degradation.anndegrate.
+          Values above 1.0 indicate faster than expected degradation.
+    ai_context:
+      synonyms:
+      - Normalized Degradation Index
+      - NDI
+    x_sla:
+      kb_id: 34
+      depends_on:
+      - solar.panel_efficiency_loss_rate
+      depends_on_concepts:
+      - AnnDegRate (Annual Degradation Rate)
+  - name: weather_corrected_efficiency
+    description: Adjusts panel efficiency measurements to account for weather conditions.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: WCE = CurrentEfficiencyPercent × (1 + TempCoef × (25 - CellTempC) / 100) × (1000 / POAIrradianceWM2),
+          where CurrentEfficiencyPercent is from efficiency_profile.current_efficiency.curreffpct.
+    ai_context:
+      synonyms:
+      - Weather Corrected Efficiency
+      - WCE
+    x_sla:
+      kb_id: 35
+      depends_on: []
+      depends_on_concepts:
+      - CellTempC (Cell Temperature)
+      - POAIrradianceWM2 (Plane-of-Array Irradiance)
+      - TempCoef (Temperature Coefficient)
+  - name: expected_energy_yield
+    description: Calculates the expected energy production considering current conditions.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EEY = PowerRatedW × EPE × SIF × POAIrradianceWM2 / 1000, where EPE is the Energy Production Efficiency
+          and SIF is the Soiling Impact Factor.
+    ai_context:
+      synonyms:
+      - Expected Energy Yield
+      - EEY
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - solar.energy_production_efficiency
+      - solar.soiling_impact_factor
+      depends_on_concepts:
+      - POAIrradianceWM2 (Plane-of-Array Irradiance)
+  - name: grid_integration_quality
+    description: Measures the overall quality of power delivered to the grid.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: GIQ = PWRQualIDX × (1 - power_metrics.harmdistpct/100) × power_metrics.invertpowfac, using PWRQualIDX
+          from the inverter table.
+    ai_context:
+      synonyms:
+      - Grid Integration Quality
+      - GIQ
+    x_sla:
+      kb_id: 37
+      depends_on: []
+      depends_on_concepts:
+      - Grid Stability Factor
+  - name: electrical_degradation_index
+    description: Measures the combined degradation of electrical parameters.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EDI = (FillFactorInitial - FillFactorCurrent)/FillFactorInitial + (VocInitialV - VocCurrV)/VocInitialV
+          + (IscInitialA - IscCurrA)/IscInitialA, where higher values indicate more severe degradation.
+    ai_context:
+      synonyms:
+      - Electrical Degradation Index
+      - EDI
+    x_sla:
+      kb_id: 38
+      depends_on: []
+      depends_on_concepts:
+      - FillFactor (Fill Factor)
+  - name: financial_impact_of_degradation
+    description: Calculates the financial cost of degradation over time.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: FID = GenCapMW × 1000 × NDI × PELR × ElectricityPricePerKWh × 24 × 365, where NDI is the Normalized Degradation
+          Index and PELR is the Panel Efficiency Loss Rate.
+    ai_context:
+      synonyms:
+      - Financial Impact of Degradation
+      - FID
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - solar.normalized_degradation_index
+      - solar.panel_efficiency_loss_rate
+      depends_on_concepts: []

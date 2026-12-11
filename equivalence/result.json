@@ -1,0 +1,116 @@
+{
+ "level1_prompts": {
+  "pairs": 216,
+  "prompts_byte_equal": 216,
+  "tool_views_equal": 216,
+  "pass": true
+ },
+ "level2_deletion_sets": {
+  "conditions": 12,
+  "sets_equal": 12,
+  "manifests_equal": 12,
+  "pass": true
+ },
+ "level3_tool_replay": {
+  "models": {
+   "sonnet": {
+    "episodes": 4680,
+    "loop_final:equal": 4679,
+    "loop_final:steps": 4679,
+    "loop_invalid_json:equal": 2951,
+    "loop_invalid_json:steps": 2951,
+    "tool_describe_table:equal": 9867,
+    "tool_describe_table:steps": 9867,
+    "tool_get_definition:equal": 10020,
+    "tool_get_definition:steps": 10020,
+    "tool_list_tables:equal": 3579,
+    "tool_list_tables:steps": 3579,
+    "tool_run_sql:environment_nondeterministic_sql": 27,
+    "tool_run_sql:equal": 3452,
+    "tool_run_sql:equal_after_serial_retry": 1,
+    "tool_run_sql:steps": 3480,
+    "tool_search_definitions:equal": 8658,
+    "tool_search_definitions:steps": 8658,
+    "tool_unknown_name:equal": 2,
+    "tool_unknown_name:steps": 2
+   },
+   "qwen": {
+    "episodes": 4680,
+    "loop_final:equal": 4629,
+    "loop_final:steps": 4629,
+    "loop_invalid_json:equal": 410,
+    "loop_invalid_json:steps": 410,
+    "tool_describe_table:equal": 10576,
+    "tool_describe_table:steps": 10576,
+    "tool_get_definition:equal": 10644,
+    "tool_get_definition:steps": 10644,
+    "tool_list_tables:equal": 5280,
+    "tool_list_tables:steps": 5280,
+    "tool_run_sql:environment_nondeterministic_sql": 85,
+    "tool_run_sql:equal": 11005,
+    "tool_run_sql:module_path_in_error_text": 1,
+    "tool_run_sql:steps": 11091,
+    "tool_search_definitions:equal": 13930,
+    "tool_search_definitions:steps": 13930,
+    "tool_unknown_name:equal": 14,
+    "tool_unknown_name:steps": 14
+   },
+   "gptoss": {
+    "episodes": 4680,
+    "loop_final:equal": 4503,
+    "loop_final:steps": 4503,
+    "loop_invalid_json:equal": 3545,
+    "loop_invalid_json:steps": 3545,
+    "tool_describe_table:equal": 10124,
+    "tool_describe_table:steps": 10124,
+    "tool_get_definition:equal": 3999,
+    "tool_get_definition:steps": 3999,
+    "tool_list_tables:equal": 5643,
+    "tool_list_tables:steps": 5643,
+    "tool_run_sql:environment_nondeterministic_sql": 8,
+    "tool_run_sql:equal": 1531,
+    "tool_run_sql:steps": 1539,
+    "tool_search_definitions:equal": 9548,
+    "tool_search_definitions:steps": 9548,
+    "tool_unknown_name:equal": 55,
+    "tool_unknown_name:steps": 55
+   }
+  },
+  "steps": 138766,
+  "equal": 138644,
+  "equal_after_serial_retry": 1,
+  "environment_exceptions": 120,
+  "module_path_in_error_text": 1,
+  "extraction_defects": 0,
+  "pass": true
+ },
+ "level4_regrade": {
+  "models": {
+   "sonnet": {
+    "episodes": 4680,
+    "grade_equal": 4680,
+    "outcome_equal": 4680,
+    "outcome_rows_byte_equal": 1
+   },
+   "qwen": {
+    "episodes": 4680,
+    "grade_equal": 4680,
+    "outcome_equal": 4680,
+    "outcome_rows_byte_equal": 1
+   },
+   "gptoss": {
+    "episodes": 4680,
+    "grade_equal": 4680,
+    "outcome_equal": 4680,
+    "outcome_rows_byte_equal": 1
+   }
+  },
+  "episodes": 14040,
+  "outcome_mismatches": 0,
+  "grade_mismatches": 0,
+  "outcome_rows_byte_equal": true,
+  "analysis_byte_equal": true,
+  "pass": true
+ },
+ "pass": true
+}

@@ -1,0 +1,781 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: news
+  description: LiveSQLBench-Base-Lite database 'news' (SQLite).
+  ai_context:
+    concepts: 'Premium Content Rule (PCR): Premium articles are required to satisfy a defined quality threshold and demonstrate
+      superior engagement metrics to enhance user satisfaction.
+
+      Personalization Priority (PP): Content that strongly matches user preferences and exhibits high interaction rates is
+      prioritized in personalized recommendations.
+
+      AB Testing Cohort Analysis (ABTCA): Users are assigned to predetermined groups to facilitate controlled comparisons
+      of experimental feature performance across cohorts.
+
+      Engagement Consistency Principle (ECP): Users exhibiting steady engagement metrics over a series of sessions, irrespective
+      of content type, are likely to display higher lifetime value.
+
+      Network Connection Quality Standard (NCQS): A device connection meets optimal standards if it delivers network speed
+      and connection quality above preset thresholds, facilitating smooth content consumption.
+
+      Content Recommendation Strategy (CRS): Recommendation strategies are developed by jointly considering content relevance,
+      user behavior analytics, and system performance metrics.
+
+      User Behavior Paradigm (UBP): By analyzing metrics such as session duration, bounce rates, and interaction sequences,
+      common behavioral patterns are identified which inform future personalization efforts.
+
+      Short Session Anomaly Detection (SSAD): Sessions with a duration significantly below the average, accompanied by low
+      engagement and minimal page views, are flagged as anomalies.
+
+      Interaction Timeliness Indicator (ITI): A minimal delay between content exposure and user interaction indicates high
+      interest, thereby enhancing content performance metrics.
+
+      High Engagement Indicator (HEI): An item is marked as high engagement when the User Engagement Rate is above the threshold
+      and the Content Interaction Efficiency is high.
+
+      Premium Article Distinction (PAD): An article qualifies as premium when it surpasses the Article Quality Index threshold
+      and complies with the Premium Content Rule.
+
+      Targeted Personalization Benchmark (TPB): Content meets the targeted personalization benchmark when it aligns with the
+      criteria set by Personalization Priority and is corroborated by a high Personalization Accuracy Metric.
+
+      User Churn Predictor (UCP): Churn risk is flagged when inconsistent engagement per the Engagement Consistency Principle
+      combines with anomalies detected by Short Session Anomaly Detection.
+
+      Content Virality Threshold (CVT): Content is considered viral when its Dynamic Content Value and Interactive Content
+      Amplifier both exceed the established virality thresholds.
+
+      System Resilience Factor (SRF): A system demonstrates resilience when the Composite System Stability and the System
+      Performance Index both indicate strong performance.
+
+      Session Drop-off Risk (SDR): A session is at high drop-off risk when low Real-Time Session Efficiency coincides with
+      an elevated Adjusted Bounce Ratio.
+
+      Conversion Potential Indicator (CPI): High conversion potential is indicated when the Conversion Impact Factor and the
+      Interactive Content Amplifier are both optimized.
+
+      Content Consumption Consistency (CCC): Consistent content consumption is achieved when the Article Readability Score,
+      User Engagement Rate, and Personalization Priority together display steady patterns.
+
+      Subscription Valuation Rule (SVR): A comprehensive user valuation is achieved by weighting subscription duration, engagement
+      performance, and demographic indicators.
+
+      Performance Status: A CASE-based classification where resptime > 200 is ''Critical'', >150 is ''Warning'', and others
+      are ''Normal''.
+
+      Performance Segment: A classification of sessions into performance categories based on specific percentile criteria:
+      ''High Bounce, Low CTR'' (bounce_percentile < 0.25, ctr_percentile < 0.25), ''High Bounce, High CTR'' (bounce_percentile
+      < 0.25, ctr_percentile >= 0.75), ''Low Bounce, Low CTR'' (bounce_percentile >= 0.75, ctr_percentile < 0.25), ''Low Bounce,
+      High CTR'' (bounce_percentile >= 0.75, ctr_percentile >= 0.75), or ''Average Performance'' for all other combinations.
+
+      Readability Weight Mapping: Difficulty levels are assigned weights: Basic = 1, Intermediate = 1.5, Advanced = 2, Others
+      = 1.2.
+
+      Readability Segmentation: Low readability: ARS < 50, Medium readability: 50 ≤ ARS ≤ 100, High readability: ARS > 100.'
+    value_notes: 'statusWeight: ''Premium'' = 2.0, ''Enterprise'' = 3.0, ''Basic'' = 1.0, and others = 0.5. It reflects the
+      assumed revenue or importance of the subscription tier.
+
+      genderFactor: Assigned as 1.0 for Male, Female, and 0.8 otherwise. It standardizes the gender effect on demographic
+      impact.
+
+      occupationFactor: ''Professional'' = 1.5, ''Retired'' = 1.2, ''Student'' = 0.7, ''Other'' = 1.0. These values are based
+      on segmentation assumptions or business rules.
+
+      Screen Resolution Illustration: Screen resolution values such as ''1920x1080'' indicate the clarity and detail of the
+      display, impacting readability and visual appeal.
+
+      Device OS Version Illustration: OS version details like ''Windows10.0.19042'' provide insights into potential compatibility
+      issues and performance benchmarks.
+
+      Article Word Count Illustration: Higher word counts, such as 1200 words, generally correlate with longer estimated reading
+      times and may affect reader retention.
+
+      Network Speed Illustration: Network speeds measured in Mbps (for example, 25.75 Mbps) help assess potential buffering,
+      latency issues, and overall user experience during content consumption.
+
+      Accessibility Score Illustration: An accessibility score like 90.00 demonstrates a high level of compliance with usability
+      standards, ensuring that content is accessible to a wide range of users.
+
+      App Version Quality Illustration: Versions such as ''v3.1.2'' suggest iterative improvements that enhance user interface
+      performance and overall application stability.
+
+      Geo-Location Data Illustration: Geo-location indicators like ''San Francisco'' or ''USA'' provide context for regional
+      content consumption and market-specific performance trends.
+
+      Error Count Illustration: Error counts, typically ranging from 0 to 5, serve as essential indicators of system health
+      and operational robustness.
+
+      Recommendation Position Illustration: A recommendation placed in position 3, for example, may benefit from higher prominence
+      compared to lower-ranked placements.
+
+      Content Format Variation Illustration: Variations such as ''Mobile'', ''Text'', ''HTML'', or ''AMP'' show how display
+      adjustments cater to diverse user contexts and device capabilities.
+
+      Interaction Default Values: A JSON structure: jsonb_build_object(''scroll'', jsonb_build_object(''depth'', 0, ''speed'',
+      0.0, ''percentage'', 0), ''exit_type'', ''Natural'', ''conversion'', jsonb_build_object(''value'', 0, ''status'', ''None''),
+      ''time_spent'', jsonb_build_object(''viewport_time'', 0, ''attention_time'', 0, ''reading_seconds'', 0, ''duration_seconds'',
+      0), ''next_action'', ''None'', ''bounce_status'', ''No'', ''click_seconds'', 0)'
+  datasets:
+  - name: news.articles
+    source: articles
+    description: null
+    fields:
+    - name: artkey
+      description: A BIGSERIAL primary key identifying each article (e.g., 10001).
+    - name: catlabel
+      description: An enum (articlecategory_enum) for article category (Entertainment, Business, Sports, News, Technology).
+    - name: subcatlbl
+      description: An enum (articlesubcategory_enum) for article subcategory (International, Opinion, Local, Feature).
+    - name: pubtime
+      description: A TIMESTAMP for when the article was published (e.g., '2025-02-10 08:00:00').
+    - name: authname
+      description: A VARCHAR(200) capturing the article’s author (e.g., 'John Smith').
+    - name: srcref
+      description: A VARCHAR(150) referencing the article source or publication name (e.g., 'Reuters').
+    - name: wordlen
+      description: An INT for the article's word count (e.g., 1200).
+    - name: readsec
+      description: An INT measuring the estimated reading time in seconds (e.g., 300).
+    - name: difflevel
+      description: An enum (articledifficultylevel_enum) describing the reading complexity (Basic, Intermediate, Advanced).
+    - name: freshscore
+      description: A NUMERIC(5,2) measuring how fresh or recent the content is (e.g., 65.50).
+    - name: qualscore
+      description: A NUMERIC(5,2) capturing an overall quality rating (e.g., 80.00).
+    - name: sentscore
+      description: A NUMERIC(5,2) referencing sentiment positivity (e.g., 40.25).
+    - name: contrscore
+      description: A NUMERIC(5,2) measuring controversy level (e.g., 10.50 = low controversy).
+    - name: tagset
+      description: A TEXT field listing associated tags/keywords (e.g., 'politics, election').
+    - name: conttype
+      description: An enum (contenttype_enum) describing the article's content type (Article, Gallery, Video, Interactive).
+    - name: contformat
+      description: An enum (contentformat_enum) specifying format (Mobile, Text, HTML, AMP).
+    - name: accscore
+      description: A NUMERIC(5,2) referencing accessibility or ease-of-use score (e.g., 90.00).
+    - name: mediacount
+      description: An INT indicating how many media elements (images, videos) are included (e.g., 3).
+    - name: vidsec
+      description: An INT measuring video duration in seconds if it's a video-based article (e.g., 120).
+    - name: paywall
+      description: An enum (paywallstatus_enum) describing paywall status (Metered, Premium, Free).
+    - name: authref
+      description: A BIGINT FK referencing Users(UserKey) if the author is also a user in the system.
+    - name: engagement_metrics
+      description: '{"column_meaning": "JSONB column. Aggregates metrics related to article engagement and performance, such
+        as popularity, engagement rate, and social interactions.", "fields_meaning": {"average_rating": "A NUMERIC(3,1) average
+        user rating (e.g., 4.2).", "completion_rate": "A NUMERIC(5,2) for article completion rate (e.g., 45.50).", "engagement_rate":
+        "A NUMERIC(5,2) capturing how engaging the article is (e.g., 55.75).", "popularity_score": "A NUMERIC(5,2) for the
+        article''s popularity score (e.g., 75.40).", "social": {"comments": "An INT capturing the number of comments the article
+        received (e.g., 50).", "shares": "An INT counting how many times the article was shared on social platforms (e.g.,
+        200)."}}}'
+  - name: news.devices
+    source: devices
+    description: null
+    fields:
+    - name: devkey
+      description: A BIGSERIAL primary key uniquely identifying a device (e.g., 501).
+    - name: devtype
+      description: An enum (devicetype_enum) describing device OS type (iOS, Windows, MacOS, Android).
+    - name: brwtype
+      description: An enum (browsertype_enum) referencing the browser used (Safari, Edge, Chrome, Firefox).
+    - name: osver
+      description: A VARCHAR(40) capturing the specific OS version (e.g., 'Windows10.0.19042').
+    - name: appver
+      description: A VARCHAR(20) for the app version if used (e.g., 'v3.1.2').
+    - name: scrres
+      description: A VARCHAR(15) for screen resolution (e.g., '1920x1080').
+    - name: vpsize
+      description: A VARCHAR(15) describing the viewport size in the browser/app (e.g., '414x896').
+    - name: conntype
+      description: An enum (connectiontype_enum) for the network type (Cable, 5G, 4G, WiFi).
+    - name: netspd
+      description: A NUMERIC(6,2) measuring network speed in Mbps (e.g., 25.75).
+    - name: uselink
+      description: A BIGINT FK linking to Users(UserKey) to show which user owns or uses this device.
+  - name: news.interactionmetrics
+    source: interactionmetrics
+    description: null
+    fields:
+    - name: intmetkey
+      description: A BIGINT primary key referencing Interactions(IntKey).
+    - name: interaction_behavior
+      description: '{"column_meaning": "JSONB column. Captures user interaction behavior metrics, including scroll depth,
+        time spent, and conversion details.", "fields_meaning": {"bounce_status": "An enum (bouncestatus_enum) indicating
+        if this was a bounce (Yes, No).", "click_seconds": "A NUMERIC(6,2) time to first click in seconds (e.g., 10.50).",
+        "conversion": {"status": "An enum (conversionstatus_enum) describing a conversion event (Share, Newsletter, Subscription).",
+        "value": "A NUMERIC(10,2) capturing any monetary or point value of the conversion (e.g., 5.00)."}, "exit_type": "An
+        enum (exittype_enum) describing exit type (Timeout, Natural, Bounce, External).", "next_action": "An enum (nextaction_enum)
+        referencing the next action the user took (Exit, Another Article, Share, Search).", "scroll": {"depth": "An INT measuring
+        how deep the user scrolled or engaged (e.g., 2 screen lengths).", "percentage": "A NUMERIC(5,2) capturing scroll depth
+        percentage (e.g., 75.50).", "speed": "A NUMERIC(6,2) measuring scroll speed in px/sec (e.g., 50.25)."}, "time_spent":
+        {"attention_time": "A NUMERIC(6,2) capturing user’s attention time (e.g., 18.50).", "duration_seconds": "An INT measuring
+        the total seconds spent in this interaction (e.g., 30).", "reading_seconds": "A NUMERIC(6,2) how many seconds the
+        user spent actually reading (e.g., 15.00).", "viewport_time": "A NUMERIC(6,2) time the content was in the viewport
+        (e.g., 20.00)."}}}'
+  - name: news.interactions
+    source: interactions
+    description: null
+    fields:
+    - name: intkey
+      description: A BIGSERIAL primary key for each interaction record (e.g., 7001).
+    - name: seshlink2
+      description: A BIGINT FK referencing Sessions(SeshKey).
+    - name: reclink
+      description: A BIGINT FK referencing Recommendations(RecKey).
+    - name: artval
+      description: A BIGINT storing the article ID related to the interaction (non-FK).
+    - name: intts
+      description: A TIMESTAMP capturing when the interaction occurred (e.g., '2025-04-01 10:15:00').
+    - name: evttype
+      description: An enum (eventtype_enum) describing the event (bookmark, click, scroll, share, view).
+    - name: seqval
+      description: An INT for the event's sequence or position in the session (e.g., 3).
+    - name: agentval
+      description: An enum (useragent_enum) describing the user agent (Desktop, App, Mobile, Tablet).
+    - name: clkts
+      description: A TIMESTAMP specifically for when a click event happened (if applicable).
+    - name: clkpos
+      description: An enum (clickposition_enum) capturing the click position (1–10).
+    - name: clktype
+      description: An enum (clicktype_enum) describing type of click (Related, Trending, Direct, Recommended).
+    - name: clksrc
+      description: An enum (clicksource_enum) referencing where the click originated (Article, Homepage, Search, External).
+    - name: clkctx
+      description: An enum (clickcontext_enum) capturing context of the click (Headline, Summary, Image, Author).
+    - name: inttype
+      description: An enum (interactiontype_enum) describing the type of user interaction (Scroll, Share, Click, Hover).
+  - name: news.recommendations
+    source: recommendations
+    description: null
+    fields:
+    - name: reckey
+      description: A BIGSERIAL primary key for recommendation records (e.g., 3001).
+    - name: alglabel
+      description: An enum (recalgorithm_enum) describing the recommendation algorithm (Contextual, Content-based, Collaborative,
+        Hybrid).
+    - name: stratlabel
+      description: An enum (recstrategy_enum) capturing strategy used (Trending, Editorial, Similar, Personalized).
+    - name: posval
+      description: An INT for the recommendation position or rank in a list (e.g., 3).
+    - name: recpage
+      description: An enum (recpage_enum) describing where the recommendation is displayed (Search, Category, Home, Article).
+    - name: recsec
+      description: An enum (recsection_enum) describing the section used for recommendation (Bottom, Sidebar, Related, Top).
+    - name: recscore
+      description: A NUMERIC(5,2) capturing the recommendation relevance or ranking score (e.g., 85.40).
+    - name: confval
+      description: A NUMERIC(5,2) measuring algorithm’s confidence (e.g., 70.00).
+    - name: divval
+      description: A NUMERIC(5,2) rating how diverse the recommendation is (e.g., 20.00).
+    - name: novval
+      description: A NUMERIC(5,2) measuring novelty (e.g., 50.00).
+    - name: seryval
+      description: A NUMERIC(5,2) measuring serendipity factor (e.g., 10.25).
+    - name: artlink
+      description: A BIGINT FK referencing Articles(ArtKey), linking recommended article with the recommendation record.
+  - name: news.sessions
+    source: sessions
+    description: null
+    fields:
+    - name: seshkey
+      description: A BIGSERIAL primary key for session records (e.g., 401).
+    - name: userel
+      description: A BIGINT FK referencing Users(UserKey) to link the session to a user.
+    - name: devrel
+      description: A BIGINT FK referencing Devices(DevKey) to link the session to a device.
+    - name: seshstart
+      description: A TIMESTAMP indicating when the session started (e.g., '2025-03-12 14:00:00').
+    - name: seshdur
+      description: An INT capturing the session's total duration in seconds (e.g., 1200 = 20 minutes).
+    - name: seshviews
+      description: An INT counting how many pages/articles the user viewed in this session (e.g., 5).
+    - name: bncrate
+      description: A NUMERIC(5,2) measuring the bounce rate for the session (e.g., 25.00).
+    - name: seshdepth
+      description: An INT measuring how deep the user navigated (e.g., 3 screens).
+    - name: engscore
+      description: A NUMERIC(5,2) measuring session engagement (e.g., 70.00).
+    - name: seshrecs
+      description: An INT indicating how many recommendations were shown to the user (e.g., 10).
+    - name: seshclicks
+      description: An INT counting how many recommendation clicks occurred (e.g., 2).
+    - name: ctrval
+      description: A NUMERIC(5,2) capturing the click-through rate for recommendations (e.g., 20.00).
+    - name: langcode
+      description: An enum (languagecode_enum) describing the user's language (fr, es, en, de, zh).
+    - name: tzoffset
+      description: An enum (timezoneoffset_enum) for the user’s time zone offset (8, 1, 0, -5, -8).
+    - name: ipaddr
+      description: An INET column storing the user's IP address (e.g., '192.168.0.10').
+    - name: geoctry
+      description: A VARCHAR(100) referencing the user’s country based on IP geo (e.g., 'USA').
+    - name: georeg
+      description: A VARCHAR(100) referencing the user’s region or state (e.g., 'California').
+    - name: geocity
+      description: A VARCHAR(100) referencing the user’s city (e.g., 'San Francisco').
+    - name: expref
+      description: A VARCHAR(30) referencing an experiment ID or tag (e.g., 'EXP123').
+    - name: persver
+      description: An enum (personalizationversion_enum) for personalization system version (v4, v1, v3, v2, v5).
+    - name: recset
+      description: A VARCHAR(50) referencing a recommendation set ID if used (e.g., 'RecSetXYZ').
+    - name: relscore
+      description: A NUMERIC(5,2) capturing overall content relevance (e.g., 75.50).
+    - name: persacc
+      description: A NUMERIC(5,2) referencing personalization accuracy (e.g., 80.00).
+    - name: recutil
+      description: A NUMERIC(5,2) measuring recommendation utility or value (e.g., 70.25).
+  - name: news.systemperformance
+    source: systemperformance
+    description: null
+    fields:
+    - name: rectrace
+      description: A BIGSERIAL primary key for system performance records (e.g., 501).
+    - name: perfts
+      description: A TIMESTAMP capturing when this system performance record was logged.
+    - name: resptime
+      description: An INT measuring system response time in milliseconds (e.g., 120).
+    - name: loadscore
+      description: A NUMERIC(5,2) rating system load (e.g., 60.00).
+    - name: errcount
+      description: An enum (errorcount_enum) capturing how many errors occurred (0–5).
+    - name: warncount
+      description: An INT counting warnings (e.g., 2).
+    - name: perfscore
+      description: A NUMERIC(5,2) rating system performance (e.g., 80.00).
+    - name: cachestate
+      description: An enum (cachestatus_enum) describing cache usage (Hit, Expired, Miss).
+    - name: apiver
+      description: An enum (apiversion_enum) for the API version (v3, v2, v1).
+    - name: cliver
+      description: A VARCHAR(50) storing the client version if relevant (e.g., 'web-1.2').
+    - name: featset
+      description: A TEXT field for feature flags or toggles (e.g., 'newUI, improvedSearch').
+    - name: devlink
+      description: A BIGINT referencing Devices(DevKey), linking performance data to a device.
+    - name: seshlink
+      description: A BIGINT referencing Sessions(SeshKey), linking performance data to a session.
+  - name: news.users
+    source: users
+    description: null
+    fields:
+    - name: userkey
+      description: A BIGSERIAL primary key for each user in the system (e.g., 1001).
+    - name: regmoment
+      description: A DATE indicating when the user registered (e.g., '2024-05-10').
+    - name: typelabel
+      description: An enum (usertype_enum) representing the user type (Trial, Premium, Free).
+    - name: seglabel
+      description: An enum (usersegment_enum) describing the user's segment (New, Dormant, Active, Regular).
+    - name: substatus
+      description: An enum (subscriptionstatus_enum) indicating subscription status (Premium, Enterprise, Basic).
+    - name: subdays
+      description: An INT specifying how many days the user has been subscribed (e.g., 60).
+    - name: ageval
+      description: An INT capturing the user's age in years (e.g., 30).
+    - name: gendlbl
+      description: An enum (usergender_enum) for the user's gender (M, F, Other).
+    - name: occulbl
+      description: An enum (useroccupation_enum) describing the user's occupation (Retired, Professional, Other, Student).
+    - name: testgrp
+      description: An enum (abtestgroup_enum) labeling which A/B test group the user belongs to (Control, Variant_A, Variant_B).
+    - name: user_preferences
+      description: '{"column_meaning": "JSONB column. Stores user-related preferences and feedback details, including interests,
+        activity level, and satisfaction metrics.", "fields_meaning": {"activity_level": "An enum (useractivitylevel_enum)
+        describing the user''s activity level (Low, High, Medium).", "feedback": {"category": "An enum (feedbackcategory_enum)
+        describing the feedback category (Relevance, Content, Format).", "type": "An enum (userfeedback_enum) capturing user
+        feedback (Like, Dislike).", "value": "An enum (feedbackscore_enum) referencing the numeric feedback rating (1.0–5.0)."},
+        "interests": "A TEXT field storing user interests (e.g., ''sports, technology'').", "preference_score": "A NUMERIC(5,2)
+        capturing how much the user’s profile aligns with personalized content (e.g., 75.50).", "satisfaction_score": "A NUMERIC(5,2)
+        measuring user satisfaction (e.g., 80.50)."}}'
+  metrics:
+  - name: user_engagement_rate
+    description: Calculates the engagement rate of a user during a session by combining engagement score, page views, and
+      session duration.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: UER = \frac{\text{seshviews} \times \text{engscore}}{\text{seshdur}}, \text{ where seshviews is the number
+          of articles viewed and seshdur is the duration in seconds.}
+    ai_context:
+      synonyms:
+      - User Engagement Rate
+      - UER
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: article_quality_index
+    description: Determines the quality index of an article by integrating quality score, freshness, sentiment, and controversy
+      factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: AQI = \frac{(qualscore + freshscore + sentscore - contrscore)}{3}, \text{ where each score is normalized
+          on a uniform scale.}
+    ai_context:
+      synonyms:
+      - Article Quality Index
+      - AQI
+    x_sla:
+      kb_id: 1
+      depends_on: []
+      depends_on_concepts: []
+  - name: recommendation_relevance_score
+    description: Computes the overall relevance of a recommendation by averaging recommendation score, algorithm confidence,
+      and utility.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RRS = \frac{(recscore + confval + recutil)}{3}, \text{ where the contributing factors capture recommendation
+          performance.}
+    ai_context:
+      synonyms:
+      - Recommendation Relevance Score
+      - RRS
+    x_sla:
+      kb_id: 2
+      depends_on: []
+      depends_on_concepts: []
+  - name: session_bounce_rate_adjustment
+    description: Adjusts the raw session bounce rate by factoring in the click-through rate to better understand session quality.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SBRA = bncrate \times \left(1 - \frac{ctrval}{100}\right), \text{ where bncrate is the bounce rate and
+          ctrval is the click-through rate percentage.}
+    ai_context:
+      synonyms:
+      - Session Bounce Rate Adjustment
+      - SBRA
+    x_sla:
+      kb_id: 3
+      depends_on: []
+      depends_on_concepts: []
+  - name: system_performance_index
+    description: Measures overall system performance by considering response time, load, and performance scores.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SPI = \frac{(perfscore - loadscore) \times 100}{resptime}, \text{ where resptime is measured in milliseconds.}
+    ai_context:
+      synonyms:
+      - System Performance Index
+      - SPI
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts: []
+  - name: article_readability_score
+    description: Calculates the readability of an article by correlating estimated reading time with word count and difficulty
+      factor.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ARS = \frac{readsec \times \log(wordlen)}{w}, \text{ where w is a weight factor assigned according to
+          the article difficulty level (e.g., 1 for Basic, 1.5 for Intermediate, 2 for Advanced, 1.2 for others).}
+    ai_context:
+      synonyms:
+      - Article Readability Score
+      - ARS
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: content_interaction_efficiency
+    description: Measures how efficiently a user interacts with content inside a session by looking at the average relative
+      order in which events occur (their sequence values)
+    expression:
+      dialects:
+      - dialect: latex
+        expression: 'CIE = AVG(seqval)
+
+
+          Here `seqval` is the event’s sequence/position within a session (e.g., 1, 2, 3…).  Average it across all interactions
+          in a session.'
+    ai_context:
+      synonyms:
+      - Content Interaction Efficiency
+      - CIE
+    x_sla:
+      kb_id: 9
+      depends_on: []
+      depends_on_concepts: []
+  - name: user_subscription_value
+    description: Evaluates the relative value of a user's subscription based on subscription duration and status.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: USV = subdays \times statusWeight, \text{ where statusWeight is a multiplier defined by the subscription
+          status (for example, Premium, Enterprise, or Basic).}
+    ai_context:
+      synonyms:
+      - User Subscription Value
+      - USV
+    x_sla:
+      kb_id: 17
+      depends_on: []
+      depends_on_concepts:
+      - statusWeight
+  - name: user_demographic_score
+    description: Measures the impact of user demographics by combining age with factors related to gender and occupation.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: UDS = ageval \times genderFactor \times occupationFactor, \text{ where genderFactor and occupationFactor
+          are weights derived from segmentation studies.}
+    ai_context:
+      synonyms:
+      - User Demographic Score
+      - UDS
+    x_sla:
+      kb_id: 30
+      depends_on: []
+      depends_on_concepts:
+      - genderFactor
+      - occupationFactor
+  - name: real_time_session_efficiency
+    description: Evaluates session efficiency by balancing interaction outcomes against bounce adjustments.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RTSE = \frac{CIE}{SBRA}, where CIE denotes the Content Interaction Efficiency and SBRA is the Session
+          Bounce Rate Adjustment.
+    ai_context:
+      synonyms:
+      - Real-Time Session Efficiency
+      - RTSE
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - news.content_interaction_efficiency
+      - news.session_bounce_rate_adjustment
+      depends_on_concepts: []
+  - name: dynamic_content_value
+    description: Measures an article's overall value by combining quality, recommendation relevance, and readability factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: DCV = \frac{AQI + RRS + (100 - ARS)}{3}, where AQI is the Article Quality Index, RRS the Recommendation
+          Relevance Score, and ARS the Article Readability Score.
+    ai_context:
+      synonyms:
+      - Dynamic Content Value
+      - DCV
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - news.article_quality_index
+      - news.article_readability_score
+      - news.recommendation_relevance_score
+      depends_on_concepts: []
+  - name: optimized_recommendation_score
+    description: Adjusts recommendation quality by incorporating system performance metrics.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ORS = \frac{RRS \times SPI}{k}, where RRS reflects recommendation quality and SPI represents the System
+          Performance Index, with k as a normalization constant.
+    ai_context:
+      synonyms:
+      - Optimized Recommendation Score
+      - ORS
+    x_sla:
+      kb_id: 33
+      depends_on:
+      - news.recommendation_relevance_score
+      - news.system_performance_index
+      depends_on_concepts: []
+  - name: adjusted_read_time_estimator
+    description: Provides an estimation of effective reading time by adjusting raw reading seconds.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ARTE = readsec \times \frac{ARS}{UER}, where ARS is the Article Readability Score and UER is the User
+          Engagement Rate.
+    ai_context:
+      synonyms:
+      - Adjusted Read Time Estimator
+      - ARTE
+    x_sla:
+      kb_id: 34
+      depends_on:
+      - news.article_readability_score
+      - news.user_engagement_rate
+      depends_on_concepts: []
+  - name: personalization_accuracy_metric
+    description: Computes the accuracy of personalization by balancing recommendation performance and priority assignment.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PAM = \frac{RRS + PP}{2}, where RRS offers recommendation effectiveness and PP defines the Personalization
+          Priority.
+    ai_context:
+      synonyms:
+      - Personalization Accuracy Metric
+      - PAM
+    x_sla:
+      kb_id: 35
+      depends_on:
+      - news.recommendation_relevance_score
+      depends_on_concepts:
+      - Personalization Priority (PP)
+  - name: conversion_impact_factor
+    description: Assesses the potential impact on conversions by linking engagement with prompt interaction.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CIF = \frac{UER}{ITI}, where UER indicates user engagement and ITI measures the Interaction Timeliness
+          Indicator.
+    ai_context:
+      synonyms:
+      - Conversion Impact Factor
+      - CIF
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - news.user_engagement_rate
+      depends_on_concepts:
+      - Interaction Timeliness Indicator (ITI)
+  - name: adjusted_bounce_ratio
+    description: Modifies the raw bounce metric by integrating real-time efficiency factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ABR = SBRA \times (RTSE \; factor), with SBRA representing the Session Bounce Rate Adjustment and RTSE
+          signifying Real-Time Session Efficiency.
+    ai_context:
+      synonyms:
+      - Adjusted Bounce Ratio
+      - ABR
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - news.real_time_session_efficiency
+      - news.session_bounce_rate_adjustment
+      depends_on_concepts: []
+  - name: composite_system_stability
+    description: Combines system and device performance to yield an overall stability measure.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CSS = \sqrt{SPI \times DPM}, where SPI is the System Performance Index and DPM is the Device Performance
+          Metric.
+    ai_context:
+      synonyms:
+      - Composite System Stability
+      - CSS
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - news.system_performance_index
+      depends_on_concepts:
+      - statusWeight
+  - name: interactive_content_amplifier
+    description: Enhances content value by factoring in user interactions and recommendation quality.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ICA = CIE + (\alpha \times RRS), where CIE captures Content Interaction Efficiency and RRS contributes
+          the Recommendation Relevance Score.
+    ai_context:
+      synonyms:
+      - Interactive Content Amplifier
+      - ICA
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - news.content_interaction_efficiency
+      - news.recommendation_relevance_score
+      depends_on_concepts: []
+  - name: composite_user_activity_score
+    description: Integrates multiple user activity metrics into one composite score.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CUAS = \frac{UER + UDS + USV}{3}, where UER is the User Engagement Rate, UDS is the User Demographic Score,
+          and USV is the User Subscription Value.
+    ai_context:
+      synonyms:
+      - Composite User Activity Score
+      - CUAS
+    x_sla:
+      kb_id: 50
+      depends_on:
+      - news.user_demographic_score
+      - news.user_engagement_rate
+      - news.user_subscription_value
+      depends_on_concepts: []
+  - name: bounce_percentile
+    description: Ranks sessions by their adjusted bounce rate relative to all other sessions.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: A percentile ranking computed using PERCENT_RANK() over all sessions ordered by adjusted_bounce_rate.
+    ai_context:
+      synonyms:
+      - Bounce Percentile
+    x_sla:
+      kb_id: 52
+      depends_on:
+      - news.session_bounce_rate_adjustment
+      depends_on_concepts: []
+  - name: ctr_percentile
+    description: Ranks sessions by their click-through rate relative to all other sessions.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: A percentile ranking computed using PERCENT_RANK() over all sessions ordered by ctrval in descending order.
+    ai_context:
+      synonyms:
+      - CTR Percentile
+    x_sla:
+      kb_id: 53
+      depends_on: []
+      depends_on_concepts: []
+  - name: cohort_percentage
+    description: Calculates the proportional representation of each test group within monthly registration cohorts
+    expression:
+      dialects:
+      - dialect: latex
+        expression: (Group registrations / Total monthly registrations) * 100
+    ai_context:
+      synonyms:
+      - Cohort Percentage
+    x_sla:
+      kb_id: 55
+      depends_on: []
+      depends_on_concepts:
+      - AB Testing Cohort Analysis (ABTCA)
+  - name: recommendation_click_through_rate
+    description: Defines RCTR as the ratio of clicks to total recommendations.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RCTR = (clicks / recommendations) when recommendations are greater than zero.
+    ai_context:
+      synonyms:
+      - Recommendation Click-Through Rate
+      - RCTR
+    x_sla:
+      kb_id: 58
+      depends_on: []
+      depends_on_concepts: []
+  - name: elite_user_interaction_metric
+    description: A newly defined metric to identify elite user interactions by combining session clicks, views, and engagement
+      score.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EUIM = (seshclicks + seshviews) * (engscore / 100), where a higher value indicates more elite or intense
+          user interaction.
+    ai_context:
+      synonyms:
+      - Elite User Interaction Metric
+      - EUIM
+    x_sla:
+      kb_id: 59
+      depends_on: []
+      depends_on_concepts: []

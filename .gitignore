@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Benchmark data (download it, see README.md) and new runs stay out of the repository.
+data/
+runs/

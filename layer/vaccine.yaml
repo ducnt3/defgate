@@ -1,0 +1,829 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: vaccine
+  description: LiveSQLBench-Base-Lite database 'vaccine' (SQLite).
+  ai_context:
+    concepts: 'Container Health Status: Four-level classification based on CRI, TSS, and TBS:
+
+      - Critical: CRI > 0.6 OR current TSS < 0.4
+
+      - Unstable: Average TSS < 0.4 OR maximum TBS > 1.5 over the past 1 year, and not Critical
+
+      - Moderate: Average TSS >= 0.4 AND maximum TBS <= 1.5 over the past 1 year, and not Critical
+
+      - Stable: Average TSS >= 0.7 AND maximum TBS <= 1.0 over the past 1 year, and not Critical
+
+      Compromised Shipment: A shipment with IntegrityMark=''Compromised'' or SealFlag=''Broken'' or TamperSign=''Confirmed''
+
+      High-Risk Route: A route where RCP < 50% and CRI > 0.4
+
+      Maintenance Due: Equipment where MCS < 0.7 and (Current_Date > MaintDateNext or Current_Date > CalibDateNext)
+
+      Stable Transport: Transport where HQI > 0.9 and TSS > 0.8
+
+      Logger Failure Risk: A logger where LHI < 0.3 or (BatteryPct < 20 and PwrBackupFlag=''Not Available'')
+
+      Temperature Alert: A condition where TBS > 2.0 and TempDevCount > 5
+
+      Coolant Critical: A condition where CDR > 1 and CoolRemainPct < 30
+
+      Efficient Container: A container where SER > 0.8 and TSS > 0.9
+
+      Quality Compromise: A shipment where VVP < 30 or QualCheck=''Failed''
+
+      Critical Transport Condition: A transport condition where TSR < 0.4 and TRS > 0.6
+
+      Severe Container Risk: A container where CES < 0.3 and CEI < 0.5
+
+      High Maintenance Priority: Equipment where CMR > 0.7 and QMI < 0.4
+
+      Critical Route Status: A route where RRF > 0.8 and TSR < 0.3
+
+      Unsafe Vaccine Condition: A condition where VSI < 0.4 and CES < 0.5
+
+      Logger Critical State: A logger where LRS < 0.3 and CMR > 0.8
+
+      Quality Alert Status: A status where QMI < 0.3 and VSI < 0.5
+
+      Transport Safety Alert: A condition where TSR < 0.5 and RRF > 0.7
+
+      Container Alert Status: A status where CES < 0.4 and TRS > 0.7
+
+      Critical Safety Condition: A condition where VSI < 0.3 and TSR < 0.4
+
+      Critical Cascade Condition: A condition where (MPRA > 0.8 AND TSC < 0.4) OR (TWQD > 0.6 AND ESF > 0.7)
+
+      Compound Quality Risk: A status where VSI decreases over three consecutive readings AND LPM < 0.5 AND ESF > 0.6
+
+      Dynamic Stability Threshold: A condition where average TSC over last 5 readings < 0.7 AND MPRA > 0.6
+
+      Multi-System Failure Risk: A state where (CRI + TBS + (1-HQI))/3 > 0.7 AND all of (TSC, LPM, ESF) < 0.3
+
+      Predictive Degradation Alert: Alert when TWQD increases over 3 consecutive readings AND ESF > 0.5 AND TempDevCount >
+      3
+
+      ReadingInterval: Time interval in minutes between successive temperature readings, used to normalize temperature differences
+      into rates of change. Standard value is 15 minutes with acceptable range 5-60 minutes depending on monitoring requirements
+
+      Depletion Rank: Rank assigned to containers based on descending order of CDR
+
+      Efficiency Rank: Rank assigned to containers based on descending order of SER
+
+      Risk Rank: Rank assigned to containers based on descending order of CRI'
+    value_notes: 'TempNowC Value: Temperature between 2°C and 8°C indicates optimal vaccine storage conditions.
+
+      CompScore Value: A score above 0.9 indicates excellent compliance with all regulatory requirements.
+
+      LightLux Value: Measured in lux. 0-10: Dark (ideal), 10-50: Low light, >50: Excessive exposure risk.'
+  datasets:
+  - name: vaccine.container
+    source: container
+    description: null
+    fields:
+    - name: containregistry
+      description: A VARCHAR(20) primary key uniquely identifying each container record.
+    - name: containmodel
+      description: A VARCHAR(40) naming or describing the container model/type.
+    - name: volliters
+      description: An INTEGER specifying the container's internal volume in liters.
+    - name: masskg
+      description: A REAL number for the container’s mass in kilograms (when empty, if applicable).
+    - name: containflag
+      description: A VARCHAR(30) field capturing a container status or classification (e.g., ‘In Transit’, ‘Active’, ‘Return’,
+        ‘Delivered’).
+    - name: coolkind
+      description: A VARCHAR(40) describing the coolant type used within the container (e.g., Dry Ice, Liquid Nitrogen, Phase
+        Change Material).
+    - name: coolmass
+      description: A REAL number indicating the mass (in kilograms) of the coolant present.
+    - name: coolremainpct
+      description: A DECIMAL(5,2) representing the remaining percentage of coolant.
+    - name: coolrefills
+      description: A SMALLINT count of how many times coolant has been refilled.
+    - name: refilllatest
+      description: A DATE recording the most recent coolant refill date.
+    - name: refillnext
+      description: A DATE for the scheduled or expected next refill date.
+    - name: batterypct
+      description: A REAL percentage of the container’s internal battery level, if battery-powered components exist.
+    - name: pwrfeed
+      description: A VARCHAR(40) indicating the primary power feed or source (e.g., Battery, External, Hybrid).
+    - name: pwrbackupflag
+      description: A VARCHAR(40) specifying backup power availability status (e.g., Available, In Use, Not Available).
+    - name: shipown
+      description: A VARCHAR(20) foreign key referencing Shipments(ShipmentRegistry). Links this container to a shipment.
+    ai_context:
+      value_notes: 'CoolKind: ''Phase Change Material'': Uses paraffin-based material with 2-8°C phase transition point and
+        200 kJ/kg latent heat capacity for temperature stabilization.'
+  - name: vaccine.datalogger
+    source: datalogger
+    description: null
+    fields:
+    - name: loggerreg
+      description: A VARCHAR(20) primary key uniquely identifying each data logger record.
+    - name: logflag
+      description: An enum (DataLoggerStatus_enum) indicating the logger’s status (e.g., 'Malfunction', 'Battery Low', 'Active').
+    - name: loginterval
+      description: A SMALLINT specifying the frequency (in minutes) at which the logger records or transmits data.
+    - name: transmitflag
+      description: An enum (TransmissionStatus_enum) indicating the data transmission status (e.g., 'Failed', 'Real-time',
+        'Delayed').
+    - name: datauptime
+      description: A TIMESTAMP showing the logger’s current or last recorded operational uptime reading.
+    - name: datapct
+      description: A REAL value reflecting the logger’s used data capacity or data completeness in percentage.
+    - name: batteryswap
+      description: A DATE noting when the data logger battery was last replaced or swapped.
+    - name: firmvers
+      description: A VARCHAR(50) naming the firmware version installed on the data logger.
+    - name: softupdate
+      description: A TEXT field for recording any software update notes or logs.
+    - name: syshealth
+      description: An enum (SystemHealth_enum) describing the logger’s system health (e.g., 'Poor', 'Fair', 'Good').
+    - name: memusepct
+      description: A SMALLINT for the percentage of the logger’s internal memory currently in use.
+    - name: storecapmb
+      description: An INTEGER representing the logger’s total storage capacity in megabytes.
+    - name: storeremainmb
+      description: An INTEGER indicating remaining/free storage in megabytes.
+    - name: netsignal
+      description: An enum (NetworkSignal_enum) representing network signal strength (e.g., 'Poor', 'Good', 'Excellent').
+    - name: commproto
+      description: A VARCHAR(20) naming the communication protocol (e.g., RF, Bluetooth, Satellite, GSM).
+    - name: syncflag
+      description: A VARCHAR(20) describing synchronization status (e.g., 'Pending', 'Success', 'Failed').
+    - name: syncfreqhr
+      description: A SMALLINT indicating how often (in hours) synchronization is attempted or performed.
+    - name: containlog
+      description: A VARCHAR(20) foreign key referencing Container(ContainRegistry). Connects the data logger to a container.
+    - name: shiplog
+      description: A VARCHAR(20) foreign key referencing Shipments(ShipmentRegistry). Optionally links the data logger to
+        a shipment.
+    ai_context:
+      value_notes: 'CommProto: ''RF'': Uses 433MHz ISM band radio frequency transmission with FSK modulation for short-range
+        data exchange below 100m.
+
+        TransmitFlag: ''Real-time'': Indicates data is being transmitted to the central system without delay as it is collected.
+
+        CommProto: ''Satellite'': Indicates the system is using satellite networks for global coverage and reliable data transmission.'
+  - name: vaccine.regulatoryandmaintenance
+    source: regulatoryandmaintenance
+    description: null
+    fields:
+    - name: regmaintregistry
+      description: A SERIAL primary key uniquely identifying each regulatory/maintenance record.
+    - name: maintflag
+      description: A VARCHAR(20) showing the maintenance status (e.g., ‘Overdue’, ‘Up to Date’, ‘Due’).
+    - name: maintdatelast
+      description: A DATE indicating the date of the most recent maintenance operation.
+    - name: maintdatenext
+      description: A DATE specifying the scheduled or expected date for the next maintenance.
+    - name: calibflag
+      description: A VARCHAR(20) describing calibration status (e.g., ‘Expired’, ‘Valid’, ‘Due’).
+    - name: calibdatelast
+      description: A DATE for the most recent calibration event.
+    - name: calibdatenext
+      description: A DATE for the next scheduled calibration.
+    - name: docuflag
+      description: A VARCHAR(20) indicating documentation completeness (e.g., 'Missing', 'Complete', 'Partial').
+    - name: compscore
+      description: A REAL number reflecting a compliance or condition score assigned to the shipment/vehicle.
+    - name: riskflag
+      description: A VARCHAR(50) denoting risk level or category (e.g., ‘High Risk’, ‘Low Risk’, ‘Medium Risk’).
+    - name: incidents
+      description: A SMALLINT counting the number of recorded incidents or violations.
+    - name: resolveflag
+      description: A VARCHAR(50) specifying how or if those incidents were resolved.
+    - name: respperson
+      description: A VARCHAR(100) naming the responsible person or officer in charge.
+    - name: contactno
+      description: A VARCHAR(50) for the primary contact phone/ID.
+    - name: contactemerg
+      description: A VARCHAR(50) for emergency contact phone/ID details.
+    - name: inspectdatelast
+      description: A DATE showing when the last official inspection was completed.
+    - name: inspectdatenext
+      description: A DATE specifying when the next inspection is scheduled or due.
+    - name: inspectoutcome
+      description: A VARCHAR(50) describing the overall outcome or result of the last inspection.
+    - name: correctactions
+      description: A TEXT field detailing corrective actions taken post-inspection or post-incident.
+    - name: preventsteps
+      description: A TEXT field describing preventive measures planned or implemented.
+    - name: validflag
+      description: A VARCHAR(20) indicating the current validity status (e.g., 'In Process', 'Validated', 'Failed').
+    - name: verifymethod
+      description: A VARCHAR(50) naming the verification method or standard used.
+    - name: shipgov
+      description: A VARCHAR(20) foreign key referencing Shipments(ShipmentRegistry), linking this record to a shipment.
+    - name: vehgov
+      description: A VARCHAR(20) foreign key referencing TransportInfo(VehicleReg), linking this record to a vehicle.
+  - name: vaccine.sensordata
+    source: sensordata
+    description: null
+    fields:
+    - name: sensortrack
+      description: A SERIAL primary key uniquely identifying each sensor data record.
+    - name: storetempc
+      description: A REAL value indicating the recommended or target storage temperature in Celsius.
+    - name: temptolc
+      description: A DECIMAL(4,1) specifying allowable temperature deviation (±°C).
+    - name: tempnowc
+      description: A REAL number for the current actual temperature reading in Celsius.
+    - name: tempdevcount
+      description: A SMALLINT counting how many times the temperature has deviated beyond the allowed tolerance.
+    - name: tempmaxc
+      description: A DECIMAL(5,2) representing the maximum temperature recorded (in °C).
+    - name: tempminc
+      description: A DECIMAL(5,2) representing the minimum temperature recorded (in °C).
+    - name: tempstabidx
+      description: A REAL value indicating a temperature stability index or coefficient.
+    - name: humiditypct
+      description: A DECIMAL(4,1) showing the percentage of humidity inside or around the container.
+    - name: presskpa
+      description: A REAL number representing the recorded pressure in kilopascals (kPa).
+    - name: shockflag
+      description: An enum (SensorStatus_enum) describing the shock sensor status (e.g., Normal, Malfunction, Triggered).
+    - name: tiltflag
+      description: An enum (SensorStatus_enum) describing the tilt sensor status (e.g., Normal, Triggered, Malfunction).
+    - name: impactflag
+      description: An enum (SensorStatus_enum) describing the impact sensor status (e.g., Normal, Triggered, Malfunction).
+    - name: vibelvlmms
+      description: A DECIMAL(6,2) measuring vibration level in mm/s (millimeters per second).
+    - name: lightlux
+      description: An INTEGER for the current or last known light level in lux.
+    - name: acceldata
+      description: A REAL value capturing acceleration data (e.g., in m/s²) from the sensor.
+    - name: handleevents
+      description: A SMALLINT counting non-critical handling events (minor jolts, slight tilts).
+    - name: critevents
+      description: A SMALLINT recording critical events (major shocks, severe impacts).
+    - name: alerts
+      description: A SMALLINT tally of all sensor alerts triggered within a specific timeframe.
+    - name: alerttime
+      description: A TIMESTAMP marking the most recent alert event time.
+    - name: alertkind
+      description: A VARCHAR(50) describing the kind or category of the last triggered alert.
+    - name: containlink
+      description: A VARCHAR(20) foreign key referencing Container(ContainRegistry). Associates sensor data with a specific
+        container.
+    - name: vehsenseref
+      description: A VARCHAR(20) foreign key referencing TransportInfo(VehicleReg). Links sensor data to a particular vehicle.
+  - name: vaccine.shipments
+    source: shipments
+    description: null
+    fields:
+    - name: shipmentregistry
+      description: A VARCHAR(20) primary key uniquely identifying each shipment record in the database.
+    - name: timemark
+      description: A TIMESTAMP field indicating the exact date and time this shipment record was logged.
+    - name: routealign
+      description: A VARCHAR(30) descriptor for the routing alignment or path code used by the shipment.
+    - name: customsflag
+      description: An enum (CustomsFlag_enum) representing the customs clearance status (e.g., 'Cleared', 'In Process', 'Pending').
+    - name: imppermitref
+      description: A VARCHAR(50) referencing the import permit number or identifier for the shipment.
+    - name: exppermitref
+      description: A VARCHAR(50) referencing the export permit number or identifier for the shipment.
+    - name: regprofile
+      description: A VARCHAR(50) signifying the regulatory or profile reference for this shipment.
+    - name: insureflag
+      description: An enum (InsuranceFlag_enum) capturing the insurance status (e.g., 'Active', 'Expired', 'Pending').
+    - name: insureref
+      description: A VARCHAR(50) referencing the insurance policy or coverage document number.
+    - name: qualcheck
+      description: An enum (QualityCheck_enum) indicating the quality check result (e.g., 'Failed', 'Passed', 'Pending').
+    - name: integritymark
+      description: An enum (IntegrityStatus_enum) showing the shipment’s integrity status (e.g., 'Intact', 'Under Investigation',
+        'Compromised').
+    - name: contamlevel
+      description: An enum (ContaminationRisk_enum) denoting potential contamination risk level (e.g., 'High', 'Low', 'Medium').
+    - name: sterilemark
+      description: An enum (SterilityStatus_enum) indicating sterility status (e.g., 'Unknown', 'Compromised', 'Maintained').
+    - name: packagestate
+      description: An enum (PackageCondition_enum) describing the package condition (e.g., 'Excellent', 'Fair', 'Poor', 'Good').
+    - name: sealflag
+      description: An enum (SecuritySealStatus_enum) for the security seal status (e.g., 'Broken', 'Intact', 'Missing').
+    - name: sealref
+      description: A VARCHAR(50) referencing a security seal ID or documentation.
+    - name: tampersign
+      description: An enum (TamperEvidence_enum) noting tampering evidence (e.g., 'None Detected', 'Suspected', 'Confirmed').
+    - name: handlingguide
+      description: A TEXT field for special handling instructions or guidelines for the shipment.
+    - name: storagepose
+      description: A VARCHAR(40) specifying how the shipment must be positioned or oriented during storage/transport.
+    - name: generalnote
+      description: A TEXT field for any additional free-form notes regarding the shipment.
+  - name: vaccine.transportinfo
+    source: transportinfo
+    description: null
+    fields:
+    - name: vehiclereg
+      description: A VARCHAR(20) primary key uniquely identifying the transport vehicle record.
+    - name: vehiclekind
+      description: An enum (VehicleKind_enum) describing the vehicle type (e.g., 'Refrigerated Truck', 'Cargo Aircraft', 'Reefer
+        Container').
+    - name: vehtempc
+      description: A REAL number for the current measured temperature (°C) inside the vehicle.
+    - name: speedkm
+      description: A REAL number specifying the vehicle’s current speed in km/h.
+    - name: distdonekm
+      description: A NUMERIC(9,2) indicating the distance already traveled (in kilometers).
+    - name: distleftkm
+      description: A NUMERIC(9,2) specifying the remaining distance (in kilometers) until destination.
+    - name: eta
+      description: A TIMESTAMP for the estimated time of arrival at the destination.
+    - name: departsite
+      description: A VARCHAR(100) naming the departure location/site.
+    - name: currentsite
+      description: A VARCHAR(100) for the current location or site.
+    - name: destsite
+      description: A VARCHAR(100) naming the destination location/site.
+    - name: gpsflag
+      description: An enum (GPSTrackingStatus_enum) for GPS tracking status (e.g., 'Active', 'Lost', 'Limited').
+    - name: latvalue
+      description: A DOUBLE PRECISION value for the vehicle’s current latitude.
+    - name: lonvalue
+      description: A DOUBLE PRECISION value for the vehicle’s current longitude.
+    - name: altmeter
+      description: A REAL number denoting the vehicle’s altitude in meters above sea level.
+    - name: locupdatemin
+      description: A SMALLINT specifying how frequently (in minutes) the vehicle’s location data is updated.
+    - name: locupdatemark
+      description: A TIMESTAMP noting the last recorded location update time.
+    - name: transmode
+      description: An enum (TransportMode_enum) indicating the mode of transport (e.g., 'Road', 'Rail', 'Air', 'Sea').
+    - name: carrlabel
+      description: A TEXT field with carrier or transporter identification/labeling information.
+    - name: carrcert
+      description: A VARCHAR(50) referencing any carrier certification or license number.
+    - name: shiptransit
+      description: A VARCHAR(20) foreign key referencing Shipments(ShipmentRegistry). Links vehicle to a shipment in transit.
+    - name: containtransit
+      description: A VARCHAR(20) foreign key referencing Container(ContainRegistry). Links the vehicle to a container in transit.
+    ai_context:
+      value_notes: 'VehicleKind: ''Reefer Container'': Self-powered refrigeration unit maintaining -20°C to +30°C with R-134a
+        refrigerant and independent power supply lasting 72 hours.
+
+        GPSFlag: ''Active'': Indicates that GPS tracking is operational and accurately reporting location data.'
+  - name: vaccine.vaccinedetails
+    source: vaccinedetails
+    description: null
+    fields:
+    - name: vacregistry
+      description: A SERIAL primary key that uniquely identifies each vaccine detail record.
+    - name: vacvariant
+      description: A VARCHAR(50) naming the vaccine type or variant (e.g., ‘Viral Vector’, ‘mRNA’, ‘Inactivated’, ‘Protein
+        Subunit’).
+    - name: mfgsource
+      description: A TEXT field describing the manufacturer or source information of the vaccine.
+    - name: batchlabel
+      description: A VARCHAR(50) specifying the batch or lot number label.
+    - name: prodday
+      description: A DATE indicating the production/manufacture date of the vaccine batch.
+    - name: expireday
+      description: A DATE specifying the vaccine’s expiration date.
+    - name: lotmeasure
+      description: A BIGINT representing the quantity or measure of this vaccine lot (e.g., total units produced).
+    - name: vialtally
+      description: A SMALLINT counting how many vials are included in this particular batch.
+    - name: dosepervial
+      description: A SMALLINT indicating the number of individual doses contained in each vial.
+    - name: dosetotal
+      description: An INTEGER summing the total doses in this record (VialTally × DosePerVial).
+    - name: shipinject
+      description: A VARCHAR(20) foreign key referencing Shipments(ShipmentRegistry), tying this vaccine detail to a shipment.
+    - name: containvac
+      description: A VARCHAR(20) foreign key referencing Container(ContainRegistry), linking vaccine details to a specific
+        container.
+    ai_context:
+      value_notes: 'VacVariant: ''Viral Vector'': Uses modified adenovirus Ad26 vector expressing SARS-CoV-2 spike protein,
+        requiring -20°C storage with 6-month shelf life.'
+  metrics:
+  - name: temperature_stability_score
+    description: Calculates the overall temperature stability of a container based on deviations and critical events.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TSS = (1 - \frac{TempDevCount}{100}) \times (1 - \frac{CritEvents}{10}) \times TempStabIdx
+    ai_context:
+      synonyms:
+      - Temperature Stability Score
+      - TSS
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: coolant_depletion_rate
+    description: Measures how quickly the coolant is being depleted.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CDR = \frac{100 - CoolRemainPct}{(Current_Date - RefillLatest)}
+    ai_context:
+      synonyms:
+      - Coolant Depletion Rate
+      - CDR
+    x_sla:
+      kb_id: 1
+      depends_on: []
+      depends_on_concepts: []
+  - name: container_risk_index
+    description: Calculates overall risk level for a container based on temperature stability and coolant status.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CRI = (1 - TSS) \times (1 - \frac{CoolRemainPct}{100})
+    ai_context:
+      synonyms:
+      - Container Risk Index
+      - CRI
+    x_sla:
+      kb_id: 2
+      depends_on:
+      - vaccine.temperature_stability_score
+      depends_on_concepts: []
+  - name: vaccine_viability_period
+    description: Calculates remaining viable days for vaccines considering temperature deviations.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: VVP = (ExpireDay - Current_Date) \times TSS
+    ai_context:
+      synonyms:
+      - Vaccine Viability Period
+      - VVP
+    x_sla:
+      kb_id: 3
+      depends_on:
+      - vaccine.temperature_stability_score
+      depends_on_concepts: []
+  - name: route_completion_percentage
+    description: Calculates the percentage of route completed.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RCP = \frac{DistDoneKm}{DistDoneKm + DistLeftKm} \times 100
+    ai_context:
+      synonyms:
+      - Route Completion Percentage
+      - RCP
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts: []
+  - name: storage_efficiency_ratio
+    description: Measures how efficiently container volume is utilized.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SER = \frac{VialTally \times 10}{VolLiters}
+    ai_context:
+      synonyms:
+      - Storage Efficiency Ratio
+      - SER
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: logger_health_index
+    description: Overall health score for data logger.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: LHI = \frac{BatteryPct}{100} \times (1 - \frac{MemUsePct}{100}) \times \frac{DataPct}{100}
+    ai_context:
+      synonyms:
+      - Logger Health Index
+      - LHI
+    x_sla:
+      kb_id: 6
+      depends_on: []
+      depends_on_concepts: []
+  - name: maintenance_compliance_score
+    description: Calculates compliance with maintenance schedules.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MCS = CompScore \times (1 - \frac{Incidents}{10})
+    ai_context:
+      synonyms:
+      - Maintenance Compliance Score
+      - MCS
+    x_sla:
+      kb_id: 7
+      depends_on: []
+      depends_on_concepts: []
+  - name: handling_quality_index
+    description: Measures quality of shipment handling.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: HQI = (1 - \frac{HandleEvents}{100}) \times (1 - \frac{CritEvents}{10})
+    ai_context:
+      synonyms:
+      - Handling Quality Index
+      - HQI
+    x_sla:
+      kb_id: 8
+      depends_on: []
+      depends_on_concepts: []
+  - name: temperature_breach_severity
+    description: Calculates severity of temperature breaches.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TBS = \frac{|TempNowC - StoreTempC|}{TempTolC} \times TempDevCount
+    ai_context:
+      synonyms:
+      - Temperature Breach Severity
+      - TBS
+    x_sla:
+      kb_id: 9
+      depends_on: []
+      depends_on_concepts: []
+  - name: total_risk_score
+    description: Combines container risk and handling quality for overall risk assessment.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TRS = \text{CRI} \times (1 - \text{HQI}) \times (1 + \text{TBS})
+    ai_context:
+      synonyms:
+      - Total Risk Score
+      - TRS
+    x_sla:
+      kb_id: 30
+      depends_on:
+      - vaccine.container_risk_index
+      - vaccine.handling_quality_index
+      - vaccine.temperature_breach_severity
+      depends_on_concepts: []
+  - name: coolant_efficiency_index
+    description: Measures how efficiently coolant is maintaining temperature stability.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CEI = \text{TSS} \times \frac{\text{CoolRemainPct}}{100} \times (1 - \frac{\text{CDR}}{20})
+    ai_context:
+      synonyms:
+      - Coolant Efficiency Index
+      - CEI
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - vaccine.coolant_depletion_rate
+      - vaccine.temperature_stability_score
+      depends_on_concepts: []
+  - name: combined_maintenance_risk
+    description: Evaluates overall maintenance risk considering compliance and incidents.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CMR = (1 - \text{MCS}) \times (1 + \frac{\text{TBS}}{5}) \times (1 - \text{LHI})
+    ai_context:
+      synonyms:
+      - Combined Maintenance Risk
+      - CMR
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - vaccine.logger_health_index
+      - vaccine.maintenance_compliance_score
+      - vaccine.temperature_breach_severity
+      depends_on_concepts: []
+  - name: shipment_quality_index
+    description: Overall quality score for shipment considering multiple factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SQI = \frac{\text{VVP}}{365} \times \text{HQI} \times (1 - \text{CRI})
+    ai_context:
+      synonyms:
+      - Shipment Quality Index
+      - SQI
+    x_sla:
+      kb_id: 33
+      depends_on:
+      - vaccine.container_risk_index
+      - vaccine.handling_quality_index
+      - vaccine.vaccine_viability_period
+      depends_on_concepts: []
+  - name: logger_reliability_score
+    description: Comprehensive score for logger reliability.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: "LRS = \text{LHI} \\times (1 - \\text{CMR}) \\times \\text{TSS}"
+    ai_context:
+      synonyms:
+      - Logger Reliability Score
+      - LRS
+    x_sla:
+      kb_id: 34
+      depends_on:
+      - vaccine.combined_maintenance_risk
+      - vaccine.logger_health_index
+      - vaccine.temperature_stability_score
+      depends_on_concepts: []
+  - name: transport_safety_rating
+    description: Safety rating for transport considering multiple factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TSR = \frac{\text{RCP}}{100} \times (1 - \text{TRS}) \times \text{HQI}
+    ai_context:
+      synonyms:
+      - Transport Safety Rating
+      - TSR
+    x_sla:
+      kb_id: 35
+      depends_on:
+      - vaccine.handling_quality_index
+      - vaccine.route_completion_percentage
+      - vaccine.total_risk_score
+      depends_on_concepts: []
+  - name: container_efficiency_score
+    description: Overall container efficiency considering multiple metrics.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CES = \text{SER} \times \text{CEI} \times (1 - \text{CRI})
+    ai_context:
+      synonyms:
+      - Container Efficiency Score
+      - CES
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - vaccine.container_risk_index
+      - vaccine.coolant_efficiency_index
+      - vaccine.storage_efficiency_ratio
+      depends_on_concepts: []
+  - name: quality_maintenance_index
+    description: Combined quality and maintenance metric.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: QMI = \text{MCS} \times \text{SQI} \times (1 - \frac{\text{TBS}}{10})
+    ai_context:
+      synonyms:
+      - Quality Maintenance Index
+      - QMI
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - vaccine.maintenance_compliance_score
+      - vaccine.shipment_quality_index
+      - vaccine.temperature_breach_severity
+      depends_on_concepts: []
+  - name: route_risk_factor
+    description: Comprehensive route risk assessment.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: "RRF = (1 - \\frac{\text{RCP}}{100}) \\times \\text{TRS} \\times (1 - \\text{CEI})"
+    ai_context:
+      synonyms:
+      - Route Risk Factor
+      - RRF
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - vaccine.coolant_efficiency_index
+      - vaccine.route_completion_percentage
+      - vaccine.total_risk_score
+      depends_on_concepts: []
+  - name: vaccine_safety_index
+    description: Overall safety index for vaccine shipment.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: "VSI = \\frac{\text{VVP}}{365} \\times \\text{CEI} \\times (1 - \\text{TRS})"
+    ai_context:
+      synonyms:
+      - Vaccine Safety Index
+      - VSI
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - vaccine.coolant_efficiency_index
+      - vaccine.total_risk_score
+      - vaccine.vaccine_viability_period
+      depends_on_concepts: []
+  - name: thermal_stability_coefficient
+    description: Advanced temperature stability metric incorporating thermal mass and ambient conditions.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TSC = \text{TSS} \cdot e^{-\frac{|\text{TempNowC} - \text{StoreTempC}|}{5}} \cdot \left(1 - \alpha \cdot
+          \frac{\text{TempNowC} - \text{TempPrevC}}{\text{ReadingInterval}}\right)
+    ai_context:
+      synonyms:
+      - Thermal Stability Coefficient
+      - TSC
+    x_sla:
+      kb_id: 50
+      depends_on:
+      - vaccine.temperature_stability_score
+      depends_on_concepts:
+      - ReadingInterval
+  - name: multi_parameter_risk_assessment
+    description: Comprehensive risk evaluation using multiple environmental parameters.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: MPRA = \sqrt{\text{CRI}^2 + \text{TBS}^2 + (1-\text{HQI})^2} \times (1 + \frac{\text{CDR}}{\text{CDR}_{\text{max}}})
+    ai_context:
+      synonyms:
+      - Multi-Parameter Risk Assessment
+      - MPRA
+    x_sla:
+      kb_id: 51
+      depends_on:
+      - vaccine.container_risk_index
+      - vaccine.coolant_depletion_rate
+      - vaccine.handling_quality_index
+      - vaccine.temperature_breach_severity
+      depends_on_concepts: []
+  - name: time_weighted_quality_decay
+    description: Calculates quality deterioration rate considering time and environmental factors.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TWQD = -\frac{d}{dt}(\text{VVP}) \times (1 + \beta\text{TBS}) \times (1 + \gamma(\text{1-TSS}))
+    ai_context:
+      synonyms:
+      - Time-Weighted Quality Decay
+      - TWQD
+    x_sla:
+      kb_id: 52
+      depends_on:
+      - vaccine.temperature_breach_severity
+      - vaccine.temperature_stability_score
+      - vaccine.vaccine_viability_period
+      depends_on_concepts: []
+  - name: environmental_stress_factor
+    description: Quantifies combined environmental stressors on vaccine stability.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ESF = \text{TSS} \cdot (1 + \frac{\text{TBS}}{5}) \cdot \text{CEI} \cdot (1 + \frac{|\text{TempNowC} -
+          \text{StoreTempC}|}{\text{TempTolC}})
+    ai_context:
+      synonyms:
+      - Environmental Stress Factor
+      - ESF
+    x_sla:
+      kb_id: 53
+      depends_on:
+      - vaccine.coolant_efficiency_index
+      - vaccine.temperature_breach_severity
+      - vaccine.temperature_stability_score
+      depends_on_concepts: []
+  - name: logistics_performance_metric
+    description: Evaluates overall logistics efficiency with temporal considerations.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: LPM = \text{RCP} \cdot \frac{\text{HQI}}{\sqrt{1 + \text{TRS}}}
+    ai_context:
+      synonyms:
+      - Logistics Performance Metric
+      - LPM
+    x_sla:
+      kb_id: 54
+      depends_on:
+      - vaccine.handling_quality_index
+      - vaccine.route_completion_percentage
+      - vaccine.total_risk_score
+      depends_on_concepts: []
+  - name: days_overdue
+    description: Calculates the number of days past the scheduled maintenance or calibration date.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: DaysOverdue = \max\left( (\text{Current_Date} - \text{MaintDateNext}), (\text{Current_Date} - \text{CalibDateNext}),
+          0 \right)
+    ai_context:
+      synonyms:
+      - Days Overdue
+    x_sla:
+      kb_id: 61
+      depends_on: []
+      depends_on_concepts: []
+  - name: urgency_rank
+    description: Ranks vehicles based on maintenance risk and overdue days.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: \text{Rank assigned to vehicles based on descending order of } \text{CMR} + \text{DaysOverdue} / 30
+    ai_context:
+      synonyms:
+      - Urgency Rank
+    x_sla:
+      kb_id: 65
+      depends_on:
+      - vaccine.combined_maintenance_risk
+      - vaccine.days_overdue
+      depends_on_concepts: []

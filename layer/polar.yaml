@@ -1,0 +1,922 @@
+# Derived from LiveSQLBench-Base-Lite-SQLite @ 0664a2f28555faa0dd2947c8c23288df79bcc06b (CC BY-SA 4.0) by sla.public_semantic_layer. Released under CC BY-SA 4.0.
+semantic_model:
+- name: polar
+  description: LiveSQLBench-Base-Lite database 'polar' (SQLite).
+  ai_context:
+    concepts: 'Extreme Weather Readiness (EWR): A composite rating where equipment is considered ''Extreme Weather Ready''
+      if it maintains an SSF > 0.7 and has operational heating systems (heaterstatus not ''Off''), proper insulation (insulationstatus
+      not ''Poor''), and functional emergency systems (emergencylightstatus = ''On'' or ''Testing'').
+
+      Critical Equipment: Equipment is designated as ''Critical'' if it belongs to the ''Safety'' equipment type, has a safety
+      index > 0.8, and is associated with any of these life-critical systems: lifesupportstatus, oxygensupplystatus, or heater
+      systems where temperatures are below freezing (externaltemperaturec < 0).
+
+      Maintenance Priority Level: Equipment is categorized into maintenance priority levels: ''Immediate Attention'' (operationhours
+      > maintenancecyclehours OR operationalstatus = ''Repair''), ''Scheduled Service'' (operationhours > 0.8 * maintenancecyclehours),
+      and ''Routine Maintenance'' (all other cases), helping prioritize resource allocation.
+
+      Energy Sustainability Classification: Equipment is classified as ''Green'' (ESI > 0.8), ''Intermediate'' (ESI between
+      0.4 and 0.8), or ''High Impact'' (ESI < 0.4), with Green indicating environmentally sustainable operations.
+
+      Communication Zone Status: A zone is classified as having ''Reliable Coverage'' when equipment within it maintains a
+      CRI > 7, has active satellite connections (signalmetrics.satellite_status = ''Connected''), and supports emergency beacon
+      functionality (emergencybeaconstatus != ''Inactive'').
+
+      Vehicle Operational Safety Threshold: A vehicle is considered ''Safe for Operation'' when it maintains a VPC > 0.6,
+      has brake fluid levels above 50%, brake pad wear below 70%, adequate tire pressure (tiremetrics.pressure_kpa > 200),
+      and is operated within recommended load limits (vehicleloadkg within manufacturer specifications).
+
+      Scientific Data Reliability Classification: Scientific data is classified as ''Research Grade'' when collected by equipment
+      with SER > 0.9, with valid calibration status, and under appropriate environmental conditions for the equipment type.
+
+      Cabin Habitability Standard: A cabin meets ''Habitability Standards'' when it maintains internal temperature (cabinclimate.temperature_c)
+      between 18-24°C, oxygen levels (cabinclimate.o2_percent) above 19.5%, CO2 levels (cabinclimate.co2_ppm) below 1000 ppm,
+      functioning ventilation systems, and operational heating systems.
+
+      Water Conservation Requirement: Water conservation measures must be implemented when the WRMI falls below 0.5, indicating
+      either low water levels, poor water quality, or high waste tank levels that require immediate attention to maintain
+      sustainable water usage.
+
+      Sustainable Energy Operation: An operation is considered ''Energy-Sustainable'' when it maintains a REC above 70% (meaning
+      more than 70% of energy comes from renewable sources) while maintaining full operational capability and adequate power
+      reserves for at least 48 hours in case of emergency.
+
+      Water Quality Classification System (WQCS): Water is classified into five quality categories based on its quality index:
+      ''High-Quality'' WHEN (waterqualityindex >= 91), suitable for all purposes including direct consumption; ''Good'' WHEN
+      (waterqualityindex >= 71 AND waterqualityindex < 91), safe for consumption after standard treatment; ''Moderate'' WHEN
+      (waterqualityindex >= 51 AND waterqualityindex < 71), acceptable for washing but not consumption; ''Poor'' WHEN (waterqualityindex
+      >= 26 AND waterqualityindex < 51), suitable only for limited non-contact uses; ''Unsafe'' WHEN (waterqualityindex <
+      26), unsuitable for any use and requiring immediate remediation.
+
+      Extreme Operating Conditions (EOC): Equipment is considered to ''operate safely under extreme conditions'' when its
+      SSF > 0.65 and ECAC > 0.8.
+
+      Emergency Response Readiness Status (ERRS): A polar site is rated as ''emergency response ready'' when its critical
+      equipment maintains OSPI > 0.75 and LSSR > 0.8, with emergencycommunicationstatus = ''Operational'' and backuppowerstatus
+      = ''Active'' and batterystatus.level_percent > 85.
+
+      Sustainable Polar Operations (SPO): Polar operations are defined as ''sustainable'' when the site maintains RSSI > 0.7
+      and EWRII > 0.65, with wastemanagementstatus = ''Normal'' and environmentalimpactindex < 6.0.
+
+      Critical Scientific Equipment Status (CSES): Scientific equipment is classified as ''Fully Operational'' (SER > 0.9
+      and SMSP > 0.85), ''Degraded Operation'' (SER > 0.7 and SMSP > 0.6), or ''Needs Repair'' (other cases).
+
+      Polar Vehicle Safe Operation Conditions (PVSOC): Polar vehicles are considered ''suitable for polar missions'' when
+      they maintain PTEC > 0.7 and VPC > 0.75, with operationalstatus = ''Active'' and safetyindex ≥ 0.8.
+
+      Communication Network Resilience Assessment (CNRA): Communication networks are assessed as having ''High Resilience''
+      (CRI > 0.8 and BSCSI > 0.85), ''Medium Resilience'' (CRI > 0.6 and BSCSI > 0.7), or ''Low Resilience'' (other cases).
+
+      Critical Infrastructure Protection Level (CIPL): Infrastructure is assigned protection level ''A'' (SSF > 0.8, LOSS
+      > 0.85, and OSPI > 0.9), ''B'' (SSF > 0.7, LOSS > 0.75, and OSPI > 0.8), or ''C'' (other cases).
+
+      Long-term Scientific Mission Viability (LSMV): Scientific missions are assessed as ''long-term viable'' when all involved
+      scientific equipment maintains SMSP > 0.8 and overall site operations maintain CORI > 0.75, with calibrationstatus =
+      ''Valid'' and dataloggingstatus = ''Active''.
+
+      Polar Base Energy Security Status (PBESS): A polar base is assessed as being in an ''energy secure'' state when it maintains
+      REC > 65%, ESI > 0.7, and RSSI > 0.75, with batterystatus.level_percent > 75 and hydrogenlevelpercent > 70.
+
+      Comprehensive Environmental Adaptability Rating (CEAR): Equipment and systems are rated as having ''Excellent Adaptability''
+      (ECAC > 0.85 and SSF > 0.8 and thermalsolarwindandgrid.insulationstatus = ''Good''), ''Good Adaptability'' (ECAC > 0.7
+      and SSF > 0.65 and thermalsolarwindandgrid.insulationstatus != ''Poor''), or ''Limited Adaptability'' (other cases).
+
+      Extreme Weather Readiness Status (EWRS): Equipment is classified as ''Extreme Weather Ready'' WHEN (SSF > 0.7) AND (heaterstatus
+      != ''Off'') AND (insulationstatus != ''Poor'') AND (emergencylightstatus IN (''On'', ''Testing'')); OTHERWISE equipment
+      is classified as ''Not Ready''. This evaluation combines structural integrity checks with essential operational systems
+      status to determine immediate readiness for extreme weather exposure.
+
+      Life Support Reliability Classification (LSRC): Life support systems are classified into three reliability categories:
+      ''High Reliability'' WHEN (LSSR >= 0.8), ''Moderate Reliability'' WHEN (LSSR >= 0.6 AND LSSR < 0.8), and ''Low Reliability''
+      WHEN (LSSR < 0.6).
+
+      Energy Sustainability Classification System (ESCS): Operations are classified into three sustainability levels: ''Energy-Sustainable''
+      WHEN (REC > 70); ''Moderately Sustainable'' WHEN (REC > 50 AND REC <= 70); ''Low Sustainability'' WHEN (REC <= 50).
+
+      Water Resource Management Status Classification (WRMSC): Water management operations are classified into three status
+      levels: ''Conservation Needed'' WHEN (WRMI < 0.5), indicating critical resource limitations requiring immediate conservation
+      measures; ''Monitoring Advised'' WHEN (WRMI >= 0.5 AND WRMI < 0.7), representing adequate but vigilant management requiring
+      regular system monitoring; ''Sustainable Management'' WHEN (WRMI >= 0.7), indicating optimal water resource utilization
+      suitable for unrestricted operations.'
+    value_notes: 'cabinclimate.co2_ppm: CO2 levels in enclosed spaces like cabins are measured in parts per million (ppm).
+      Levels below 600 ppm indicate excellent ventilation, 600-1000 ppm represent good air quality, 1000-2500 ppm indicate
+      poor ventilation that may cause drowsiness and reduced cognitive function, while levels above 2500 ppm may cause headaches,
+      sleepiness, and significantly impaired cognitive performance.'
+  datasets:
+  - name: polar.cabinenvironment
+    source: cabinenvironment
+    description: null
+    fields:
+    - name: cabinregistry
+      description: A SERIAL primary key uniquely identifying each cabin environment record.
+    - name: cabineqref
+      description: A VARCHAR(70) foreign key referencing Equipment(EquipmentCode), linking cabin environment data to a specific
+        piece of equipment.
+    - name: cabinlocref
+      description: An INTEGER foreign key referencing Location(LocationRegistry), associating this cabin environment with
+        a location or station.
+    - name: emergencybeaconstatus
+      description: An enum (EmergencyBeaconStatus_enum) indicating the beacon’s mode (e.g., Active, Standby, Testing).
+    - name: ventilationstatus
+      description: An enum (VentilationStatus_enum) (e.g., On, Auto, Off).
+    - name: ventilationspeedpercent
+      description: A DECIMAL(5,2) specifying the current ventilation speed or fan power as a percentage.
+    - name: heaterstatus
+      description: An enum (HeaterStatus_enum) indicating if the heater is On, Off, or in Auto mode (e.g., Off, On, Auto).
+    - name: heatertemperaturec
+      description: A DOUBLE PRECISION value denoting the set or measured heater output temperature in Celsius.
+    - name: defrosterstatus
+      description: An enum (DefrosterStatus_enum) describing the defroster’s state (e.g., On, Auto, Off).
+    - name: windowstatus
+      description: An enum (WindowStatus_enum) specifying if windows are Open, Closed, or Partial (e.g., Partial, Closed,
+        Open).
+    - name: doorstatus
+      description: An enum (DoorStatus_enum) indicating if doors are Locked, Open, or Closed (e.g., Closed, Locked, Open).
+    - name: hatchstatus
+      description: An enum (HatchStatus_enum) describing the status of any hatches (e.g., Closed, Open, Locked).
+    - name: cabincommref
+      description: An INTEGER foreign key referencing Communication(CommRegistry), linking the cabin environment to a communication
+        record if relevant.
+    - name: cabinclimate
+      description: '{"column_meaning": "JSONB column. Aggregates environmental metrics for the cabin, including temperature,
+        humidity, pressure, and air quality indicators.", "fields_meaning": {"air_quality_index": "A REAL value summarizing
+        the cabin air quality (e.g., 0–500 index).", "co2_ppm": "A DECIMAL(7,1) describing the CO₂ concentration in parts
+        per million (ppm).", "humidity_percent": "A DECIMAL(4,1) measuring the relative humidity in the cabin as a percentage.",
+        "o2_percent": "A NUMERIC(5,2) indicating the oxygen percentage inside the cabin.", "pressure_kpa": "An INT specifying
+        the internal cabin pressure in kilopascals.", "temperature_c": "A REAL value representing the cabin’s internal temperature
+        in Celsius."}}'
+  - name: polar.chassisandvehicle
+    source: chassisandvehicle
+    description: null
+    fields:
+    - name: chassisregistry
+      description: A SERIAL primary key uniquely identifying each chassis/vehicle record.
+    - name: chassiseqref
+      description: A VARCHAR(70) foreign key referencing Equipment(EquipmentCode), linking chassis or vehicle details to a
+        specific piece of equipment.
+    - name: chassistransref
+      description: An INTEGER foreign key referencing Transmission(TransRegistry), relating this chassis to its transmission
+        record.
+    - name: brakepadwearpercent
+      description: A REAL value measuring the brake pad wear as a percentage of expected lifespan used.
+    - name: brakefluidlevelpercent
+      description: A DECIMAL(5,2) specifying brake fluid level as a percentage.
+    - name: brakepressurekpa
+      description: An INT indicating brake line pressure in kilopascals.
+    - name: tracktensionkn
+      description: A NUMERIC(7,3) for tracked vehicles, indicating track tension in kilonewtons.
+    - name: trackwearpercent
+      description: A FLOAT representing wear on the tracks (if applicable) as a percentage.
+    - name: suspensionheightmm
+      description: A NUMERIC(6,1) describing the current suspension height in millimeters.
+    - name: vehiclespeedkmh
+      description: A REAL number for the vehicle’s current speed in kilometers per hour.
+    - name: vehicleloadkg
+      description: A DECIMAL(9,2) showing the current load (cargo + passengers) in kilograms.
+    - name: vehicleangledegrees
+      description: A DECIMAL(6,2) specifying the vehicle’s pitch/tilt angle in degrees.
+    - name: vehicleheadingdegrees
+      description: A NUMERIC(5,1) describing the vehicle’s heading or direction in degrees.
+    - name: chassisengref
+      description: An INTEGER foreign key referencing EngineAndFluids(EngineRegistry), linking the chassis record to engine
+        data.
+    - name: tiremetrics
+      description: '{"column_meaning": "JSONB column. Captures tire-related data, including pressure, temperature, and tread
+        condition.", "fields_meaning": {"pressure_kpa": "A SMALLINT for the tires’ pressure in kilopascals.", "temperature_c":
+        "A DOUBLE PRECISION value representing the tires’ temperature in Celsius.", "tread_depth_mm": "A DECIMAL(6,2) showing
+        the depth of the tire tread in millimeters."}}'
+  - name: polar.communication
+    source: communication
+    description: null
+    fields:
+    - name: commregistry
+      description: A SERIAL primary key uniquely identifying each communication record.
+    - name: commeqref
+      description: A VARCHAR(70) foreign key referencing Equipment(EquipmentCode), linking communication data to a specific
+        piece of equipment.
+    - name: commlocref
+      description: An INTEGER foreign key referencing Location(LocationRegistry) for associating the communication system
+        with a location (e.g., a station).
+    - name: radiofrequencymhz
+      description: A REAL value specifying the radio communication frequency in MHz.
+    - name: antennastatus
+      description: An enum (AntennaStatus_enum) indicating the antenna’s operational state (e.g., Error, Normal, Warning).
+    - name: bluetoothstatus
+      description: An enum (BluetoothStatus_enum) indicating the Bluetooth status (e.g., On, Error, Off, Pairing).
+    - name: commopmaintref
+      description: An INTEGER optionally referencing OperationMaintenance(OpMaintRegistry) for maintenance or operational
+        records tied to communication gear.
+    - name: signalmetrics
+      description: '{"column_meaning": "JSONB column. Combines signal strength and performance metrics for various communication
+        systems.", "fields_meaning": {"data_rate_kbps": "A DOUBLE PRECISION value showing the data transmission rate in kilobits
+        per second.", "gps_strength": "An enum (GPSSignalStrength_enum) for GPS signal quality (e.g., Strong, Weak, Medium).",
+        "latency_ms": "A NUMERIC(6,2) for the measured network latency in milliseconds.", "radio_strength_dbm": "A DECIMAL(7,3)
+        measuring radio signal strength in dBm.", "satellite_status": "An enum (SatelliteConnectionStatus_enum) specifying
+        the satellite connection state (e.g., Limited, Connected, Disconnected).", "wifi_strength_dbm": "A FLOAT specifying
+        the WiFi signal strength in dBm."}}'
+  - name: polar.engineandfluids
+    source: engineandfluids
+    description: null
+    fields:
+    - name: engineregistry
+      description: A SERIAL primary key uniquely identifying each engine/fluids record.
+    - name: engfluidseqref
+      description: A VARCHAR(60) foreign key referencing Equipment(EquipmentCode), linking engine data to a specific equipment
+        unit.
+    - name: engfluidspbref
+      description: An INTEGER foreign key referencing PowerBattery(PowerBattRegistry), associating the engine with battery/power
+        data if relevant.
+    - name: enginespeedrpm
+      description: An INT measuring engine speed in revolutions per minute (RPM).
+    - name: engineloadpercent
+      description: A REAL value indicating the current engine load in percentage.
+    - name: enginetemperaturec
+      description: A DOUBLE PRECISION value measuring overall engine temperature in Celsius.
+    - name: enginehours
+      description: A DECIMAL(8,1) recording total operational hours on the engine.
+    - name: engfluidsopmaintref
+      description: An INTEGER optionally referencing an OperationMaintenance record if needed.
+    - name: fluidmetrics
+      description: '{"column_meaning": "JSONB column. Groups fluid-related metrics for fuel, oil, coolant, and hydraulic systems,
+        including levels, pressures, and temperatures.", "fields_meaning": {"coolant": {"level_percent": "A DECIMAL(5,2) for
+        the coolant level percentage in the system.", "pressure_kpa": "An INT for the coolant pressure in kilopascals.", "temperature_c":
+        "A REAL number denoting the coolant temperature in Celsius."}, "fuel": {"consumption_lh": "A DECIMAL(5,2) representing
+        fuel consumption in liters per hour.", "level_percent": "A REAL value specifying the current fuel tank level percentage.",
+        "pressure_kpa": "A SMALLINT measuring the fuel pressure in kilopascals.", "temperature_c": "A FLOAT for the current
+        fuel temperature in Celsius."}, "hydraulic": {"level_percent": "A DECIMAL(5,2) indicating the hydraulic fluid level
+        as a percentage.", "pressure_kpa": "A DECIMAL(7,3) specifying the hydraulic system pressure in kilopascals.", "temperature_c":
+        "A FLOAT for the hydraulic fluid temperature in Celsius."}, "oil": {"level_percent": "A REAL value for the oil level
+        percentage.", "pressure_kpa": "An INT indicating the oil pressure in kilopascals.", "temperature_c": "A DOUBLE PRECISION
+        value measuring the engine oil temperature in Celsius."}}}'
+  - name: polar.equipment
+    source: equipment
+    description: null
+    fields:
+    - name: equipmentcode
+      description: A VARCHAR(50) primary key uniquely identifying each equipment record.
+    - name: equipmenttype
+      description: An enum (EquipmentType_enum) specifying the category of equipment (e.g., Shelter, Scientific, Safety, Vehicle,
+        Generator, Communication).
+    - name: equipmentmodel
+      description: A VARCHAR(80) describing the model name/number of the equipment.
+    - name: manufacturer
+      description: A VARCHAR(120) naming the manufacturer or brand of the equipment.
+    - name: servicelifeyears
+      description: A SMALLINT indicating the expected or recommended service life (in years).
+    - name: equipmentutilizationpercent
+      description: A NUMERIC(5,2) showing the approximate utilization percentage (e.g., 75.00%).
+    - name: reliabilityindex
+      description: A NUMERIC(6,3) representing a reliability metric or score for the equipment.
+    - name: performanceindex
+      description: A NUMERIC(7,2) measuring the performance level of the equipment.
+    - name: efficiencyindex
+      description: A REAL value indicating the efficiency rating or ratio.
+    - name: safetyindex
+      description: A DECIMAL(5,3) capturing the safety rating index for the equipment.
+    - name: environmentalimpactindex
+      description: A DOUBLE PRECISION value denoting the environmental impact rating.
+    ai_context:
+      value_notes: 'reliabilityindex: The reliability index typically ranges from 0 to 1, where values below 0.5 indicate
+        equipment that fails frequently and requires constant maintenance, values between 0.5-0.8 represent equipment with
+        occasional failures that require regular maintenance, and values above 0.8 indicate highly reliable equipment with
+        minimal downtime.
+
+        safetyindex: Safety index typically ranges from 0 to 1, where values below 0.5 indicate equipment with significant
+        safety concerns requiring immediate attention or limited operation, values between 0.5-0.7 represent equipment with
+        acceptable safety for normal operations with appropriate precautions, and values above 0.7 indicate equipment with
+        excellent safety features suitable for all operational conditions including those with elevated risks.'
+  - name: polar.lightingandsafety
+    source: lightingandsafety
+    description: null
+    fields:
+    - name: lightregistry
+      description: A SERIAL primary key uniquely identifying each lighting and safety record.
+    - name: lighteqref
+      description: A VARCHAR(70) foreign key referencing Equipment(EquipmentCode), associating lighting/safety data with equipment.
+    - name: lightingstatus
+      description: An enum (LightingStatus_enum) describing the internal lighting state (e.g., Off, On, Auto).
+    - name: lightingintensitypercent
+      description: A DECIMAL(5,2) showing the brightness level as a percentage.
+    - name: externallightstatus
+      description: An enum (ExternalLightStatus_enum) indicating external lighting state (e.g., Off, On, Auto).
+    - name: emergencylightstatus
+      description: An enum (EmergencyLightStatus_enum) describing emergency lighting (e.g., On, Off, Testing).
+    - name: emergencystopstatus
+      description: An enum (EmergencyStopStatus_enum) for the emergency stop button state (e.g., Activated, Reset, Ready).
+    - name: alarmstatus
+      description: An enum (AlarmStatus_enum) describing the overall alarm state (e.g., Normal, Critical, Warning).
+    - name: safetysystemstatus
+      description: An enum (SafetySystemStatus_enum) describing the overarching safety system state (e.g., Fault, Active,
+        Standby).
+    - name: lifesupportstatus
+      description: An enum (LifeSupportStatus_enum) indicating the status of life support (e.g., Warning, Critical, Normal).
+    - name: oxygensupplystatus
+      description: An enum (OxygenSupplyStatus_enum) showing oxygen supply level (e.g., Warning, Normal, Critical).
+    - name: medicalequipmentstatus
+      description: An enum (MedicalEquipmentStatus_enum) describing the medical equipment state (e.g., Normal, Critical, Warning).
+    - name: wastemanagementstatus
+      description: An enum (WasteManagementStatus_enum) for waste disposal system health (e.g., Critical, Warning, Normal).
+    - name: watersupplystatus
+      description: An enum (WaterSupplyStatus_enum) indicating water supply condition (e.g., Normal, Warning, Critical).
+    - name: safetysensors
+      description: '{"column_meaning": "JSONB column. Collects status data for safety-related detection systems, such as fire,
+        smoke, and gas sensors.", "fields_meaning": {"co_detection": "An enum (CODetectionStatus_enum) indicating the carbon
+        monoxide detection status (e.g., Fault, Alert, Normal).", "fire_detection": "An enum (FireDetectionStatus_enum) specifying
+        the fire detection system status (e.g., Normal, Alert, Fault).", "gas_detection": "An enum (GasDetectionStatus_enum)
+        describing the presence of gas detection alerts (e.g., Alert, Fault, Normal).", "smoke_detection": "An enum (SmokeDetectionStatus_enum)
+        for the smoke detection system status (e.g., Fault, Alert, Normal)."}}'
+  - name: polar.location
+    source: location
+    description: null
+    fields:
+    - name: locationregistry
+      description: A SERIAL primary key uniquely identifying each location record.
+    - name: loceqref
+      description: A VARCHAR(70) foreign key referencing Equipment(EquipmentCode), linking location data to a specific piece
+        of equipment.
+    - name: Timestamp
+      description: A TIMESTAMP recording when the location data was captured or logged.
+    - name: stationname
+      description: A TEXT field giving the name of the station, camp, or site.
+    - name: locationtype
+      description: An enum (LocationType_enum) describing if it is an 'Arctic' or 'Antarctic' location (e.g., Arctic, Antarctic).
+    - name: latitude
+      description: A NUMERIC(9,6) representing the latitude of the location in decimal degrees.
+    - name: longitude
+      description: A NUMERIC(9,6) representing the longitude of the location in decimal degrees.
+    - name: altitudem
+      description: A DECIMAL(7,2) specifying the altitude (in meters) above sea level.
+  - name: polar.operationmaintenance
+    source: operationmaintenance
+    description: null
+    fields:
+    - name: opmaintregistry
+      description: A SERIAL primary key uniquely identifying each operation/maintenance record.
+    - name: opmainteqref
+      description: A VARCHAR(60) foreign key referencing Equipment(EquipmentCode), linking operational data to a specific
+        equipment unit.
+    - name: opmaintlocref
+      description: An INTEGER foreign key referencing Location(LocationRegistry), associating this record with a location
+        if applicable.
+    - name: operationhours
+      description: A NUMERIC(8,3) indicating the total hours the equipment has been in operation.
+    - name: maintenancecyclehours
+      description: A NUMERIC(7,2) for the planned hours between maintenance events.
+    - name: lastmaintenancedate
+      description: A DATE noting when the last maintenance was performed.
+    - name: nextmaintenancedue
+      description: A DATE indicating the scheduled date for the next maintenance.
+    - name: operationalstatus
+      description: An enum (OperationalStatus_enum) showing the current operating state (e.g., Storage, Standby, Repair, Active,
+        Maintenance).
+    - name: crewcertificationstatus
+      description: An enum (CrewCertificationStatus_enum) indicating crew status (e.g., Valid, Pending, Expired).
+    - name: inspectionstatus
+      description: An enum (InspectionStatus_enum) for the result of any recent inspection (e.g., Failed, Passed, Pending).
+    - name: compliancestatus
+      description: An enum (ComplianceStatus_enum) describing overall compliance (e.g., Review, Non-compliant, Compliant).
+    - name: documentationstatus
+      description: An enum (DocumentationStatus_enum) indicating if documentation is (e.g., Updated, Incomplete, Complete).
+    - name: opmaintcommref
+      description: An INTEGER optionally linking to a record in Communication or another table if referenced (not enforced
+        here).
+    - name: costmetrics
+      description: '{"column_meaning": "JSONB column. Aggregates financial metrics related to maintenance, repair, and operating
+        costs.", "fields_meaning": {"maintenance_usd": "A DECIMAL(8,2) for the cost (in USD) of recent or typical maintenance.",
+        "operating_usd": "A NUMERIC(9,4) indicating the ongoing operating cost (in USD).", "repair_usd": "A DECIMAL(9,3) for
+        the cost (in USD) of repairs, if any."}}'
+    ai_context:
+      value_notes: 'operationhours: Operation hours represent the cumulative time an equipment has been in active use. New
+        equipment typically has low hours (0-100), mid-life equipment shows moderate hours (100-1000), while equipment approaching
+        maintenance or replacement typically exceeds 1000 hours. The ratio of operation hours to maintenance cycle hours is
+        critical for preventative maintenance scheduling.'
+  - name: polar.powerbattery
+    source: powerbattery
+    description: null
+    fields:
+    - name: powerbattregistry
+      description: A SERIAL primary key uniquely identifying each power/battery record.
+    - name: pwrbatteqref
+      description: A VARCHAR(70) foreign key referencing Equipment(EquipmentCode), linking battery data to the equipment using
+        it.
+    - name: powerstatus
+      description: An enum (PowerStatus_enum) showing the device power state (e.g., Sleep, Charging, On, Off).
+    - name: powersource
+      description: An enum (PowerSource_enum) describing the primary energy source (e.g., Wind, Solar, Diesel, Hybrid, Battery).
+    - name: chargingstatus
+      description: An enum (ChargingStatus_enum) showing the charging state (e.g., Error, Not Charging, Charging, Full).
+    - name: powerconsumptionw
+      description: A NUMERIC(10,4) measuring the power consumption (in watts).
+    - name: energyefficiencypercent
+      description: A NUMERIC(6,3) indicating overall power or energy efficiency (e.g., 95.000%).
+    - name: batterystatus
+      description: '{"column_meaning": "JSONB column. Combines metrics describing battery performance, health, and charging
+        status.", "fields_meaning": {"current_a": "A NUMERIC(7,3) specifying the current (in amperes) used during charging.",
+        "cycles": "A SMALLINT counting the number of charge/discharge cycles for the battery.", "health_percent": "A NUMERIC(4,1)
+        indicating the battery’s health status in percentage (e.g., 90.0%).", "level_percent": "A NUMERIC(5,2) representing
+        the current battery level percentage.", "temperature_c": "A DOUBLE PRECISION value measuring the battery’s temperature
+        in Celsius.", "voltage_v": "A NUMERIC(5,2) specifying the voltage (in volts) used during charging."}}'
+    ai_context:
+      value_notes: 'powerconsumptionw: Power consumption measured in watts varies by equipment type. Small scientific instruments
+        typically consume 5-50W, communication equipment 20-200W, heating systems 500-5000W, and vehicle systems 1000-10000W.
+        Understanding consumption patterns is crucial for power budgeting and determining appropriate power source sizing
+        in isolated polar environments.
+
+        energyefficiencypercent: Energy efficiency percentage typically ranges from 10% to 99%. Values below 30% indicate
+        inefficient systems typical of older equipment, 30-60% represent standard efficiency for conventional equipment, 60-80%
+        indicate high-efficiency modern systems, while values above 80% represent cutting-edge technology with optimal efficiency
+        that minimizes energy waste and operational costs.'
+  - name: polar.scientific
+    source: scientific
+    description: null
+    fields:
+    - name: sciregistry
+      description: A SERIAL primary key uniquely identifying each scientific record.
+    - name: scieqref
+      description: A VARCHAR(70) foreign key referencing Equipment(EquipmentCode), linking scientific data to a specific piece
+        of equipment.
+    - name: scientificequipmentstatus
+      description: An enum (ScientificEquipmentStatus_enum) describing the operating state of scientific instruments (e.g.,
+        Standby, Operating, Fault).
+    - name: dataloggingstatus
+      description: An enum (DataLoggingStatus_enum) indicating the data logging status (e.g., Active, Paused, Error).
+    - name: sensorstatus
+      description: An enum (SensorStatus_enum) noting sensor integrity (e.g., Error, Warning, Normal).
+    - name: calibrationstatus
+      description: An enum (CalibrationStatus_enum) specifying calibration validity (e.g., Expired, Valid, Due).
+    - name: measurementaccuracypercent
+      description: A REAL value reflecting the measurement accuracy (e.g., 98.5%).
+  - name: polar.thermalsolarwindandgrid
+    source: thermalsolarwindandgrid
+    description: null
+    fields:
+    - name: thermalregistry
+      description: A SERIAL primary key uniquely identifying each thermal/solar/wind/grid record.
+    - name: thermaleqref
+      description: A VARCHAR(70) foreign key referencing Equipment(EquipmentCode), linking this record to a piece of equipment
+        that manages thermal or power generation.
+    - name: thermalcommref
+      description: An INTEGER foreign key referencing Communication(CommRegistry), relating thermal/power data to communication
+        info if relevant.
+    - name: thermalimagingstatus
+      description: An enum (ThermalImagingStatus_enum) describing thermal imaging system health (e.g., Warning, Critical,
+        Normal).
+    - name: insulationstatus
+      description: An enum (InsulationStatus_enum) indicating insulation quality (e.g., Fair, Poor, Good).
+    - name: heatlossratekwh
+      description: A DECIMAL(8,3) measuring the heat loss rate in kilowatt-hours (kWh) per some reference time.
+    - name: solarpanelstatus
+      description: An enum (SolarPanelStatus_enum) describing the solar panel status (e.g., Fault, Inactive, Active).
+    - name: windturbinestatus
+      description: An enum (WindTurbineStatus_enum) indicating turbine operation state (e.g., Fault, Operating, Stopped).
+    - name: powergridstatus
+      description: An enum (PowerGridStatus_enum) describing grid connection state (e.g., Connected, Disconnected, Island
+        Mode).
+    - name: powerqualityindex
+      description: A DECIMAL(5,2) capturing power quality or stability (e.g., 95.50).
+    - name: backuppowerstatus
+      description: An enum (BackupPowerStatus_enum) for backup power system health (e.g., Fault, Active, Standby).
+    - name: fuelcellstatus
+      description: An enum (FuelCellStatus_enum) indicating the fuel cell’s operating state (e.g., Standby, Fault, Operating).
+    - name: fuelcelloutputw
+      description: A DOUBLE PRECISION value denoting power output (in watts) from the fuel cell.
+    - name: fuelcellefficiencypercent
+      description: A DECIMAL(4,1) describing the fuel cell’s efficiency as a percentage.
+    - name: hydrogenlevelpercent
+      description: A DECIMAL(5,2) measuring the hydrogen supply level as a percentage of capacity.
+    - name: oxygenlevelpercent
+      description: A DECIMAL(5,2) indicating the oxygen supply level as a percentage of capacity.
+    - name: thermalpowerref
+      description: An INTEGER foreign key referencing PowerBattery(PowerBattRegistry), connecting thermal/power generation
+        data to battery/power details.
+    - name: renewablemetrics
+      description: '{"column_meaning": "JSONB column. Groups performance data for renewable energy sources, including solar
+        panels and wind turbines.", "fields_meaning": {"solar": {"efficiency_percent": "A DECIMAL(5,2) showing the efficiency
+        of the solar panel as a percentage.", "output_w": "A NUMERIC(9,2) specifying current solar panel output in watts.",
+        "temperature_c": "A FLOAT for the solar panel’s temperature in Celsius."}, "wind": {"output_w": "A REAL value measuring
+        the turbine’s power output in watts.", "rpm": "A SMALLINT specifying the wind turbine’s rotational speed in RPM."}}}'
+    ai_context:
+      value_notes: 'fuelcellefficiencypercent: Fuel cell efficiency percentages typically range from 40% to 90%. Values below
+        50% represent older or degraded fuel cell technology, 50-70% indicate standard efficiency modern fuel cells suitable
+        for general applications, and values above 70% represent high-performance fuel cells with optimal conversion of chemical
+        energy to electrical power with minimal waste heat generation.'
+  - name: polar.transmission
+    source: transmission
+    description: null
+    fields:
+    - name: transregistry
+      description: A SERIAL primary key uniquely identifying each transmission record.
+    - name: transeqref
+      description: A VARCHAR(70) foreign key referencing Equipment(EquipmentCode), linking the transmission data to a specific
+        piece of equipment.
+    - name: transengfluidsref
+      description: An INTEGER foreign key referencing EngineAndFluids(EngineRegistry), associating this transmission with
+        a particular engine/fluids record.
+    - name: transmissiontemperaturec
+      description: A REAL value measuring the current transmission temperature in Celsius.
+    - name: transmissionpressurekpa
+      description: A DECIMAL(8,2) indicating transmission fluid pressure in kilopascals.
+    - name: transmissiongear
+      description: A SMALLINT representing the currently engaged gear (e.g., 3, -1, 1, 6, 0, 2, 5, 4).
+    - name: differentialtemperaturec
+      description: A DOUBLE PRECISION value for the differential’s temperature in Celsius.
+    - name: axletemperaturec
+      description: A FLOAT specifying the axle’s temperature in Celsius.
+    - name: transopmaintref
+      description: An INTEGER optionally referencing an OperationMaintenance(OpMaintRegistry) record for linking maintenance
+        or operational data.
+  - name: polar.waterandwaste
+    source: waterandwaste
+    description: null
+    fields:
+    - name: waterregistry
+      description: A SERIAL primary key uniquely identifying each water/waste management record.
+    - name: watereqref
+      description: A VARCHAR(70) foreign key referencing Equipment(EquipmentCode), associating water/waste data with equipment.
+    - name: waterlevelpercent
+      description: A REAL value showing the current water tank level percentage.
+    - name: waterpressurekpa
+      description: A DECIMAL(7,2) indicating water pressure in kilopascals.
+    - name: watertemperaturec
+      description: A FLOAT representing the water temperature in Celsius.
+    - name: waterflowlpm
+      description: A NUMERIC(8,3) specifying water flow rate in liters per minute.
+    - name: waterqualityindex
+      description: An INT rating or index representing overall water quality (e.g., 0–100 scale).
+    - name: wastetanklevelpercent
+      description: A DECIMAL(5,2) measuring how full the waste tank is as a percentage of capacity.
+  - name: polar.weatherandstructure
+    source: weatherandstructure
+    description: null
+    fields:
+    - name: weatherregistry
+      description: A SERIAL primary key uniquely identifying each weather and structural record.
+    - name: weatherlocref
+      description: An INTEGER foreign key referencing Location(LocationRegistry), tying weather data to a specific location.
+    - name: externaltemperaturec
+      description: A REAL value for the external ambient temperature in Celsius.
+    - name: windspeedms
+      description: A FLOAT indicating wind speed in meters per second.
+    - name: winddirectiondegrees
+      description: A DECIMAL(5,1) specifying the wind direction in degrees (0–359.9).
+    - name: barometricpressurehpa
+      description: A NUMERIC(7,2) showing atmospheric pressure in hectopascals (hPa).
+    - name: solarradiationwm2
+      description: A DECIMAL(8,3) measuring solar radiation in watts per square meter.
+    - name: snowdepthcm
+      description: A SMALLINT for current snow depth in centimeters.
+    - name: icethicknesscm
+      description: A DECIMAL(5,2) representing ice thickness in centimeters.
+    - name: visibilitykm
+      description: A REAL value indicating visibility in kilometers.
+    - name: precipitationtype
+      description: An enum (PrecipitationType_enum) specifying the type of precipitation (e.g., Blowing Snow, Ice, Snow).
+    - name: precipitationratemmh
+      description: A DECIMAL(7,3) measuring precipitation rate in millimeters per hour.
+    - name: snowloadkgm2
+      description: An INT indicating the snow load on structures in kg/m².
+    - name: structuralloadpercent
+      description: A REAL showing structural load as a percentage of maximum capacity.
+    - name: structuralintegritystatus
+      description: An enum (StructuralIntegrityStatus_enum) describing the building/structure condition (e.g., Warning, Critical,
+        Normal).
+    - name: vibrationlevelmms2
+      description: A FLOAT recording vibration level in mm/s².
+    - name: noiseleveldb
+      description: A DECIMAL(7,2) specifying noise level in decibels (dB).
+    - name: weatheropmaintref
+      description: An INTEGER foreign key referencing OperationMaintenance(OpMaintRegistry), linking weather/structural data
+        to operation/maintenance records if needed.
+    ai_context:
+      value_notes: 'externaltemperaturec: External temperature in polar regions typically ranges from -70°C to 10°C. Temperatures
+        below -40°C represent extreme cold requiring special equipment protection measures, -20°C to -40°C require standard
+        cold weather protocols, while temperatures above -20°C are considered relatively mild for polar operations but still
+        require normal cold weather precautions.
+
+        windspeedms: Wind speeds in polar environments typically range from 0 to 60 m/s. Speeds below 5 m/s represent calm
+        conditions, 5-15 m/s indicate moderate winds with minor operational impact, 15-25 m/s represent strong winds requiring
+        additional safety measures, and speeds above 25 m/s indicate dangerous conditions that may require suspension of outdoor
+        activities and securing of equipment.'
+  metrics:
+  - name: equipment_efficiency_rating
+    description: A composite metric that evaluates the overall efficiency of equipment based on performance, reliability,
+      and environmental impact.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EER = \frac{performanceindex + reliabilityindex}{2} \times (1 - \frac{environmentalimpactindex}{10}),
+          \text{ where higher values indicate more efficient equipment with better performance and lower environmental impact.}
+    ai_context:
+      synonyms:
+      - Equipment Efficiency Rating
+      - EER
+    x_sla:
+      kb_id: 0
+      depends_on: []
+      depends_on_concepts: []
+  - name: operational_readiness_score
+    description: Quantifies how ready equipment is for immediate deployment based on operational status and maintenance schedule.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ORS = \begin{cases} 10 \times (1 - \frac{operationhours}{maintenancecyclehours}) & \text{if operationalstatus
+          = 'Active'} \\ 5 \times (1 - \frac{operationhours}{maintenancecyclehours}) & \text{if operationalstatus = 'Standby'}
+          \\ 0 & \text{otherwise} \end{cases}
+    ai_context:
+      synonyms:
+      - Operational Readiness Score
+      - ORS
+    x_sla:
+      kb_id: 1
+      depends_on: []
+      depends_on_concepts: []
+  - name: energy_sustainability_index
+    description: Measures the sustainability of an equipment's energy usage by evaluating energy efficiency and renewable
+      sources.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ESI = energyefficiencypercent \times \begin{cases} 1.5 & \text{if powersource IN ('Solar', 'Wind')} \\
+          1.2 & \text{if powersource = 'Hybrid'} \\ 1.0 & \text{if powersource = 'Battery'} \\ 0.7 & \text{if powersource
+          = 'Diesel'} \\ 0 & \text{otherwise} \end{cases}, \text{ providing higher ratings for renewable energy and lower
+          ratings for fossil fuels.}
+    ai_context:
+      synonyms:
+      - Energy Sustainability Index
+      - ESI
+    x_sla:
+      kb_id: 2
+      depends_on: []
+      depends_on_concepts: []
+  - name: structural_safety_factor
+    description: Evaluates the safety margin of structures under extreme weather conditions.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SSF = \frac{100 - structuralloadpercent}{100} \times \begin{cases} 0.5 & \text{if snowloadkgm2 > 100 or
+          windspeedms > 20} \\ 0.8 & \text{if snowloadkgm2 > 50 or windspeedms > 10} \\ 1.0 & \text{otherwise} \end{cases}
+    ai_context:
+      synonyms:
+      - Structural Safety Factor
+      - SSF
+    x_sla:
+      kb_id: 3
+      depends_on: []
+      depends_on_concepts: []
+  - name: communication_reliability_index
+    description: Assesses the reliability of communication systems based on signal metrics and antenna status.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CRI = \begin{cases} 0 & \text{if antennastatus = 'Error'} \\ 5 & \text{if antennastatus = 'Warning'} \\
+          10 & \text{if antennastatus = 'Normal'} \\ 0 & \text{otherwise} \end{cases} \times (1 - \frac{signalmetrics.latency\_ms}{1000}),
+          \text{ where lower latency and better antenna status result in higher reliability.}
+    ai_context:
+      synonyms:
+      - Communication Reliability Index
+      - CRI
+    x_sla:
+      kb_id: 4
+      depends_on: []
+      depends_on_concepts: []
+  - name: vehicle_performance_coefficient
+    description: A metric that evaluates vehicle performance based on mechanical condition and operational efficiency.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: VPC = (1 - \frac{brakepadwearpercent + trackwearpercent}{200}) \times \frac{vehiclespeedkmh}{50} \times
+          \frac{engineloadpercent}{100}, \text{ where lower wear percentages and optimal engine load contribute to better
+          performance.}
+    ai_context:
+      synonyms:
+      - Vehicle Performance Coefficient
+      - VPC
+    x_sla:
+      kb_id: 5
+      depends_on: []
+      depends_on_concepts: []
+  - name: thermal_insulation_efficiency
+    description: Measures how effectively a structure retains heat based on insulation status and heat loss rate.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: TIE = \begin{cases} 0.9 - \frac{heatlossratekwh}{10} & \text{if insulationstatus = 'Good'} \\ 0.6 - \frac{heatlossratekwh}{10}
+          & \text{if insulationstatus = 'Fair'} \\ 0.3 - \frac{heatlossratekwh}{10} & \text{if insulationstatus = 'Poor'}
+          \end{cases}, \text{ where lower heat loss and better insulation result in higher efficiency.}
+    ai_context:
+      synonyms:
+      - Thermal Insulation Efficiency
+      - TIE
+    x_sla:
+      kb_id: 6
+      depends_on: []
+      depends_on_concepts: []
+  - name: water_resource_management_index
+    description: Evaluates the efficiency of water resource management based on water levels, quality, and waste levels.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: WRMI = waterlevelpercent \times \frac{waterqualityindex}{100} \times (1 - \frac{wastetanklevelpercent}{100}),
+          \text{ where higher water quality and appropriate water/waste levels indicate better management.}
+    ai_context:
+      synonyms:
+      - Water Resource Management Index
+      - WRMI
+    x_sla:
+      kb_id: 7
+      depends_on: []
+      depends_on_concepts: []
+  - name: scientific_equipment_reliability
+    description: Quantifies the reliability of scientific equipment based on calibration status and measurement accuracy.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SER = measurementaccuracypercent \times \begin{cases} 1.0 & \text{if calibrationstatus = 'Valid'} \\ 0.7
+          & \text{if calibrationstatus = 'Due'} \\ 0.3 & \text{if calibrationstatus = 'Expired'} \end{cases}, \text{ where
+          valid calibration and high accuracy result in more reliable scientific data.}
+    ai_context:
+      synonyms:
+      - Scientific Equipment Reliability
+      - SER
+    x_sla:
+      kb_id: 8
+      depends_on: []
+      depends_on_concepts: []
+  - name: renewable_energy_contribution
+    description: Calculates the percentage contribution of renewable energy sources to the total power generation.
+    expression:
+      dialects:
+      - dialect: latex
+        expression: REC = \frac{renewablemetrics.solar.output\_w + renewablemetrics.wind.output\_w}{fuelcelloutputw + renewablemetrics.solar.output\_w
+          + renewablemetrics.wind.output\_w} \times 100, \text{ where higher values indicate greater reliance on renewable
+          energy.}
+    ai_context:
+      synonyms:
+      - Renewable Energy Contribution
+      - REC
+    x_sla:
+      kb_id: 9
+      depends_on: []
+      depends_on_concepts: []
+  - name: overall_safety_performance_index
+    description: Comprehensively evaluates equipment's overall safety performance based on safety index and equipment efficiency
+      rating
+    expression:
+      dialects:
+      - dialect: latex
+        expression: OSPI = safetyindex × EER × 0.8
+    ai_context:
+      synonyms:
+      - Overall Safety Performance Index
+      - OSPI
+    x_sla:
+      kb_id: 30
+      depends_on:
+      - polar.equipment_efficiency_rating
+      depends_on_concepts: []
+  - name: polar_transportation_efficiency_coefficient
+    description: Measures vehicle transportation efficiency in polar conditions, considering vehicle performance and energy
+      sustainability
+    expression:
+      dialects:
+      - dialect: latex
+        expression: PTEC = VPC × (0.6 + 0.4 × ESI ÷ 100)
+    ai_context:
+      synonyms:
+      - Polar Transportation Efficiency Coefficient
+      - PTEC
+    x_sla:
+      kb_id: 31
+      depends_on:
+      - polar.energy_sustainability_index
+      - polar.vehicle_performance_coefficient
+      depends_on_concepts: []
+  - name: base_station_communication_stability_index
+    description: Evaluates the stability and reliability of polar base station communication systems
+    expression:
+      dialects:
+      - dialect: latex
+        expression: BSCSI = CRI × (1 + 0.2 × signalmetrics.radio_strength_dbm ÷ 100) × (1 - 0.01 × (1000 - signalmetrics.latency_ms))
+    ai_context:
+      synonyms:
+      - Base Station Communication Stability Index
+      - BSCSI
+    x_sla:
+      kb_id: 32
+      depends_on:
+      - polar.communication_reliability_index
+      depends_on_concepts: []
+  - name: life_support_system_reliability
+    description: Evaluates the reliability of life support systems under polar conditions
+    expression:
+      dialects:
+      - dialect: latex
+        expression: LSSR = 0.7 × ORS + 0.3 × TIE
+    ai_context:
+      synonyms:
+      - Life Support System Reliability
+      - LSSR
+    x_sla:
+      kb_id: 33
+      depends_on:
+      - polar.operational_readiness_score
+      - polar.thermal_insulation_efficiency
+      depends_on_concepts: []
+  - name: scientific_mission_success_probability
+    description: Predicts the probability of successful completion of scientific missions
+    expression:
+      dialects:
+      - dialect: latex
+        expression: SMSP = SER × (0.8 + 0.2 × CRI ÷ 10)
+    ai_context:
+      synonyms:
+      - Scientific Mission Success Probability
+      - SMSP
+    x_sla:
+      kb_id: 34
+      depends_on:
+      - polar.communication_reliability_index
+      - polar.scientific_equipment_reliability
+      depends_on_concepts: []
+  - name: resource_self_sufficiency_index
+    description: Measures a polar site's self-sufficiency in terms of resources
+    expression:
+      dialects:
+      - dialect: latex
+        expression: RSSI = 0.6 × REC + 0.4 × WRMI
+    ai_context:
+      synonyms:
+      - Resource Self-Sufficiency Index
+      - RSSI
+    x_sla:
+      kb_id: 35
+      depends_on:
+      - polar.renewable_energy_contribution
+      - polar.water_resource_management_index
+      depends_on_concepts: []
+  - name: extreme_climate_adaptation_coefficient
+    description: Evaluates equipment adaptation capability under extreme climate conditions
+    expression:
+      dialects:
+      - dialect: latex
+        expression: ECAC = SSF × (1 + TIE × 0.5) × \begin{cases} 0.7 & \text{if externaltemperaturec < -30} \\ 0.85 & \text{if
+          externaltemperaturec < -15} \\ 1.0 & \text{otherwise} \end{cases}
+    ai_context:
+      synonyms:
+      - Extreme Climate Adaptation Coefficient
+      - ECAC
+    x_sla:
+      kb_id: 36
+      depends_on:
+      - polar.structural_safety_factor
+      - polar.thermal_insulation_efficiency
+      depends_on_concepts: []
+  - name: long_term_operational_stability_score
+    description: Evaluates the stability of equipment during long-term operation
+    expression:
+      dialects:
+      - dialect: latex
+        expression: LOSS = 0.5 × EER + 0.5 × ORS × (1 - \frac{operationhours}{20000})
+    ai_context:
+      synonyms:
+      - Long-term Operational Stability Score
+      - LOSS
+    x_sla:
+      kb_id: 37
+      depends_on:
+      - polar.equipment_efficiency_rating
+      - polar.operational_readiness_score
+      depends_on_concepts: []
+  - name: energy_water_resource_integration_index
+    description: Evaluates the integration efficiency of energy and water resource management
+    expression:
+      dialects:
+      - dialect: latex
+        expression: EWRII = 0.5 × ESI + 0.5 × WRMI × (1 - \frac{heatertemperaturec}{100})
+    ai_context:
+      synonyms:
+      - Energy-Water Resource Integration Index
+      - EWRII
+    x_sla:
+      kb_id: 38
+      depends_on:
+      - polar.energy_sustainability_index
+      - polar.water_resource_management_index
+      depends_on_concepts: []
+  - name: comprehensive_operational_reliability_indicator
+    description: Comprehensively assesses the overall reliability of polar equipment operations
+    expression:
+      dialects:
+      - dialect: latex
+        expression: CORI = 0.4 × EER + 0.4 × ORS + 0.2 × CRI
+    ai_context:
+      synonyms:
+      - Comprehensive Operational Reliability Indicator
+      - CORI
+    x_sla:
+      kb_id: 39
+      depends_on:
+      - polar.communication_reliability_index
+      - polar.equipment_efficiency_rating
+      - polar.operational_readiness_score
+      depends_on_concepts: []
