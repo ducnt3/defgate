@@ -3,7 +3,7 @@ message: "If you use this harness, data or analysis, please cite it as below."
 type: software
 title: "defgate: harness, data and analysis for 'When the Definition Is Missing: Gating and Reconstruction by LLM Data Agents under Partial Semantic-Layer Coverage'"
 version: "1.0.1"
-doi: "10.5281/zenodo.25111202"
+doi: "10.5281/zenodo.25112129"
 date-released: "2026-12-12"
 repository-code: "https://github.com/ducnt3/defgate"
 authors:
