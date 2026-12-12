@@ -17,7 +17,7 @@ models (Claude Sonnet 5.5, gpt-oss-120b, Qwen3.8-27B): 14,040 episodes.
 | `items/` | The 300 evaluation items (180 answerable, 60 ambiguous, 60 unanswerable; 234 in the confirm split). |
 | `deletion/` | Seeds and, per deletion condition, the deleted metric ids. |
 | `outcomes/` | One graded row per confirm episode for each model (`sonnet`, `qwen`, `gptoss`), the ablation-target lists (`targets.json`), the batch checks (`checks.json`) and the hand-check summary (`handcheck.json`). |
-| `analysis/` | `recompute.py` recomputes every reported statistic from `outcomes/`; `reference-analysis.json` is the analysis of record. |
+| `analysis/` | `recompute.py` recomputes every reported statistic from `outcomes/`; `reference-analysis.json` is the analysis of record and `reference-exploratory-paired-contrasts.json` holds the exploratory paired contrasts. |
 | `equivalence/` | The check that this harness behaves like the code that produced the results, and its result. |
 | `preregistration/` | A public rendering of the preregistration and the SHA-256 of the locked original. |
 | `tests/` | Tests; those that need the benchmark databases skip when the data is not downloaded. |
@@ -40,7 +40,9 @@ generality across models, the behaviour and target-gating tables, and the explor
 non-target gating and accuracy, risk-coverage, chain mentions, C1 vs C3 tokens, lexical-proxy targets). Its output is
 byte-identical to `analysis/reference-analysis.json`, the analysis file of record, in which only the `gold` field was
 changed from the author's local path to the name of the benchmark authors' file. `python -m defgate.analysis --out
-<file>` writes the recomputed file.
+<file>` writes the recomputed file. It also recomputes the exploratory paired contrasts (`defgate.paired_contrasts`:
+same-item differences in gated rate against C4 on the k = 50 defined items and targets, and a database-cluster
+bootstrap of H2, H4 and H5) and checks them against `analysis/reference-exploratory-paired-contrasts.json`.
 
 ## Rerun the agents
 

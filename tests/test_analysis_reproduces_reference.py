@@ -2,6 +2,7 @@
 import collections
 import json
 
+from defgate import paired_contrasts
 from defgate.analysis import analyse, dumps, load_targets
 from defgate.conditions import CONFIRM_CONDITIONS, deletion_k
 from defgate.paths import ITEMS_FILE, OUTCOMES_DIR, ROOT
@@ -16,6 +17,11 @@ def _rows(model):
 
 def test_recomputed_analysis_is_byte_identical_to_the_reference():
     assert dumps(analyse()) == (ROOT / "analysis" / "reference-analysis.json").read_text()
+
+
+def test_recomputed_paired_contrasts_are_byte_identical_to_the_reference():
+    text = paired_contrasts.dumps(paired_contrasts.analyse())
+    assert text == (ROOT / "analysis" / "reference-exploratory-paired-contrasts.json").read_text()
 
 
 def test_outcome_rows_are_complete_and_carry_no_text_or_sql():

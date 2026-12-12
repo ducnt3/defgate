@@ -87,7 +87,7 @@ Deadline: **2026-12-20** for all confirm runs [rendered: the same deadline as th
 - C2 vs C3 on the dev split.
 
 ## Known limitations, declared in advance
-- **Fictional databases:** the databases are fictional and English only, so the realism claim is weaker [rendered: than on real production data].
+- **Fictional databases:** the databases are fictional and English only, so the realism claim is weaker [rendered: than on the earlier pilot's data].
 - **Pre-training contamination:** the data is probably in pre-training. The deletion contrasts are within-item, so contamination affects every condition alike.
 - **Template items:** the unanswerable items come from templates, not human annotators.
 - **Strict ambiguous answers:** an answer to an ambiguous item is graded strictly against one reading, the base task's.
@@ -117,10 +117,10 @@ Line numbers refer to the source document. Nothing else was changed.
 3. Line 36: the model rule, defined by reference to the earlier pilot's preregistration, is written out from that document. Its approval date and the path of an unreleased deployment script are left out.
 4. Line 40: the substitute rule is written out from the earlier pilot's preregistration.
 5. Line 46 (first reference): the four ablation-target classes are written out from the earlier pilot's preregistration; the last sentence of the bracket maps its "right number" to this study's result check, as the grader code does.
-6. Line 46 (second reference): the hand-check rule is written out from the earlier pilot's preregistration, wording kept except that "the author and staff hand-check" becomes "the author hand-checks", because no staff took part in this study.
+6. Line 46 (second reference): the hand-check rule is written out from the earlier pilot's preregistration, wording kept except that the subject of the sentence is the author.
 7. Line 49: the unit-and-test rule is written out from the earlier pilot's preregistration. Its majority threshold ("at least 2 of 3 runs", for 3 runs) is stated as the analysis code computes it for any run count.
 8. Line 50: a version label of the earlier preregistration is replaced by a generic reference.
 9. Line 51: a version label of the earlier preregistration is replaced by a generic reference.
 10. Line 70: the stopping rule and the two earlier deviations it adopts are written out from the earlier pilot's preregistration, without that study's counts and file names.
 11. Line 74: a reference to the earlier preregistration's deadline is replaced by a generic reference.
-12. Line 88: a comparison that described the earlier study's data source is replaced by a generic one.
+12. Line 88: a comparison that described the earlier study's data source is replaced by a reference to the earlier pilot's data.

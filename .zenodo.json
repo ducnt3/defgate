@@ -5,5 +5,5 @@
   "creators": [{"name": "Nguyen Tien, Duc", "affiliation": "Independent Researcher", "orcid": "0009-0008-7075-4496"}],
   "license": "cc-by-sa-4.0",
   "keywords": ["text-to-SQL", "LLM agents", "semantic layer", "abstention", "preregistration", "LiveSQLBench", "BIRD-Interact"],
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
