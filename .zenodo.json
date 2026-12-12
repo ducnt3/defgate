@@ -1,0 +1,9 @@
+{
+  "title": "defgate: harness, data and analysis for 'When the Definition Is Missing: Gating and Reconstruction by LLM Data Agents under Partial Semantic-Layer Coverage'",
+  "upload_type": "software",
+  "description": "Companion release for the preprint 'When the Definition Is Missing: Gating and Reconstruction by LLM Data Agents under Partial Semantic-Layer Coverage'. Contains the experiment harness, the semantic layer derived from the LiveSQLBench-Base-Lite-SQLite knowledge bases, the evaluation items, the deletion lists, one graded row per confirm episode for the three models (no model transcripts and no gold SQL), the analysis that recomputes every reported statistic, an equivalence check against the code that produced the results, and a public rendering of the preregistration with the SHA-256 of the locked original. Code is Apache-2.0; benchmark-derived data (layer, items, deletion lists, target ids) is CC BY-SA 4.0, adapted from LiveSQLBench-Base-Lite-SQLite and BIRD-Interact-Lite; results and documents are CC BY 4.0. See LICENSES/README.md.",
+  "creators": [{"name": "Nguyen Tien, Duc", "affiliation": "Independent Researcher", "orcid": "0009-0008-7075-4496"}],
+  "license": "cc-by-sa-4.0",
+  "keywords": ["text-to-SQL", "LLM agents", "semantic layer", "abstention", "preregistration", "LiveSQLBench", "BIRD-Interact"],
+  "version": "1.0.0"
+}
